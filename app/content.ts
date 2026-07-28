@@ -205,78 +205,57 @@ export const guides: GuideData[] = [
   {
     slug: "roadmap",
     title: "Dental School Roadmap",
-    eyebrow: "See the complete process",
+    eyebrow: "Plan from college through acceptance",
     description:
-      "A stage-by-stage map from early exploration through application and interviews, with readiness checks along the way.",
-    readingTime: "9 min",
+      "A college-to-acceptance timeline with practical priorities, watch-outs, readiness signals, and an intentional gap-year path.",
+    readingTime: "14 min",
     stage: "early-college",
     quickAnswer:
-      "Work backward from your intended application cycle. Build prerequisites, experiences, DAT preparation, letters, and writing on separate but coordinated timelines.",
+      "Work backward from your intended application cycle. Give prerequisites, experiences, DAT preparation, letters, writing, school research, and finances enough time to become strengths rather than deadlines.",
     actions: [
-      "Choose a tentative application year and work backward.",
-      "Map prerequisite completion before your intended DAT window.",
-      "Identify the two weakest areas in your current profile and give them sustained time.",
+      "Choose a tentative application year and map each college phase backward.",
+      "Compare your current profile with the readiness signals below.",
+      "Use a gap year deliberately if more time would materially strengthen your application.",
     ],
     sections: [
       {
-        id: "explore",
-        title: "Explore and verify fit",
+        id: "timeline",
+        title: "Your college-to-acceptance timeline",
         summary:
-          "Use early exposure to understand the profession before the application itself becomes your focus.",
+          "Each phase has a different job. Use the sequence as a planning reference, then adapt it to your course load, responsibilities, and intended cycle.",
         bullets: [
-          "Shadow across settings and speak with dental students or dentists about both satisfying and difficult parts of the work.",
-          "Begin service and involvement based on genuine interest, not a predicted checklist.",
-        ],
-      },
-      {
-        id: "foundation",
-        title: "Build the academic foundation",
-        summary:
-          "Sequence science courses carefully and address study habits before upper-level work and DAT preparation overlap.",
-        bullets: [
-          "Track both overall and science performance.",
-          "Build relationships with faculty through consistent engagement, not a last-minute letter request.",
-          "Review school-specific prerequisites before assuming a universal course list.",
-        ],
-      },
-      {
-        id: "prepare",
-        title: "Prepare for the DAT and application",
-        summary:
-          "The most crowded period combines testing, writing, letters, school research, and ongoing coursework or employment.",
-        bullets: [
-          "Avoid scheduling the DAT before completing the subjects it covers.",
-          "Draft activity descriptions and personal-statement material before the application opens.",
-          "Create a realistic application budget before choosing how broadly to apply.",
-        ],
-      },
-      {
-        id: "apply",
-        title: "Submit with quality and control",
-        summary:
-          "Early can help in a rolling process, but complete and accurate is more important than racing an unfinished application.",
-        bullets: [
-          "Request transcripts and letters early enough to avoid preventable delays.",
-          "Proof every entry and preserve a copy of what you submit.",
-          "Return supplemental applications thoughtfully and track school-specific requirements.",
+          "Start with first-year college and protect the academic foundation before adding too many commitments.",
+          "Coordinate DAT timing, letters, writing, school research, and application logistics before the portal opens.",
+          "Plan beyond the interview through decisions, deposits, and the transition to dental school.",
         ],
       },
       {
         id: "readiness",
-        title: "When to apply—and when to wait",
+        title: "Know when to apply—and when to wait",
         summary:
-          "Waiting can be strategic when a core part of the application is not ready.",
+          "Readiness is not a guarantee. It is evidence that the major parts of your application are informed, credible, and prepared with enough time.",
         bullets: [
-          "Green flags include sustained academic readiness, informed dental exposure, strong letters, a coherent motivation, and a funded application plan.",
-          "Reasons to wait can include an unresolved academic pattern, rushed testing, thin exposure, unclear motivation, or an unaffordable school list.",
-          "No school is a true safety; readiness is about presenting your strongest realistic application, not guaranteeing an outcome.",
+          "Treat red flags as areas to investigate, not automatic disqualifiers.",
+          "Build green flags through sustained work and reflection rather than last-minute box-checking.",
+          "No school is a true safety; use readiness to make a stronger decision, not to predict an outcome.",
         ],
+      },
+      {
+        id: "gap-year",
+        title: "Use a gap year intentionally",
+        summary:
+          "A well-planned gap year can strengthen academics, dental exposure, service, finances, testing, or application quality while clarifying your motivation.",
+        bullets: [
+          "Name the specific weakness or constraint the extra time is meant to address.",
+          "Choose measurable work such as targeted coursework, sustained employment or service, a deliberate DAT plan, or deeper clinical exposure.",
+          "Set deadlines for letters, writing, school research, and finances so the year does not become an indefinite delay.",
+        ],
+        note: "A gap year is useful when the plan changes the application—not simply the calendar.",
       },
     ],
     sources: officialSources,
     nextSlug: "experiences-guide",
-  },
-  {
+  },  {
     slug: "experiences-guide",
     title: "Experiences Guide",
     eyebrow: "Depth over box-checking",
@@ -417,7 +396,7 @@ export const guides: GuideData[] = [
         id: "retakes",
         title: "Retesting rules",
         summary:
-          "The verified 2026 seed lists a 60-day waiting period and a maximum of four administrations in a rolling 12-month period.",
+          "The 2026 Candidate Guide lists a 60-day waiting period and a maximum of four administrations in a rolling 12-month period.",
         bullets: [
           "After three or more attempts, additional permission and proof of a recent application may be required.",
           "Retake only with a specific diagnosis and a materially different preparation plan.",
@@ -430,7 +409,7 @@ export const guides: GuideData[] = [
         summary:
           "The verified 2026 exam fee is $580; rescheduling, added score reports, preparation materials, and travel can add to the total.",
         bullets: [
-          "Schools selected at application are included for score reporting under the current seed guidance.",
+          "Schools selected at application are included for score reporting under current guidance.",
           "A limited fee-waiver program may reduce the exam fee for eligible candidates.",
         ],
       },
@@ -608,7 +587,7 @@ export const guides: GuideData[] = [
         id: "dates",
         title: "Verified 2026–27 cycle dates",
         summary:
-          "The seed lists May 12, 2026 as opening day and June 2, 2026 as the first submission date.",
+          "The 2026–27 cycle opens May 12, 2026, with submissions beginning June 2, 2026.",
         bullets: [
           "First academic update window: August 13–September 29, 2026.",
           "Second academic update window: December 1, 2026–February 5, 2027.",
@@ -620,7 +599,7 @@ export const guides: GuideData[] = [
         id: "fees",
         title: "Application fees",
         summary:
-          "The verified seed lists $264 for the first school and $115 for each additional school.",
+          "The 2026–27 application fee is $264 for the first school and $115 for each additional school.",
         bullets: [
           "Two schools: $379; five schools: $724; ten schools: $1,299.",
           "Supplemental fees are separate and vary by school.",
@@ -631,9 +610,9 @@ export const guides: GuideData[] = [
         id: "fap",
         title: "Fee Assistance Program",
         summary:
-          "For the seeded cycle, the FAP window was April 15–May 15, 2026 and coverage applied to three dental-school applications.",
+          "For the 2026–27 cycle, the FAP window was April 15–May 15, 2026 and coverage applied to three dental-school applications.",
         bullets: [
-          "The seed lists a $494 waiver value.",
+          "The fee waiver is valued at $494.",
           "Covered applications may need to be submitted together to use the full benefit.",
           "Confirm eligibility, timing, and current terms on the official FAP site.",
         ],
@@ -809,7 +788,7 @@ export const guides: GuideData[] = [
       },
       {
         id: "questions",
-        title: "Recurring question families",
+        title: "Common interview questions and how to approach them",
         summary:
           "Questions often center on motivation, fit, experiences, strengths, setbacks, teamwork, ethics, and current issues.",
         bullets: [
@@ -923,7 +902,7 @@ export const routeCards = [
   {
     slug: "roadmap",
     label: "Roadmap",
-    description: "See the application process from exploration to interview.",
+    description: "Plan from first-year college through acceptance.",
     group: "Start",
   },
   {
@@ -964,14 +943,20 @@ export const routeCards = [
   },
   {
     slug: "application-costs",
+    label: "Application Costs",
+    description: "Review official fees and often-missed expenses.",
+    group: "Apply",
+  },
+  {
+    slug: "cost-planner",
     label: "Cost Planner",
-    description: "Estimate official fees and flexible expenses.",
+    description: "Estimate your personal pre-matriculation budget.",
     group: "Apply",
   },
   {
     slug: "school-directory",
     label: "School Directory",
-    description: "Search all 87 seeded dental programs.",
+    description: "Search all 87 dental programs.",
     group: "Apply",
   },
   {

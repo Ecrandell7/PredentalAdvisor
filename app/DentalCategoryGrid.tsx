@@ -42,7 +42,7 @@ const categories = [
   {
     href: "/school-directory",
     label: "Dental schools",
-    detail: "Research 87 seeded programs in the U.S. and Canada.",
+    detail: "Research 87 dental programs in the U.S. and Canada.",
     icon: GraduationCap,
     code: "05",
   },
@@ -75,7 +75,7 @@ export default function DentalCategoryGrid() {
       <div className="section-heading split-heading reveal">
         <div>
           <span className="eyebrow">Predental reference library</span>
-          <h2 id="category-heading">Every major step, organized like a clinical chart.</h2>
+          <h2 id="category-heading">Every major step.</h2>
         </div>
         <p>
           Open the category you need now. Each guide keeps the important answer,

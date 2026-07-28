@@ -46,6 +46,14 @@ import {
 import verifiedApplicationValues from "./data/verifiedApplicationValues";
 import DentalCategoryGrid from "./DentalCategoryGrid";
 import DatScoreConcordance from "./DatScoreConcordance";
+import {
+  ApplicationCostsReference,
+  DatCostReference,
+  InterviewQuestionGrid,
+  ReadinessFlags,
+  RoadmapTimeline,
+  SchoolListChecklist,
+} from "./AdvisorEnhancements";
 
 type SchoolTier = "reach" | "target" | "baseline";
 type ViewMode = "grid" | "list";
@@ -475,6 +483,10 @@ function Footer() {
       <div className="footer-bottom">
         <span>Independent educational resource</span>
         <span>Verify requirements with official programs before acting.</span>
+        <span className="signal-pill">
+          <span />
+          Verified guidance · 2026–27 cycle
+        </span>
       </div>
     </footer>
   );
@@ -532,17 +544,19 @@ function HomePage({
         <div className="ambient ambient-two" />
         <div className="hero-grid">
           <div className="hero-copy">
-            <span className="signal-pill">
-              <span />
-              Verified guidance · 2026–27 cycle
-            </span>
             <h1>
-              Your next step to dental school, <em>made clear.</em>
+              Your Next Step to Dental School,{" "}
+              <em>
+                Made Clear.
+                <span className="hero-title-tooth" aria-hidden="true">
+                  <FontAwesomeIcon icon={faTooth} />
+                </span>
+              </em>
             </h1>
             <p className="hero-lead">
-              Direct, source-backed guidance for exploring dentistry, preparing for the DAT,
-              building your application, and comparing schools—with the next action
-              for each stage.
+              Curated with the perspective of a current D2 dental student, this source-backed
+              guide helps you explore dentistry, prepare for the DAT, build your application,
+              and compare schools—with a clear next step at every stage.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#stage-finder">
@@ -614,6 +628,8 @@ function HomePage({
           <span>Apply</span>
           <span />
           <span>Interview</span>
+          <span />
+          <span className="journey-goal">Acceptance</span>
         </div>
       </section>
 
@@ -732,7 +748,7 @@ function HomePage({
             <div className="feature-icon">
               <GraduationCap />
             </div>
-            <span className="eyebrow">87 seeded programs</span>
+            <span className="eyebrow">87 dental programs</span>
             <h3>Research schools in one structured view.</h3>
             <p>Search location, metrics, tuition, requirements, and residency context.</p>
             <Link href="/school-directory">
@@ -947,6 +963,14 @@ function GuidePage({
                   {section.note && <p className="section-note">{section.note}</p>}
                   {slug === "dat-strategy" && section.id === "scale" && (
                     <DatScoreConcordance />
+                  )}
+                  {slug === "dat-strategy" && section.id === "cost" && (
+                    <DatCostReference compact />
+                  )}
+                  {slug === "roadmap" && section.id === "timeline" && <RoadmapTimeline />}
+                  {slug === "roadmap" && section.id === "readiness" && <ReadinessFlags />}
+                  {slug === "interviews" && section.id === "questions" && (
+                    <InterviewQuestionGrid />
                   )}
                 </article>
               </Reveal>
@@ -1294,7 +1318,7 @@ function DirectoryPage({
   return (
     <>
       <PageHero
-        eyebrow="Explore 87 seeded programs"
+        eyebrow="Explore 87 dental programs"
         title="Dental School Directory"
         description="Search and compare location, tuition, admissions context, requirements, and program details—then verify your shortlist directly with each school."
         meta={
@@ -1431,7 +1455,7 @@ function DirectoryPage({
           <div>
             <strong>Use this as a research starting point.</strong>
             <p>
-              Seeded values reflect source data compiled for the 2024–25 academic
+              Values reflect source data compiled for the 2024–25 academic
               context where reported. Policies and costs change; verify every requirement
               with the school before applying.
             </p>
@@ -1486,6 +1510,25 @@ function money(value: number) {
     currency: "USD",
     maximumFractionDigits: 0,
   }).format(value);
+}
+
+function ApplicationCostsPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Reference first, budget second"
+        title="Application Costs"
+        description="Review the official DAT and ADEA AADSAS fees, fee-assistance details, and often-missed expenses before estimating your personal total."
+        meta={
+          <>
+            <span><ShieldCheck size={15} /> Official values labeled</span>
+            <span><Calculator size={15} /> Separate planning tool</span>
+          </>
+        }
+      />
+      <ApplicationCostsReference />
+    </>
+  );
 }
 
 function CostPlannerPage() {
@@ -1548,6 +1591,15 @@ function CostPlannerPage() {
           </>
         }
       />
+      <section className="section planner-reference-link">
+        <div>
+          <span className="eyebrow">Need the fee details?</span>
+          <p>Review the official DAT, AADSAS, fee-assistance, and variable-cost reference before adjusting your estimate.</p>
+        </div>
+        <Link className="button button-secondary" href="/application-costs">
+          Review application costs <ArrowRight size={16} />
+        </Link>
+      </section>
       <section className="section cost-layout">
         <main className="cost-inputs">
           <div className="cost-group">
@@ -1672,7 +1724,7 @@ function CostPlannerPage() {
             </span>
           </div>
           <button className="reset-total" type="button" onClick={reset}>
-            Reset to seeded assumptions
+            Reset assumptions
           </button>
           <div className="estimate-note">
             <Compass size={18} />
@@ -1690,7 +1742,7 @@ function CostPlannerPage() {
             <h2>Precision without false certainty.</h2>
           </div>
           <p>
-            The transferred seed distinguishes published values from calculations,
+            The cost planner distinguishes published values from calculations,
             benchmarks, estimates, and fields that need your input.
           </p>
         </div>
@@ -1768,6 +1820,7 @@ function SchoolListBuilderPage({
           </>
         }
       />
+      <SchoolListChecklist />
       <section className="section builder-layout">
         <aside className="builder-picker">
           <span className="eyebrow">Add programs</span>
@@ -2085,7 +2138,7 @@ function AboutPage() {
         <div>
           <ShieldCheck size={26} />
           <span>
-            <strong>Educational, not institutional.</strong>
+            <strong>A helpful guide for your journey.</strong>
             <p>
               Predental Advisor is not an admissions office and cannot guarantee an
               outcome. Program requirements, policies, costs, and timelines should be
@@ -2180,6 +2233,8 @@ export default function SiteApp({ route = "" }: { route?: string }) {
   } else if (route === "school-list-builder") {
     content = <SchoolListBuilderPage state={state} setState={setState} />;
   } else if (route === "application-costs") {
+    content = <ApplicationCostsPage />;
+  } else if (route === "cost-planner") {
     content = <CostPlannerPage />;
   } else if (route === "resources") {
     content = <ResourcesPage state={state} />;

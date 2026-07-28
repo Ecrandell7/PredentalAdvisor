@@ -8,6 +8,7 @@ import "./logo-refinement.css";
 import "./journey-tooth-refinement.css";
 import "./hero-dental-motif.css";
 import "./usability-refinements.css";
+import "./advisor-enhancements.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("http://localhost:3000"),

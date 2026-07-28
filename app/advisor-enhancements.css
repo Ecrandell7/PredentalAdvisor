@@ -1,0 +1,813 @@
+/* Restored applicant-reference features: costs, roadmap, interview practice, and school-list guidance. */
+
+.hero-bottom-line .journey-goal {
+  color: var(--gold-soft, var(--gold));
+  font-weight: 900;
+  text-shadow: 0 0 18px rgba(228, 184, 93, 0.28);
+}
+
+.enhancement-heading {
+  margin-bottom: 24px;
+}
+
+.enhancement-heading h3 {
+  margin: 8px 0 8px;
+  font: 500 clamp(1.8rem, 3vw, 2.55rem)/1.04 var(--display);
+  letter-spacing: -0.035em;
+}
+
+.enhancement-heading p,
+.application-cost-overview .split-heading > p,
+.aadsas-cost-section .split-heading > p,
+.hidden-costs-section .split-heading > p,
+.school-list-guidance .split-heading > p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.enhancement-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(114, 167, 255, 0.32);
+  border-radius: 12px;
+  background: rgba(114, 167, 255, 0.09);
+  color: var(--blue-soft);
+}
+
+.dat-cost-reference {
+  border: 1px solid rgba(114, 167, 255, 0.24);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 92% 4%, rgba(114, 167, 255, 0.12), transparent 34%),
+    linear-gradient(145deg, rgba(41, 52, 60, 0.96), rgba(29, 35, 34, 0.98));
+  padding: clamp(24px, 4vw, 42px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2), inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.dat-cost-reference.compact {
+  margin-top: 30px;
+  padding: 24px;
+}
+
+.cost-reference-grid,
+.official-cost-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cost-reference-card,
+.official-cost-grid article {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-top-color: rgba(114, 167, 255, 0.55);
+  border-radius: 16px;
+  background: rgba(19, 24, 25, 0.56);
+  padding: 20px;
+}
+
+.cost-reference-card small,
+.official-cost-grid small {
+  display: block;
+  min-height: 32px;
+  margin: 18px 0 7px;
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 760;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cost-reference-card strong,
+.official-cost-grid strong {
+  display: block;
+  color: var(--text);
+  font: 600 1.55rem var(--display);
+}
+
+.cost-reference-card p,
+.official-cost-grid p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.reschedule-reference {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.7fr) 1.3fr;
+  gap: 22px;
+  align-items: center;
+  margin-top: 12px;
+  border: 1px solid rgba(228, 184, 93, 0.22);
+  border-radius: 16px;
+  background: rgba(228, 184, 93, 0.055);
+  padding: 18px 20px;
+}
+
+.reschedule-reference > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reschedule-reference small,
+.reschedule-reference strong {
+  display: block;
+}
+
+.reschedule-reference small {
+  color: var(--gold-soft);
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reschedule-reference strong {
+  margin-top: 3px;
+  font-size: 0.78rem;
+}
+
+.reschedule-reference dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+
+.reschedule-reference dl div {
+  border-left: 1px solid var(--line);
+  padding: 4px 14px;
+}
+
+.reschedule-reference dt {
+  color: var(--muted);
+  font-size: 0.62rem;
+  line-height: 1.4;
+}
+
+.reschedule-reference dd {
+  margin: 5px 0 0;
+  color: var(--gold-soft);
+  font-weight: 850;
+}
+
+.dat-cost-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.dat-cost-notes article {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(114, 167, 255, 0.055);
+  padding: 16px;
+}
+
+.dat-cost-notes article > svg {
+  color: var(--blue-soft);
+}
+
+.dat-cost-notes article.warning-note {
+  border-color: rgba(212, 154, 120, 0.28);
+  background: rgba(212, 154, 120, 0.07);
+}
+
+.dat-cost-notes article.warning-note > svg {
+  color: var(--warning);
+}
+
+.dat-cost-notes strong {
+  display: block;
+  font-size: 0.75rem;
+}
+
+.dat-cost-notes p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 0.67rem;
+  line-height: 1.55;
+}
+
+.enhancement-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.enhancement-sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--blue-soft);
+  font-size: 0.67rem;
+  font-weight: 760;
+  padding: 8px 11px;
+  text-decoration: none;
+}
+
+.enhancement-sources a:hover {
+  border-color: rgba(114, 167, 255, 0.42);
+  background: rgba(114, 167, 255, 0.08);
+}
+
+.roadmap-enhancement,
+.readiness-flags,
+.interview-question-grid {
+  margin-top: 30px;
+}
+
+.timeline-track {
+  position: relative;
+  display: grid;
+  gap: 14px;
+}
+
+.timeline-track::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 22px;
+  width: 1px;
+  background: linear-gradient(var(--blue-bright), var(--gold-bright));
+  opacity: 0.55;
+}
+
+.timeline-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 16px;
+}
+
+.timeline-node {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(114, 167, 255, 0.44);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--blue-soft);
+  font-size: 0.62rem;
+  font-weight: 900;
+}
+
+.timeline-card.acceptance .timeline-node {
+  border-color: rgba(228, 184, 93, 0.58);
+  color: var(--gold-soft);
+  box-shadow: 0 0 24px rgba(228, 184, 93, 0.13);
+}
+
+.timeline-card-body {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(41, 46, 44, 0.72);
+  padding: 20px;
+}
+
+.timeline-card.acceptance .timeline-card-body {
+  border-color: rgba(228, 184, 93, 0.33);
+  background: linear-gradient(135deg, rgba(228, 184, 93, 0.11), rgba(41, 46, 44, 0.74));
+}
+
+.timeline-card-body h3 {
+  margin: 6px 0 14px;
+  font: 520 1.4rem/1.1 var(--display);
+}
+
+.article-section .timeline-card-body ul {
+  gap: 7px;
+}
+
+.article-section .timeline-card-body li {
+  font-size: 0.75rem;
+}
+
+.timeline-watch {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  margin: 15px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.55;
+  padding-top: 13px;
+}
+
+.timeline-watch svg {
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+.readiness-flags {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.flag-column {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(41, 46, 44, 0.7);
+}
+
+.flag-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 18px;
+}
+
+.flag-heading small,
+.flag-heading strong {
+  display: block;
+}
+
+.flag-heading small {
+  color: var(--muted);
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.flag-heading strong {
+  margin-top: 3px;
+  font-size: 0.79rem;
+}
+
+.red-flags .flag-heading > svg,
+.red-flags > article > svg {
+  color: var(--warning);
+}
+
+.green-flags .flag-heading > svg,
+.green-flags > article > svg {
+  color: var(--mint-bright);
+}
+
+.flag-column > article {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding: 15px 18px;
+}
+
+.flag-column > article:last-child {
+  border-bottom: 0;
+}
+
+.flag-column > article h3 {
+  margin: 0 0 4px;
+  font-size: 0.76rem;
+}
+
+.flag-column > article p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.67rem;
+  line-height: 1.55;
+}
+
+.interview-question-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.interview-question-grid > article {
+  border: 1px solid var(--line);
+  border-top-color: rgba(228, 184, 93, 0.45);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(47, 52, 50, 0.78), rgba(30, 35, 34, 0.9));
+  padding: 22px;
+}
+
+.interview-question-grid h3 {
+  margin: 18px 0 8px;
+  font: 520 1.38rem/1.1 var(--display);
+}
+
+.interview-question-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.73rem;
+  line-height: 1.65;
+}
+
+.interview-question-grid article > div:last-child {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px;
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 0.65rem;
+  line-height: 1.5;
+  padding-top: 13px;
+}
+
+.interview-question-grid article > div:last-child svg {
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+.application-cost-overview,
+.cost-reference-section,
+.aadsas-cost-section,
+.fap-section,
+.hidden-costs-section {
+  padding-top: 82px;
+  padding-bottom: 82px;
+}
+
+.application-cost-overview,
+.aadsas-cost-section,
+.fap-section,
+.hidden-costs-section,
+.school-list-guidance {
+  border-top: 1px solid var(--line);
+}
+
+.official-cost-grid article > svg {
+  color: var(--gold-soft);
+}
+
+.aadsas-formula {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid rgba(114, 167, 255, 0.24);
+  border-radius: 18px;
+  background: rgba(41, 46, 44, 0.7);
+}
+
+.aadsas-formula article {
+  border-right: 1px solid var(--line);
+  padding: 23px;
+}
+
+.aadsas-formula article:last-child {
+  border-right: 0;
+}
+
+.aadsas-formula small,
+.aadsas-formula strong,
+.aadsas-formula span {
+  display: block;
+}
+
+.aadsas-formula small {
+  color: var(--blue-soft);
+  font-size: 0.65rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.aadsas-formula strong {
+  margin: 12px 0 6px;
+  color: var(--text);
+  font: 560 2rem var(--display);
+}
+
+.aadsas-formula span {
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+
+.canadian-cost-note,
+.school-list-warning {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  border: 1px solid rgba(228, 184, 93, 0.25);
+  border-radius: 15px;
+  background: rgba(228, 184, 93, 0.065);
+  padding: 17px 19px;
+}
+
+.canadian-cost-note > svg,
+.school-list-warning > svg {
+  color: var(--gold);
+}
+
+.canadian-cost-note strong,
+.school-list-warning strong {
+  font-size: 0.78rem;
+}
+
+.canadian-cost-note p,
+.school-list-warning p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.69rem;
+  line-height: 1.55;
+}
+
+.school-list-warning a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gold-soft);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.fap-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: 24px 44px;
+  border: 1px solid rgba(114, 167, 255, 0.28);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(114, 167, 255, 0.14), transparent 38%),
+    var(--surface);
+  padding: clamp(25px, 4vw, 42px);
+}
+
+.fap-panel h2 {
+  margin: 9px 0 10px;
+  font: 500 clamp(2rem, 3.5vw, 3rem)/1 var(--display);
+}
+
+.fap-panel p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.fap-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(18, 23, 24, 0.42);
+}
+
+.fap-facts span {
+  border-right: 1px solid var(--line);
+  padding: 16px;
+}
+
+.fap-facts span:last-child {
+  border-right: 0;
+}
+
+.fap-facts small,
+.fap-facts strong {
+  display: block;
+}
+
+.fap-facts small {
+  min-height: 32px;
+  color: var(--muted);
+  font-size: 0.6rem;
+}
+
+.fap-facts strong {
+  margin-top: 6px;
+  color: var(--gold-soft);
+  font-size: 0.78rem;
+}
+
+.fap-note,
+.fap-panel .enhancement-sources {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.hidden-cost-grid,
+.school-check-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hidden-cost-grid article,
+.school-check-grid article {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 22px;
+}
+
+.hidden-cost-grid article > svg,
+.school-check-grid article > svg {
+  color: var(--blue-soft);
+}
+
+.hidden-cost-grid h3,
+.school-check-grid h3 {
+  margin: 18px 0 7px;
+  font: 520 1.3rem var(--display);
+}
+
+.hidden-cost-grid strong {
+  color: var(--gold-soft);
+  font-size: 0.8rem;
+}
+
+.hidden-cost-grid p,
+.school-check-grid p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+.cost-planner-cta,
+.planner-reference-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.cost-planner-cta {
+  border: 1px solid rgba(228, 184, 93, 0.25);
+  border-radius: 22px;
+  background: linear-gradient(120deg, rgba(228, 184, 93, 0.1), rgba(114, 167, 255, 0.07));
+  margin-bottom: 80px;
+  padding: 34px;
+}
+
+.cost-planner-cta h2 {
+  margin: 8px 0;
+  font: 500 clamp(2rem, 3.5vw, 3rem)/1 var(--display);
+}
+
+.cost-planner-cta p,
+.planner-reference-link p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.planner-reference-link {
+  padding-top: 34px;
+  padding-bottom: 34px;
+}
+
+.button.button-secondary {
+  flex: 0 0 auto;
+  border: 1px solid rgba(114, 167, 255, 0.28);
+  background: rgba(114, 167, 255, 0.08);
+  color: var(--blue-soft);
+}
+
+.button.button-secondary:hover {
+  border-color: rgba(114, 167, 255, 0.5);
+  background: rgba(114, 167, 255, 0.13);
+}
+
+.school-list-guidance {
+  padding-top: 78px;
+  padding-bottom: 60px;
+}
+
+@media (max-width: 980px) {
+  .cost-reference-grid,
+  .official-cost-grid,
+  .aadsas-formula {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aadsas-formula article:nth-child(2) {
+    border-right: 0;
+  }
+
+  .aadsas-formula article:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .dat-cost-notes,
+  .hidden-cost-grid,
+  .school-check-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fap-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .cost-reference-grid,
+  .official-cost-grid,
+  .aadsas-formula,
+  .dat-cost-notes,
+  .readiness-flags,
+  .interview-question-grid,
+  .hidden-cost-grid,
+  .school-check-grid,
+  .fap-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .reschedule-reference {
+    grid-template-columns: 1fr;
+  }
+
+  .reschedule-reference dl {
+    grid-template-columns: 1fr;
+  }
+
+  .reschedule-reference dl div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 10px 0;
+  }
+
+  .reschedule-reference dd {
+    margin: 0;
+  }
+
+  .aadsas-formula article,
+  .aadsas-formula article:nth-child(2) {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .aadsas-formula article:last-child {
+    border-bottom: 0;
+  }
+
+  .fap-facts span,
+  .fap-facts span:last-child {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fap-facts span:last-child {
+    border-bottom: 0;
+  }
+
+  .canadian-cost-note,
+  .school-list-warning {
+    grid-template-columns: auto 1fr;
+  }
+
+  .school-list-warning a {
+    grid-column: 1 / -1;
+  }
+
+  .cost-planner-cta,
+  .planner-reference-link {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cost-planner-cta {
+    width: min(calc(100% - 40px), var(--max));
+    padding: 25px;
+  }
+}
+.hero-title-tooth {
+  display: inline-grid;
+  width: 0.48em;
+  height: 0.48em;
+  place-items: center;
+  margin-left: 0.16em;
+  vertical-align: 0.06em;
+  transform: rotate(7deg);
+  filter: drop-shadow(0 3px 7px rgba(228, 184, 93, 0.12));
+}
+
+.hero-title-tooth svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hero-title-tooth path {
+  fill: none;
+  stroke: var(--gold-bright, var(--gold));
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
