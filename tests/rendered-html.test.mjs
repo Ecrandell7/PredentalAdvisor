@@ -67,7 +67,11 @@ test("renders the core reference and tool routes", async () => {
   for (const [pathname, expected] of routes) {
     const response = await render(pathname);
     assert.equal(response.status, 200, pathname);
-    assert.match(await response.text(), expected);
+    const html = await response.text();
+    assert.match(html, expected);
+    if (pathname === "/school-directory") {
+      assert.doesNotMatch(html, /Missing values preserved/);
+    }
   }
 });
 

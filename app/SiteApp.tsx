@@ -1357,9 +1357,7 @@ function DirectoryPage({
             <span>
               <Map size={15} /> {dentalSchoolRegions.length} regions
             </span>
-            <span>
-              <ShieldCheck size={15} /> Missing values preserved
-            </span>
+
           </>
         }
       />
