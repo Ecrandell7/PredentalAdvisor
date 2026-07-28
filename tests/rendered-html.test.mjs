@@ -41,6 +41,8 @@ test("renders the finished Predental Advisor homepage", async () => {
   assert.match(html, /Predental reference library/);
   assert.match(html, /Track the milestone guides you have visited/);
   assert.match(html, /All guides/);
+  assert.match(html, /aria-controls="mobile-navigation"/);
+  assert.match(html, /aria-label="Open navigation"[^>]*aria-expanded="false"/);
   assert.match(html, /Ctrl \/ ⌘ K/);
   assert.doesNotMatch(html, /Sources and status labels/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);

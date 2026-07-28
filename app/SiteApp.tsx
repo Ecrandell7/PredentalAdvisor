@@ -181,8 +181,24 @@ function Header({
     setGuideOpen(false);
   }, [route]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    document.body.classList.add("modal-open");
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.body.classList.remove("modal-open");
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="site-header">
+    <>
+      <header className="site-header">
       <div className="header-shell">
         <Link className="brand" href="/" aria-label="Predental Advisor home">
           <BrandMark />
@@ -236,6 +252,8 @@ function Header({
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label="Open navigation"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             <Menu />
           </button>
@@ -267,10 +285,13 @@ function Header({
         </div>
       )}
 
+      </header>
+
       {menuOpen && (
         <div className="mobile-drawer-backdrop" onClick={() => setMenuOpen(false)}>
           <div
             className="mobile-drawer"
+            id="mobile-navigation"
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
@@ -288,7 +309,14 @@ function Header({
                 <X />
               </button>
             </div>
-            <button className="mobile-search" type="button" onClick={onOpenSearch}>
+            <button
+              className="mobile-search"
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenSearch();
+              }}
+            >
               <Search size={18} /> Search guides and schools
             </button>
             <div className="mobile-nav-groups">
@@ -307,7 +335,7 @@ function Header({
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
 
