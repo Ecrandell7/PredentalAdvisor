@@ -1,0 +1,159 @@
+/* Degree-neutral dental linework replaces the former DMD watermark. */
+.home-hero::before {
+  display: none;
+}
+
+.hero-dental-motif {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 650px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-dental-outline {
+  position: absolute;
+  display: block;
+}
+
+.hero-outline-tooth {
+  top: 36px;
+  right: 5%;
+  width: 290px;
+  height: 330px;
+  color: var(--blue-bright);
+  opacity: 0.085;
+  transform: rotate(7deg);
+}
+
+.hero-outline-tooth svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-outline-tooth path {
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 13px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-outline-mirror {
+  top: 64px;
+  right: 35%;
+  width: 154px;
+  height: 154px;
+  border: 3px solid var(--gold-bright);
+  border-radius: 50%;
+  opacity: 0.09;
+  transform: rotate(-27deg);
+  box-shadow: inset 0 0 0 8px rgba(228, 184, 93, 0.08);
+}
+
+.hero-outline-mirror::after {
+  content: "";
+  position: absolute;
+  top: 145px;
+  left: 69px;
+  width: 16px;
+  height: 260px;
+  border: 3px solid var(--gold-bright);
+  border-radius: 0 0 999px 999px;
+  background: rgba(228, 184, 93, 0.025);
+}
+
+.hero-outline-handpiece {
+  right: 10%;
+  bottom: 38px;
+  width: 310px;
+  height: 58px;
+  border: 3px solid var(--mint-bright);
+  border-radius: 28px 13px 13px 28px;
+  opacity: 0.075;
+  transform: rotate(-19deg);
+}
+
+.hero-outline-handpiece::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: -48px;
+  width: 52px;
+  height: 40px;
+  border: 3px solid var(--mint-bright);
+  border-radius: 18px 6px 6px 18px;
+}
+
+.hero-outline-handpiece::after {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: -116px;
+  width: 70px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--mint-bright);
+  box-shadow: -7px 0 0 1px rgba(135, 210, 192, 0.24);
+}
+
+@media (max-width: 900px) {
+  .hero-dental-motif {
+    height: 590px;
+  }
+
+  .hero-outline-tooth {
+    top: 42px;
+    right: -76px;
+    width: 245px;
+    height: 280px;
+    opacity: 0.07;
+  }
+
+  .hero-outline-mirror {
+    top: 102px;
+    left: -56px;
+    right: auto;
+    width: 128px;
+    height: 128px;
+    opacity: 0.075;
+  }
+
+  .hero-outline-mirror::after {
+    top: 120px;
+    left: 56px;
+    height: 215px;
+  }
+
+  .hero-outline-handpiece {
+    right: -100px;
+    bottom: 22px;
+    width: 270px;
+    opacity: 0.06;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-dental-motif {
+    height: 560px;
+  }
+
+  .hero-outline-tooth {
+    top: 58px;
+    right: -96px;
+    opacity: 0.055;
+  }
+
+  .hero-outline-mirror {
+    top: 132px;
+    left: -78px;
+    opacity: 0.06;
+  }
+
+  .hero-outline-handpiece {
+    right: -150px;
+    bottom: 40px;
+    opacity: 0.05;
+  }
+}

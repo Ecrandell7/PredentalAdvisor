@@ -1,0 +1,693 @@
+/*
+ * Student-energy color pass
+ * Keeps the clinical charcoal foundation while adding purposeful blue, gold,
+ * and mint hierarchy to borders, actions, labels, and information blocks.
+ */
+
+:root {
+  --blue-bright: #72a7ff;
+  --blue-soft: #9cc2ff;
+  --blue-deep: #386fc7;
+  --gold-bright: #e4b85d;
+  --gold-soft: #f0d28f;
+  --mint-bright: #87d2c0;
+  --violet-soft: #a5a7f7;
+  --line: rgba(125, 166, 222, 0.17);
+  --line-dark: rgba(150, 186, 232, 0.14);
+  --muted: #b5bfba;
+  --cyan-deep: var(--blue-bright);
+  --blue: var(--blue-bright);
+  --gold: var(--gold-bright);
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(56, 111, 199, 0.055), transparent 28rem),
+    radial-gradient(circle at 88% 68%, rgba(228, 184, 93, 0.035), transparent 32rem),
+    var(--paper);
+}
+
+.site-header {
+  border-bottom-color: rgba(114, 167, 255, 0.18);
+}
+
+.brand-mark {
+  border-color: rgba(114, 167, 255, 0.4);
+  background:
+    linear-gradient(145deg, rgba(114, 167, 255, 0.14), rgba(135, 210, 192, 0.04)),
+    #222725;
+}
+
+.brand em {
+  color: var(--gold-soft);
+}
+
+.desktop-nav > a.active::after,
+.nav-guide-button.active::after {
+  background: linear-gradient(90deg, var(--blue-bright), var(--gold-bright));
+}
+
+.header-cta,
+.button-primary {
+  background: linear-gradient(135deg, #78adff, #578ce3);
+  color: #111725;
+  box-shadow: 0 12px 28px rgba(56, 111, 199, 0.23);
+}
+
+.header-cta:hover,
+.button-primary:hover {
+  background: linear-gradient(135deg, #9ac3ff, #72a7ff);
+}
+
+.eyebrow {
+  color: var(--blue-soft);
+}
+
+.mega-groups h3,
+.mobile-nav-groups h3,
+.footer-links h3 {
+  color: var(--gold-soft);
+}
+
+.home-hero {
+  background:
+    radial-gradient(ellipse at 82% 27%, rgba(69, 117, 194, 0.2), transparent 40%),
+    radial-gradient(ellipse at 17% 100%, rgba(228, 184, 93, 0.09), transparent 36%),
+    linear-gradient(132deg, #151918 0%, #252b2a 51%, #18202a 100%);
+}
+
+.home-hero::before {
+  color: rgba(114, 167, 255, 0.032);
+}
+
+.signal-pill {
+  border-color: rgba(228, 184, 93, 0.27);
+  background: rgba(228, 184, 93, 0.07);
+}
+
+.signal-pill > span {
+  background: var(--gold-bright);
+  box-shadow: 0 0 0 3px rgba(228, 184, 93, 0.16);
+}
+
+.hero-copy h1 em {
+  color: var(--blue-soft);
+  text-shadow: 0 8px 35px rgba(56, 111, 199, 0.2);
+}
+
+.hero-trust svg {
+  color: var(--gold-bright);
+}
+
+.journey-visual {
+  border-color: rgba(114, 167, 255, 0.24);
+  background:
+    linear-gradient(90deg, rgba(114, 167, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(145deg, #313937, #20252a);
+  box-shadow:
+    0 35px 85px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(228, 184, 93, 0.04),
+    inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.journey-visual::after {
+  color: var(--gold-soft);
+}
+
+.visual-core {
+  border-color: rgba(114, 167, 255, 0.18);
+  background:
+    linear-gradient(135deg, rgba(114, 167, 255, 0.13), transparent 52%),
+    linear-gradient(315deg, rgba(228, 184, 93, 0.06), transparent 45%),
+    #252b2a;
+}
+
+.visual-core span {
+  color: var(--gold-soft);
+}
+
+.orbit-node {
+  border-color: rgba(135, 210, 192, 0.15);
+}
+
+.orbit-node:hover,
+.orbit-node.active {
+  border-color: rgba(114, 167, 255, 0.65);
+  background: rgba(56, 111, 199, 0.2);
+  box-shadow: inset 3px 0 var(--blue-bright);
+}
+
+.orbit-node span {
+  background: rgba(114, 167, 255, 0.13);
+  color: var(--blue-soft);
+}
+
+.visual-card {
+  border-color: rgba(228, 184, 93, 0.15);
+}
+
+.visual-card > svg {
+  color: var(--gold-bright);
+}
+
+.hero-bottom-line {
+  color: rgba(231, 235, 232, 0.46);
+}
+
+.hero-bottom-line > span:nth-child(even) {
+  background: linear-gradient(90deg, rgba(114, 167, 255, 0.18), rgba(228, 184, 93, 0.5));
+}
+
+/* Give the homepage reference blocks separation and distinct category color. */
+.dental-categories {
+  border-top-color: rgba(114, 167, 255, 0.2);
+}
+
+.dental-category-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  border: 0;
+}
+
+.dental-category-card {
+  --card-accent: var(--blue-bright);
+  --card-tint: rgba(114, 167, 255, 0.085);
+  min-height: 285px;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 31%, transparent);
+  border-radius: 17px;
+  background:
+    linear-gradient(160deg, var(--card-tint), transparent 52%),
+    var(--surface);
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.11),
+    inset 0 3px var(--card-accent);
+}
+
+.dental-category-card:nth-child(2),
+.dental-category-card:nth-child(6) {
+  --card-accent: var(--gold-bright);
+  --card-tint: rgba(228, 184, 93, 0.075);
+}
+
+.dental-category-card:nth-child(3),
+.dental-category-card:nth-child(7) {
+  --card-accent: var(--mint-bright);
+  --card-tint: rgba(135, 210, 192, 0.07);
+}
+
+.dental-category-card:nth-child(4),
+.dental-category-card:nth-child(8) {
+  --card-accent: var(--violet-soft);
+  --card-tint: rgba(165, 167, 247, 0.07);
+}
+
+.dental-category-card:hover {
+  border-color: color-mix(in srgb, var(--card-accent) 56%, transparent);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--card-accent) 14%, transparent), transparent 56%),
+    #303634;
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.2),
+    inset 0 3px var(--card-accent);
+}
+
+.category-code,
+.category-link {
+  color: var(--card-accent);
+}
+
+.category-icon {
+  border-color: color-mix(in srgb, var(--card-accent) 39%, transparent);
+  background: color-mix(in srgb, var(--card-accent) 11%, transparent);
+  color: var(--card-accent);
+}
+
+.dental-category-card strong {
+  color: #f6f4ee;
+}
+
+.dental-category-card small {
+  color: #bdc6c1;
+}
+
+.stage-tabs {
+  gap: 7px;
+  border: 0;
+}
+
+.stage-tabs button {
+  border: 1px solid var(--line);
+  border-radius: 11px 11px 0 0;
+}
+
+.stage-tabs button:first-child {
+  border-left: 1px solid var(--line);
+}
+
+.stage-tabs button.active {
+  border-color: rgba(114, 167, 255, 0.38);
+  background: linear-gradient(180deg, rgba(114, 167, 255, 0.11), var(--surface));
+}
+
+.stage-tabs button.active::after {
+  background: linear-gradient(90deg, var(--blue-bright), var(--gold-bright));
+}
+
+.stage-panel {
+  border: 1px solid rgba(114, 167, 255, 0.2);
+  background:
+    radial-gradient(circle at 88% 0, rgba(114, 167, 255, 0.18), transparent 32%),
+    radial-gradient(circle at 8% 100%, rgba(228, 184, 93, 0.08), transparent 27%),
+    var(--ink-900);
+}
+
+.progress-ring {
+  background:
+    radial-gradient(closest-side, var(--paper) 78%, transparent 80%),
+    conic-gradient(var(--blue-bright) calc(var(--progress) * 1%), rgba(255, 255, 255, 0.08) 0);
+}
+
+.milestone.checked > button {
+  border-color: var(--blue-bright);
+  background: var(--blue-bright);
+}
+
+.feature-grid {
+  gap: 22px;
+}
+
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(114, 167, 255, 0.18);
+}
+
+.feature-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 110px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--blue-bright));
+}
+
+.feature-card:nth-child(3)::after,
+.feature-card.source-card::after {
+  background: linear-gradient(90deg, transparent, var(--gold-bright));
+}
+
+.feature-icon,
+.value-icon {
+  border-color: rgba(114, 167, 255, 0.26);
+  background: rgba(114, 167, 255, 0.11);
+  color: var(--blue-soft);
+}
+
+.source-stack > span {
+  border-color: rgba(114, 167, 255, 0.2);
+}
+
+.source-stack > span:nth-child(2) {
+  border-color: rgba(228, 184, 93, 0.2);
+}
+
+.source-stack > span:nth-child(2) svg {
+  color: var(--gold-bright);
+}
+
+.final-cta {
+  border: 1px solid rgba(114, 167, 255, 0.22);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(228, 184, 93, 0.11), transparent 25%),
+    radial-gradient(circle at 84% 30%, rgba(114, 167, 255, 0.16), transparent 32%),
+    var(--ink-900);
+}
+
+/* Stronger visual hierarchy across guide and tool pages. */
+.page-hero {
+  border-bottom: 1px solid rgba(114, 167, 255, 0.18);
+  background:
+    radial-gradient(circle at 84% 26%, rgba(61, 111, 190, 0.2), transparent 31%),
+    radial-gradient(circle at 10% 100%, rgba(228, 184, 93, 0.06), transparent 29%),
+    linear-gradient(135deg, #151817 0%, #272d2c 60%, #1a2230 100%);
+}
+
+.page-hero .eyebrow {
+  color: var(--gold-soft);
+}
+
+.page-meta > span,
+.page-meta > button {
+  border-color: rgba(114, 167, 255, 0.2);
+  background: rgba(114, 167, 255, 0.055);
+}
+
+.reading-progress {
+  background: linear-gradient(90deg, var(--blue-bright), var(--gold-bright));
+}
+
+.quick-answer {
+  border-color: rgba(114, 167, 255, 0.28);
+  background:
+    linear-gradient(135deg, rgba(114, 167, 255, 0.12), transparent 48%),
+    var(--surface);
+}
+
+.quick-icon {
+  border: 1px solid rgba(228, 184, 93, 0.24);
+  background: rgba(228, 184, 93, 0.09);
+  color: var(--gold-soft);
+}
+
+.action-card li {
+  border-color: rgba(114, 167, 255, 0.16);
+}
+
+.action-card li span {
+  background: rgba(114, 167, 255, 0.13);
+  color: var(--blue-soft);
+}
+
+.article-section {
+  border-bottom-color: rgba(114, 167, 255, 0.15);
+}
+
+.article-section article {
+  min-width: 0;
+}
+
+.article-section li svg,
+.source-panel > div:first-child > svg,
+.data-disclaimer > svg {
+  color: var(--blue-bright);
+}
+
+.source-panel {
+  border-color: rgba(228, 184, 93, 0.21);
+}
+
+.directory-toolbar,
+.school-card,
+.comparison-panel,
+.builder-picker,
+.shortlist-card,
+.resource-grid > a {
+  border-color: rgba(114, 167, 255, 0.17);
+}
+
+.school-card:hover,
+.resource-grid > a:hover {
+  border-color: rgba(114, 167, 255, 0.4);
+}
+
+.school-region,
+.resource-group,
+.resource-link,
+.saved-indicator {
+  color: var(--blue-soft);
+}
+
+.cost-summary {
+  border: 1px solid rgba(228, 184, 93, 0.22);
+  background:
+    radial-gradient(circle at 85% 0, rgba(228, 184, 93, 0.15), transparent 33%),
+    radial-gradient(circle at 0 100%, rgba(114, 167, 255, 0.11), transparent 32%),
+    var(--ink-900);
+}
+
+.cost-total {
+  color: var(--gold-soft);
+}
+
+/* DAT old-to-new score comparison */
+.dat-concordance {
+  margin-top: 36px;
+  overflow: hidden;
+  border: 1px solid rgba(114, 167, 255, 0.27);
+  border-radius: 20px;
+  background:
+    linear-gradient(145deg, rgba(114, 167, 255, 0.08), transparent 35%),
+    #252b2a;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+}
+
+.dat-concordance-heading {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  border-bottom: 1px solid rgba(114, 167, 255, 0.16);
+  padding: 24px;
+}
+
+.dat-concordance-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(228, 184, 93, 0.29);
+  border-radius: 13px;
+  background: rgba(228, 184, 93, 0.09);
+  color: var(--gold-soft);
+}
+
+.dat-concordance-heading h3 {
+  margin: 7px 0 7px;
+  font: 500 clamp(1.55rem, 3vw, 2.15rem) / 1.05 var(--display);
+}
+
+.dat-concordance-heading p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.65;
+}
+
+.dat-score-lookup {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: end;
+  gap: 18px;
+  border-bottom: 1px solid rgba(114, 167, 255, 0.16);
+  background: rgba(15, 19, 22, 0.34);
+  padding: 18px 24px;
+}
+
+.dat-score-lookup label > span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--blue-soft);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dat-score-lookup select {
+  width: 100%;
+  border: 1px solid rgba(114, 167, 255, 0.3);
+  border-radius: 9px;
+  outline: 0;
+  background: #1b201f;
+  color: var(--text);
+  cursor: pointer;
+  padding: 9px 10px;
+}
+
+.dat-score-result {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr 1fr 1fr;
+  align-items: center;
+  gap: 9px;
+}
+
+.dat-score-result > span {
+  border-left: 2px solid rgba(114, 167, 255, 0.25);
+  padding-left: 11px;
+}
+
+.dat-score-result > svg {
+  color: var(--gold-bright);
+}
+
+.dat-score-result small,
+.dat-score-result strong {
+  display: block;
+}
+
+.dat-score-result small {
+  color: var(--muted);
+  font-size: 0.55rem;
+}
+
+.dat-score-result strong {
+  color: #f5f7f4;
+  font: 550 1.45rem var(--display);
+}
+
+.dat-score-result .dat-score-primary {
+  border-left-color: var(--gold-bright);
+}
+
+.dat-score-primary strong {
+  color: var(--gold-soft);
+}
+
+.dat-concordance-scroll {
+  max-height: 540px;
+  overflow: auto;
+  scrollbar-color: #5478ab #1b201f;
+}
+
+.dat-concordance-scroll:focus-visible {
+  outline-offset: -3px;
+}
+
+.dat-concordance table {
+  width: 100%;
+  min-width: 910px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.7rem;
+}
+
+.dat-concordance th,
+.dat-concordance td {
+  border-right: 1px solid rgba(114, 167, 255, 0.09);
+  border-bottom: 1px solid rgba(114, 167, 255, 0.09);
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.dat-concordance thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #18202a;
+  color: var(--blue-soft);
+  font-weight: 850;
+  letter-spacing: 0.04em;
+}
+
+.dat-concordance thead th:first-child {
+  left: 0;
+  z-index: 4;
+  color: var(--gold-soft);
+}
+
+.dat-concordance thead small {
+  display: block;
+  max-width: 88px;
+  margin: 3px auto 0;
+  color: #8f9b96;
+  font-size: 0.48rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.dat-concordance tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #252b2a;
+  color: var(--gold-soft);
+  font-weight: 850;
+}
+
+.dat-concordance tbody tr {
+  cursor: pointer;
+}
+
+.dat-concordance tbody tr:nth-child(even) td {
+  background: rgba(114, 167, 255, 0.025);
+}
+
+.dat-concordance tbody tr:hover td,
+.dat-concordance tbody tr.selected td {
+  background: rgba(114, 167, 255, 0.14);
+  color: #fff;
+}
+
+.dat-concordance tbody tr.selected th {
+  background: var(--gold-bright);
+  color: #1a1d1c;
+}
+
+.dat-concordance-note {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  background: rgba(228, 184, 93, 0.065);
+  color: var(--muted);
+  padding: 14px 20px;
+}
+
+.dat-concordance-note > svg {
+  color: var(--gold-bright);
+}
+
+.dat-concordance-note p {
+  margin: 0;
+  font-size: 0.64rem;
+  line-height: 1.5;
+}
+
+.dat-concordance-note a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gold-soft);
+  font-size: 0.63rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@media (max-width: 1100px) {
+  .dental-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .dental-category-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .dental-category-card {
+    min-height: 245px;
+  }
+
+  .stage-tabs {
+    gap: 6px;
+  }
+
+  .dat-concordance-heading,
+  .dat-score-lookup {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .dat-concordance-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .dat-score-result {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dat-score-result > svg {
+    display: none;
+  }
+
+  .dat-concordance-note {
+    grid-template-columns: auto 1fr;
+  }
+
+  .dat-concordance-note a {
+    grid-column: 2;
+  }
+}

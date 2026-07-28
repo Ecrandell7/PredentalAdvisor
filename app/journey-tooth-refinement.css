@@ -1,0 +1,55 @@
+/* Match the journey panel tooth to the organic tooth used in the brand seal. */
+.journey-visual::before,
+.visual-core::after {
+  display: none;
+}
+
+.journey-tooth-seal {
+  position: absolute;
+  top: 31px;
+  left: 30px;
+  z-index: 5;
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(156, 194, 255, 0.42);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.13), transparent 32%),
+    linear-gradient(145deg, rgba(114, 167, 255, 0.16), rgba(228, 184, 93, 0.08)),
+    #202625;
+  box-shadow:
+    inset 0 0 0 5px #1a1f1e,
+    inset 0 0 0 6px rgba(228, 184, 93, 0.18),
+    0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.journey-tooth-icon {
+  width: 31px;
+  height: 31px;
+  color: #edf3ef;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.24));
+}
+
+.visual-core {
+  padding-left: 128px;
+}
+
+@media (max-width: 680px) {
+  .journey-tooth-seal {
+    top: 27px;
+    left: 24px;
+    width: 66px;
+    height: 66px;
+  }
+
+  .journey-tooth-icon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .visual-core {
+    padding-left: 104px;
+  }
+}

@@ -1,0 +1,25 @@
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  {
+    rules: {
+      // Hydrate intentional device-local preferences after the client mounts.
+      "react-hooks/set-state-in-effect": "off",
+      // The transferred JavaScript seed has intentionally heterogeneous value shapes.
+      "@typescript-eslint/no-explicit-any": "off",
+    },
+  },
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "dist/**",
+    "next-env.d.ts",
+  ]),
+]);
+
+export default eslintConfig;
