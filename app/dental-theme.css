@@ -1,0 +1,744 @@
+/*
+ * Clinical charcoal theme
+ * A restrained dental/academic visual layer over the original product system.
+ */
+
+:root {
+  --ink-950: #111413;
+  --ink-900: #181c1b;
+  --ink-850: #202523;
+  --paper: #212523;
+  --surface: #292e2c;
+  --surface-2: #343a37;
+  --text: #eef1ed;
+  --muted: #a7b0aa;
+  --line: rgba(236, 242, 237, 0.11);
+  --line-dark: rgba(236, 242, 237, 0.1);
+  --cyan: #a8c9c0;
+  --cyan-strong: #8eb7ac;
+  --cyan-deep: #a8cec3;
+  --blue: #8fa6aa;
+  --gold: #c2aa7e;
+  --warning: #d49a78;
+  --shadow-sm: 0 12px 32px rgba(0, 0, 0, 0.19);
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.012), transparent 36%),
+    var(--paper);
+  color: var(--text);
+}
+
+::selection {
+  background: #8eb7ac;
+  color: #111413;
+}
+
+:focus-visible {
+  outline-color: #a8c9c0;
+}
+
+/* Tooth-led identity */
+.site-header {
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+  background: rgba(17, 20, 19, 0.94);
+}
+
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  overflow: visible;
+  border: 1px solid rgba(168, 201, 192, 0.3);
+  border-radius: 11px;
+  background: linear-gradient(145deg, #303735, #1c211f);
+  color: var(--cyan);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.brand-mark > svg,
+.brand-mark-orbit,
+.brand-mark::after {
+  display: none;
+}
+
+.brand-mark::before {
+  content: "";
+  position: absolute;
+  inset: 8px 9px 7px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(160deg, #e7eee9, #9fbcb4);
+  clip-path: polygon(
+    16% 2%,
+    35% 0,
+    50% 10%,
+    65% 0,
+    84% 2%,
+    100% 28%,
+    88% 63%,
+    72% 100%,
+    54% 62%,
+    46% 62%,
+    28% 100%,
+    12% 63%,
+    0 28%
+  );
+  transform: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
+}
+
+.brand em {
+  color: var(--cyan);
+}
+
+.desktop-nav > a:hover,
+.desktop-nav > a.active,
+.nav-guide-button:hover,
+.nav-guide-button.active {
+  background: rgba(168, 201, 192, 0.09);
+}
+
+.desktop-nav > a.active::after,
+.nav-guide-button.active::after {
+  background: var(--cyan);
+}
+
+.search-trigger {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.search-trigger:hover {
+  border-color: rgba(168, 201, 192, 0.35);
+  background: rgba(168, 201, 192, 0.08);
+}
+
+.header-cta,
+.button-primary {
+  background: var(--cyan);
+  color: #151918;
+}
+
+.header-cta:hover,
+.button-primary:hover {
+  background: #bed8d1;
+}
+
+.mega-menu,
+.mobile-drawer,
+.search-dialog {
+  background:
+    linear-gradient(145deg, rgba(168, 201, 192, 0.055), transparent 42%),
+    #1b201e;
+}
+
+/* Grounded clinical hero */
+.home-hero {
+  min-height: 790px;
+  background:
+    radial-gradient(ellipse at 82% 30%, rgba(126, 157, 148, 0.14), transparent 38%),
+    radial-gradient(ellipse at 15% 100%, rgba(194, 170, 126, 0.055), transparent 34%),
+    linear-gradient(132deg, #151817 0%, #242a27 56%, #171a19 100%);
+}
+
+.home-hero::before {
+  content: "DMD";
+  position: absolute;
+  top: 78px;
+  right: -0.04em;
+  color: rgba(255, 255, 255, 0.021);
+  font: 650 clamp(12rem, 27vw, 29rem) / 0.8 var(--sans);
+  letter-spacing: -0.11em;
+  pointer-events: none;
+}
+
+.home-hero::after {
+  display: none;
+}
+
+.ambient {
+  display: none;
+}
+
+.signal-pill {
+  border-color: rgba(168, 201, 192, 0.22);
+  background: rgba(168, 201, 192, 0.075);
+}
+
+.signal-pill > span {
+  width: 8px;
+  height: 8px;
+  border: 2px solid #17201d;
+  background: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(168, 201, 192, 0.16);
+}
+
+.hero-copy h1 {
+  max-width: 740px;
+  font-size: clamp(3.8rem, 6.4vw, 6.35rem);
+  line-height: 0.94;
+}
+
+.hero-copy h1 em {
+  color: #b5d0c8;
+}
+
+.hero-lead {
+  color: rgba(239, 244, 240, 0.67);
+}
+
+.button-primary {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.button-ghost {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.hero-trust {
+  color: rgba(239, 244, 240, 0.49);
+}
+
+.hero-trust svg {
+  color: var(--gold);
+}
+
+/*
+ * The former orbit becomes a compact clinical planning chart. The five
+ * existing stage controls remain interactive, but no longer float in space.
+ */
+.journey-visual {
+  position: relative;
+  width: min(100%, 550px);
+  min-height: 570px;
+  aspect-ratio: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 27px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(#303633, #202422);
+  background-size: 72px 100%, auto;
+  padding: 20px;
+  box-shadow:
+    0 35px 85px rgba(0, 0, 0, 0.3),
+    inset 0 1px rgba(255, 255, 255, 0.075);
+}
+
+.journey-visual::before {
+  content: "";
+  position: absolute;
+  top: 42px;
+  left: 38px;
+  width: 82px;
+  height: 98px;
+  inset: auto;
+  z-index: 2;
+  border-radius: 0;
+  background: linear-gradient(160deg, #edf2ef, #9eb9b1);
+  clip-path: polygon(
+    16% 2%,
+    35% 0,
+    50% 10%,
+    65% 0,
+    84% 2%,
+    100% 28%,
+    88% 63%,
+    72% 100%,
+    54% 62%,
+    46% 62%,
+    28% 100%,
+    12% 63%,
+    0 28%
+  );
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.22));
+}
+
+.journey-visual::after {
+  content: "PREDENTAL CLINICAL PLAN";
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  color: rgba(255, 255, 255, 0.37);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.visual-orbit {
+  display: none;
+}
+
+.visual-core {
+  position: relative;
+  inset: auto;
+  grid-column: 1 / -1;
+  min-height: 170px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 19px;
+  background:
+    linear-gradient(135deg, rgba(168, 201, 192, 0.08), transparent 60%),
+    #242a27;
+  box-shadow: none;
+  padding: 47px 24px 20px 132px;
+  text-align: left;
+}
+
+.visual-core::after {
+  content: "";
+  position: absolute;
+  left: 91px;
+  top: 45px;
+  width: 1px;
+  height: 58px;
+  background: rgba(31, 46, 41, 0.23);
+  transform: rotate(-4deg);
+}
+
+.visual-core span {
+  color: var(--cyan);
+}
+
+.visual-core strong {
+  margin: 0;
+  color: #f3f5f2;
+  font-size: 3.4rem;
+}
+
+.visual-core small {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.orbit-node {
+  position: static;
+  min-height: 50px;
+  width: 100%;
+  border-color: rgba(255, 255, 255, 0.1);
+  border-radius: 11px;
+  background: rgba(17, 20, 19, 0.34);
+  padding: 8px;
+}
+
+.orbit-node-5 {
+  grid-column: 1 / -1;
+}
+
+.orbit-node:hover,
+.orbit-node.active {
+  border-color: rgba(168, 201, 192, 0.5);
+  background: rgba(168, 201, 192, 0.12);
+  transform: translateY(-1px);
+}
+
+.orbit-node span {
+  border-radius: 7px;
+  background: rgba(168, 201, 192, 0.12);
+  color: var(--cyan);
+}
+
+.visual-card {
+  position: static;
+  min-height: 62px;
+  border-radius: 11px;
+  background: #191d1b;
+  box-shadow: none;
+}
+
+.visual-card-a,
+.visual-card-b {
+  inset: auto;
+}
+
+.hero-bottom-line {
+  bottom: 30px;
+}
+
+.hero-bottom-line > span:nth-child(even) {
+  background: rgba(168, 201, 192, 0.24);
+}
+
+/* Editorial dental category index */
+.dental-categories {
+  border-top: 1px solid var(--line);
+}
+
+.dental-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.dental-category-card {
+  position: relative;
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(150deg, rgba(168, 201, 192, 0.035), transparent 44%),
+    var(--surface);
+  padding: 23px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.dental-category-card:hover {
+  z-index: 1;
+  background:
+    linear-gradient(150deg, rgba(168, 201, 192, 0.105), transparent 52%),
+    #303633;
+  transform: translateY(-3px);
+}
+
+.category-code {
+  color: rgba(255, 255, 255, 0.31);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.category-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(168, 201, 192, 0.22);
+  border-radius: 12px;
+  background: rgba(168, 201, 192, 0.08);
+  color: var(--cyan);
+  margin: 30px 0 22px;
+}
+
+.dental-category-card strong {
+  font: 500 1.45rem/1.05 var(--display);
+}
+
+.dental-category-card small {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.category-link {
+  margin-top: auto;
+  color: var(--cyan);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Darker, calmer application surfaces */
+.stage-tabs button:hover,
+.stage-tabs button.active,
+.feature-card,
+.return-grid > a,
+.quick-answer,
+.action-card li,
+.source-panel,
+.directory-toolbar,
+.school-card,
+.comparison-panel,
+.number-input > div,
+.label-grid article,
+.framework-grid article,
+.builder-picker,
+.builder-cost,
+.shortlist-card,
+.resource-grid > a,
+.values-grid article {
+  background-color: var(--surface);
+  box-shadow: none;
+}
+
+.stage-tabs button span,
+.section-index,
+.values-grid article > span {
+  color: rgba(238, 241, 237, 0.31);
+}
+
+.stage-panel,
+.feature-dark,
+.final-cta,
+.cost-summary,
+.about-disclaimer {
+  background:
+    linear-gradient(142deg, rgba(168, 201, 192, 0.075), transparent 45%),
+    var(--ink-900);
+}
+
+.feature-card,
+.school-card,
+.resource-grid > a,
+.shortlist-card,
+.label-grid article,
+.framework-grid article,
+.values-grid article {
+  border-color: var(--line);
+}
+
+.feature-card:hover,
+.school-card:hover,
+.resource-grid > a:hover {
+  border-color: rgba(168, 201, 192, 0.28);
+}
+
+.feature-icon,
+.value-icon {
+  border-color: rgba(168, 201, 192, 0.2);
+  background: rgba(168, 201, 192, 0.09);
+  color: var(--cyan);
+}
+
+.progress-ring {
+  background:
+    radial-gradient(closest-side, var(--paper) 78%, transparent 80%),
+    conic-gradient(var(--cyan-strong) calc(var(--progress) * 1%), rgba(255, 255, 255, 0.08) 0);
+}
+
+.milestone > button {
+  background: var(--surface);
+}
+
+.milestone.checked > button {
+  background: var(--cyan);
+  color: #151918;
+}
+
+.button-light {
+  background: #e0e6e1;
+  color: #171a19;
+}
+
+.button-dark,
+.next-guide a,
+.compare-button,
+.resource-filters button.active,
+.view-switcher button.active {
+  background: #141716;
+}
+
+.final-cta-glow {
+  width: 65%;
+  height: 190px;
+  background: rgba(126, 157, 148, 0.13);
+  filter: blur(100px);
+}
+
+/* Interior heroes feel like academic dossiers, not sci-fi scenes */
+.page-hero {
+  min-height: 430px;
+  background:
+    linear-gradient(90deg, transparent 0 71%, rgba(255, 255, 255, 0.025) 71% 71.1%, transparent 71.1%),
+    linear-gradient(135deg, #151817 0%, #272d2a 64%, #1a1e1c 100%);
+}
+
+.page-hero-grid {
+  opacity: 0.22;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 93px,
+      rgba(255, 255, 255, 0.06) 94px
+    );
+  mask-image: linear-gradient(to left, #000, transparent 66%);
+}
+
+.page-hero-grid::after,
+.page-hero-glow {
+  display: none;
+}
+
+.reading-progress {
+  background: var(--cyan);
+  box-shadow: none;
+}
+
+.quick-answer {
+  border-color: rgba(168, 201, 192, 0.23);
+  background:
+    linear-gradient(135deg, rgba(168, 201, 192, 0.075), transparent 45%),
+    var(--surface);
+}
+
+.quick-icon {
+  background: #171a19;
+}
+
+.article-section li {
+  color: #d0d6d1;
+}
+
+.directory-filters select,
+.view-switcher,
+.shortlist-button,
+.builder-picker > label,
+.tier-selector button,
+.school-note textarea {
+  background: var(--paper);
+}
+
+.directory-search input,
+.number-input input,
+.builder-picker input,
+.school-note textarea {
+  color: var(--text);
+}
+
+.directory-search input::placeholder,
+.builder-picker input::placeholder,
+.school-note textarea::placeholder {
+  color: #7f8983;
+}
+
+.official-fee-strip {
+  border-color: rgba(168, 201, 192, 0.18);
+  background: rgba(168, 201, 192, 0.07);
+}
+
+.resource-index {
+  color: rgba(255, 255, 255, 0.035);
+}
+
+.tier-selector button.active.target,
+.tier.target {
+  border-color: rgba(143, 166, 170, 0.35);
+  background: rgba(143, 166, 170, 0.12);
+  color: #bacdd0;
+}
+
+.tier-selector button.active.baseline,
+.tier.baseline {
+  color: var(--cyan);
+}
+
+.site-footer {
+  background: #0f1211;
+}
+
+@media (max-width: 1100px) {
+  .dental-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .journey-visual {
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-hero {
+    min-height: auto;
+  }
+
+  .hero-grid {
+    padding-bottom: 100px;
+  }
+
+  .journey-visual {
+    width: min(550px, 92vw);
+  }
+}
+
+@media (max-width: 680px) {
+  .home-hero {
+    min-height: auto;
+  }
+
+  .home-hero::before {
+    top: 120px;
+    right: -20px;
+    font-size: 11rem;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(3rem, 14vw, 4.2rem);
+  }
+
+  .journey-visual {
+    width: 100%;
+    min-height: 610px;
+    padding: 14px;
+  }
+
+  .journey-visual::before {
+    top: 35px;
+    left: 27px;
+    width: 66px;
+    height: 80px;
+  }
+
+  .journey-visual::after {
+    top: 20px;
+    right: 18px;
+  }
+
+  .visual-core {
+    min-height: 145px;
+    padding: 36px 16px 16px 102px;
+  }
+
+  .visual-core::after {
+    left: 67px;
+    top: 39px;
+    height: 46px;
+  }
+
+  .visual-core strong {
+    font-size: 2.75rem;
+  }
+
+  .orbit-node {
+    min-height: 48px;
+    font-size: 0.62rem;
+    padding-right: 8px;
+  }
+
+  .visual-card {
+    display: flex;
+  }
+
+  .dental-category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dental-category-card {
+    min-height: 235px;
+  }
+}
+
+@media (max-width: 390px) {
+  .journey-visual {
+    grid-template-columns: 1fr;
+    min-height: 840px;
+  }
+
+  .orbit-node-5,
+  .visual-core {
+    grid-column: 1;
+  }
+
+  .journey-visual::after {
+    max-width: 120px;
+    text-align: right;
+  }
+}
