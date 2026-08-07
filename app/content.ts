@@ -122,7 +122,7 @@ export const guides: GuideData[] = [
     eyebrow: "Your first clear step",
     description:
       "A grounded introduction to the profession, the academic path, and the experiences that help you make an informed decision.",
-    readingTime: "8 min",
+    readingTime: "3 min",
     stage: "exploring",
     quickAnswer:
       "Begin by learning what daily dental work is actually like. Pair firsthand exposure with an honest look at the academic, financial, and interpersonal demands before committing to an application timeline.",
@@ -208,7 +208,7 @@ export const guides: GuideData[] = [
     eyebrow: "Plan from college through acceptance",
     description:
       "A college-to-acceptance timeline with practical priorities, watch-outs, readiness signals, and an intentional gap-year path.",
-    readingTime: "14 min",
+    readingTime: "5 min",
     stage: "early-college",
     quickAnswer:
       "Work backward from your intended application cycle. Give prerequisites, experiences, DAT preparation, letters, writing, school research, and finances enough time to become strengths rather than deadlines.",
@@ -261,7 +261,7 @@ export const guides: GuideData[] = [
     eyebrow: "Depth over box-checking",
     description:
       "Build meaningful shadowing, service, work, research, leadership, and manual-dexterity experiences—and learn how to reflect on them.",
-    readingTime: "11 min",
+    readingTime: "2 min",
     stage: "early-college",
     quickAnswer:
       "Choose experiences that help you understand patients, dentistry, responsibility, and service. Consistency and thoughtful reflection are usually more useful than a long list of brief activities.",
@@ -342,7 +342,7 @@ export const guides: GuideData[] = [
     eyebrow: "Plan the test in context",
     description:
       "Understand timing, the current score scale, test sections, costs, and retake rules before committing to a study schedule.",
-    readingTime: "10 min",
+    readingTime: "5 min",
     stage: "dat-prep",
     quickAnswer:
       "Take the DAT after the core sciences it covers and early enough that a retake would not derail your cycle. Build a schedule around diagnostic results, targeted review, and realistic full-length practice.",
@@ -423,7 +423,7 @@ export const guides: GuideData[] = [
     eyebrow: "See the complete application",
     description:
       "Understand how academics, experiences, character, communication, and mission fit work together.",
-    readingTime: "9 min",
+    readingTime: "2 min",
     stage: "applying",
     quickAnswer:
       "Admissions decisions are not made from one metric. A credible application connects readiness, informed motivation, service, judgment, and school fit into a coherent whole.",
@@ -498,7 +498,7 @@ export const guides: GuideData[] = [
     eyebrow: "Build a specific, honest story",
     description:
       "Choose meaningful evidence, answer why dentistry, and revise toward specificity rather than drama.",
-    readingTime: "10 min",
+    readingTime: "2 min",
     stage: "applying",
     quickAnswer:
       "A strong statement uses specific experiences to explain how your understanding of dentistry developed and why the profession fits your values, skills, and goals.",
@@ -573,7 +573,7 @@ export const guides: GuideData[] = [
     eyebrow: "Organize the application cycle",
     description:
       "Use the verified 2026–27 dates, fees, academic-update windows, and submission guidance as a planning reference.",
-    readingTime: "8 min",
+    readingTime: "2 min",
     stage: "applying",
     quickAnswer:
       "Prepare your materials before submission opens, submit a complete and accurate application during the summer when possible, and track school-specific requirements separately from AADSAS.",
@@ -648,7 +648,7 @@ export const guides: GuideData[] = [
     eyebrow: "Protect the work you have done",
     description:
       "Recognize the planning, writing, school-list, DAT, AADSAS, interview, and professionalism mistakes that create avoidable risk.",
-    readingTime: "9 min",
+    readingTime: "2 min",
     stage: "applying",
     quickAnswer:
       "Most preventable problems come from rushing, weak fit research, generic reflection, poor tracking, or relying on one metric to carry the application.",
@@ -733,7 +733,7 @@ export const guides: GuideData[] = [
     eyebrow: "Answer with substance",
     description:
       "Prepare for traditional, panel, MMI, open-file, closed-file, and virtual interviews without sounding scripted.",
-    readingTime: "10 min",
+    readingTime: "4 min",
     stage: "interviewing",
     quickAnswer:
       "Know your application, research the school, prepare flexible examples, and practice explaining your reasoning aloud. The goal is familiarity and presence—not memorization.",
@@ -818,7 +818,7 @@ export const guides: GuideData[] = [
     eyebrow: "Make the details quiet and reliable",
     description:
       "Prepare attire, grooming, etiquette, arrival, follow-up, and virtual-interview logistics so they support—not distract from—your candidacy.",
-    readingTime: "8 min",
+    readingTime: "2 min",
     stage: "interviewing",
     quickAnswer:
       "Choose conservative business-professional presentation, test every logistical detail, and treat everyone you encounter with consistent respect.",

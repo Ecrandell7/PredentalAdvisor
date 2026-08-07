@@ -57,6 +57,44 @@
   position: relative;
 }
 
+.visual-card-link {
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.visual-card-link:hover {
+  border-color: rgba(114, 167, 255, 0.44);
+  background-color: #202825;
+  transform: translateY(-2px);
+}
+
+.visual-card-link:focus-visible {
+  outline: 2px solid var(--blue-bright);
+  outline-offset: 3px;
+}
+
+.visual-card-arrow {
+  margin-left: auto;
+  opacity: 0.58;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.visual-card-link:hover .visual-card-arrow,
+.visual-card-link:focus-visible .visual-card-arrow {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+#guide-library {
+  scroll-margin-top: 96px;
+}
+
 @media (max-width: 1100px) {
   .mega-menu {
     grid-template-columns: 210px 1fr;

@@ -31,6 +31,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ApplicantStage,
   guideBySlug,
+  guides,
   journeyMilestones,
   navGroups,
   routeCards,
@@ -59,12 +60,29 @@ type SchoolTier = "reach" | "target" | "baseline";
 type ViewMode = "grid" | "list";
 type DentalSchool = (typeof dentalSchools)[number];
 
+const U_S_TERRITORY_AND_DISTRICT_CODES = new Set(["DC", "PR"]);
+
+function compareSchoolsByLocation(a: DentalSchool, b: DentalSchool) {
+  const locationGroup = (school: DentalSchool) => {
+    if (school.country !== "USA") return 2;
+    if (U_S_TERRITORY_AND_DISTRICT_CODES.has(school.state)) return 1;
+    return 0;
+  };
+
+  return (
+    locationGroup(a) - locationGroup(b) ||
+    a.state.localeCompare(b.state) ||
+    a.schoolName.localeCompare(b.schoolName)
+  );
+}
+
 type AdvisorState = {
   version: 1;
   selectedStage: ApplicantStage | null;
   completedMilestoneIds: string[];
   bookmarkedGuideSlugs: string[];
   recentlyVisitedSlugs: string[];
+  visitedGuideSlugs: string[];
   shortlistedSchoolIds: string[];
   schoolTierById: Record<string, SchoolTier>;
   schoolNotesById: Record<string, string>;
@@ -78,6 +96,7 @@ const EMPTY_STATE: AdvisorState = {
   completedMilestoneIds: [],
   bookmarkedGuideSlugs: [],
   recentlyVisitedSlugs: [],
+  visitedGuideSlugs: [],
   shortlistedSchoolIds: [],
   schoolTierById: {},
   schoolNotesById: {},
@@ -85,6 +104,7 @@ const EMPTY_STATE: AdvisorState = {
 };
 
 const routeSet = new Set(routeCards.map((route) => route.slug));
+const guideSlugSet = new Set(guides.map((guide) => guide.slug));
 const schoolIdSet = new Set(dentalSchools.map((school) => school.id));
 
 function safeState(value: unknown): AdvisorState {
@@ -104,6 +124,15 @@ function safeState(value: unknown): AdvisorState {
   const milestoneIdsFromRecentVisits = journeyMilestones
     .filter((milestone) => recent.includes(milestone.slug))
     .map((milestone) => milestone.id);
+  const visitedGuideSlugs = Array.from(
+    new Set([
+      ...strings(input.visitedGuideSlugs),
+      ...recent,
+      ...journeyMilestones
+        .filter((milestone) => persistedMilestoneIds.includes(milestone.id))
+        .map((milestone) => milestone.slug),
+    ]),
+  ).filter((slug) => guideSlugSet.has(slug));
   const tiers = Object.fromEntries(
     Object.entries(input.schoolTierById ?? {}).filter(
       ([id, tier]) =>
@@ -125,6 +154,7 @@ function safeState(value: unknown): AdvisorState {
     ),
     bookmarkedGuideSlugs: bookmarks,
     recentlyVisitedSlugs: recent,
+    visitedGuideSlugs,
     shortlistedSchoolIds: shortlist,
     schoolTierById: tiers,
     schoolNotesById: notes,
@@ -539,8 +569,9 @@ function HomePage({
 }) {
   const selected =
     stageOptions.find((option) => option.id === state.selectedStage) ?? stageOptions[0];
-  const completed = state.completedMilestoneIds.length;
-  const percent = Math.round((completed / journeyMilestones.length) * 100);
+  const completedMilestones = state.completedMilestoneIds.length;
+  const percent = Math.round((completedMilestones / journeyMilestones.length) * 100);
+  const visitedGuideCount = state.visitedGuideSlugs.length;
   const recentlyVisited = state.recentlyVisitedSlugs
     .map((slug) => routeCards.find((route) => route.slug === slug))
     .filter(Boolean);
@@ -573,7 +604,7 @@ function HomePage({
         <div className="hero-grid">
           <div className="hero-copy">
             <h1>
-              Your Next Step to Dental School,{" "}
+              Your Next Steps to Dental School,{" "}
               <em>
                 Made Clear.
                 <span className="hero-title-tooth" aria-hidden="true">
@@ -632,20 +663,30 @@ function HomePage({
                 {stage.shortLabel}
               </button>
             ))}
-            <div className="visual-card visual-card-a">
+            <Link
+              className="visual-card visual-card-a visual-card-link"
+              href={pathFor(selected.nextSlug)}
+              aria-label="Open current guide"
+            >
               <BookOpen size={18} />
               <span>
                 <small>Current guide</small>
                 {selected.nextLabel}
               </span>
-            </div>
-            <div className="visual-card visual-card-b">
+              <ArrowRight size={15} className="visual-card-arrow" />
+            </Link>
+            <Link
+              className="visual-card visual-card-b visual-card-link"
+              href="/resources#guide-library"
+              aria-label="View guide progress"
+            >
               <CheckCircle2 size={18} />
               <span>
                 <small>Your progress</small>
-                {completed} of 8 guides visited
+                {visitedGuideCount} of {guides.length} guides visited
               </span>
-            </div>
+              <ArrowRight size={15} className="visual-card-arrow" />
+            </Link>
           </div>
         </div>
         <div className="hero-bottom-line">
@@ -1313,26 +1354,28 @@ function DirectoryPage({
   );
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    return dentalSchools.filter((school) => {
-      const haystack = [
-        school.schoolName,
-        school.location,
-        school.city,
-        school.state,
-        school.country,
-        school.region,
-        school.degree,
-      ]
-        .join(" ")
-        .toLowerCase();
-      return (
-        (!normalized || haystack.includes(normalized)) &&
-        (stateFilter === "All" || school.state === stateFilter) &&
-        (regionFilter === "All" || school.region === regionFilter) &&
-        (countryFilter === "All" || school.country === countryFilter) &&
-        (degreeFilter === "All" || school.degree === degreeFilter)
-      );
-    });
+    return dentalSchools
+      .filter((school) => {
+        const haystack = [
+          school.schoolName,
+          school.location,
+          school.city,
+          school.state,
+          school.country,
+          school.region,
+          school.degree,
+        ]
+          .join(" ")
+          .toLowerCase();
+        return (
+          (!normalized || haystack.includes(normalized)) &&
+          (stateFilter === "All" || school.state === stateFilter) &&
+          (regionFilter === "All" || school.region === regionFilter) &&
+          (countryFilter === "All" || school.country === countryFilter) &&
+          (degreeFilter === "All" || school.degree === degreeFilter)
+        );
+      })
+      .sort(compareSchoolsByLocation);
   }, [countryFilter, degreeFilter, query, regionFilter, stateFilter]);
 
   const reset = () => {
@@ -2057,10 +2100,13 @@ function ResourcesPage({ state }: { state: AdvisorState }) {
             <span>
               <Bookmark size={15} /> {state.bookmarkedGuideSlugs.length} saved
             </span>
+            <span>
+              <CheckCircle2 size={15} /> {state.visitedGuideSlugs.length} of {guides.length} guides visited
+            </span>
           </>
         }
       />
-      <section className="section resources-section">
+      <section className="section resources-section" id="guide-library">
         <div className="resource-filters" role="tablist" aria-label="Resource category">
           {groups.map((label) => (
             <button
@@ -2076,6 +2122,7 @@ function ResourcesPage({ state }: { state: AdvisorState }) {
         <div className="resource-grid">
           {visible.map((route, index) => {
             const saved = state.bookmarkedGuideSlugs.includes(route.slug);
+            const visited = state.visitedGuideSlugs.includes(route.slug);
             return (
               <Link href={pathFor(route.slug)} key={route.slug}>
                 <span className="resource-index">{String(index + 1).padStart(2, "0")}</span>
@@ -2085,9 +2132,10 @@ function ResourcesPage({ state }: { state: AdvisorState }) {
                 <span className="resource-link">
                   Open resource <ArrowRight size={16} />
                 </span>
-                {saved && (
+                {(saved || visited) && (
                   <span className="saved-indicator">
-                    <BookmarkCheck size={14} /> Saved
+                    {visited ? <CheckCircle2 size={14} /> : <BookmarkCheck size={14} />}
+                    {[visited && "Visited", saved && "Saved"].filter(Boolean).join(" / ")}
                   </span>
                 )}
               </Link>
@@ -2246,6 +2294,10 @@ export default function SiteApp({ route = "" }: { route?: string }) {
         route,
         ...current.recentlyVisitedSlugs.filter((slug) => slug !== route),
       ].slice(0, 5),
+      visitedGuideSlugs:
+        guideSlugSet.has(route) && !current.visitedGuideSlugs.includes(route)
+          ? [route, ...current.visitedGuideSlugs]
+          : current.visitedGuideSlugs,
     }));
   }, [route, setState]);
 
