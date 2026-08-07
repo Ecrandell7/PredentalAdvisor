@@ -13,11 +13,11 @@ import "./advisor-enhancements.css";
 export const metadata: Metadata = {
   metadataBase: new URL("http://localhost:3000"),
   title: {
-    default: "Predental Advisor — Plan your path to dental school",
+    default: "Predental Advisor - Make Each Step Toward Dental School Clear",
     template: "%s | Predental Advisor",
   },
   description:
-    "Direct, source-backed guidance for exploring dentistry, preparing for the DAT, building an application, and comparing dental schools.",
+    "A source-conscious predental guide built from a current D2 student's perspective to help you understand the process, prepare with purpose, and choose your next step.",
   applicationName: "Predental Advisor",
   keywords: [
     "predental",
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
     "dental school application",
   ],
   openGraph: {
-    title: "Predental Advisor — Plan your path to dental school",
+    title: "Predental Advisor - Make Each Step Toward Dental School Clear",
     description:
-      "Direct, practical guidance from first exploration through dental school interviews.",
+      "Personable, source-conscious guidance from first exploration through application, interviews, and acceptance.",
     type: "website",
     siteName: "Predental Advisor",
     images: [
@@ -38,15 +38,15 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1664,
         height: 960,
-        alt: "Predental Advisor — Your next step to dental school, made clear.",
+        alt: "Predental Advisor - Your next steps to dental school, made clear.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Predental Advisor — Plan your path to dental school",
+    title: "Predental Advisor - Make Each Step Toward Dental School Clear",
     description:
-      "Direct, practical guidance from first exploration through dental school interviews.",
+      "Personable, source-conscious guidance from first exploration through application, interviews, and acceptance.",
     images: ["/og.png"],
   },
 };

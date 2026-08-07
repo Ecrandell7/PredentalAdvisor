@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { spawn } from "node:child_process";
+import test, { after, before } from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   dentalSchoolRegions,
   dentalSchools,
@@ -7,25 +9,37 @@ import {
 import values, {
   calculateAadsasFee,
 } from "../app/data/verifiedApplicationValues.js";
+import { routeCards } from "../app/content.ts";
+
+const port = 3210;
+let server;
+
+before(async () => {
+  const nextCli = fileURLToPath(new URL("../node_modules/next/dist/bin/next", import.meta.url));
+  server = spawn(process.execPath, [nextCli, "start", "-p", `${port}`], {
+    stdio: "ignore",
+    windowsHide: true,
+  });
+
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    try {
+      const response = await fetch(`http://127.0.0.1:${port}/`);
+      if (response.ok) return;
+    } catch {
+      // The production server is still starting.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+
+  throw new Error("Next.js production server did not start in time.");
+});
+
+after(() => {
+  server?.kill();
+});
 
 async function render(pathname = "/") {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${pathname}`);
-  const { default: worker } = await import(workerUrl.href);
-  return worker.fetch(
-    new Request(`http://localhost${pathname}`, {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
+  return fetch(`http://127.0.0.1:${port}${pathname}`);
 }
 
 test("renders the finished Predental Advisor homepage", async () => {
@@ -33,14 +47,15 @@ test("renders the finished Predental Advisor homepage", async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /Predental Advisor/);
-  assert.match(html, /Your Next Step to Dental School/);
+  assert.match(html, /Your Next Steps to Dental School/);
   assert.match(html, /class="journey-goal"[^>]*>Acceptance/);
   assert.match(html, /Find my starting point/);
-  assert.match(html, /Curated with the perspective of a current D2 dental student/);
+  assert.match(html, /Built from the perspective of a current D2 dental student/);
   assert.doesNotMatch(html, /A calm, practical guide/i);
   assert.match(html, /Predental reference library/);
-  assert.match(html, /Track the milestone guides you have visited/);
+  assert.match(html, /Turn the process into a working plan/);
   assert.match(html, /All guides/);
+  assert.match(html, /href="\/application-costs"[^>]*>Costs</);
   assert.match(html, /aria-controls="mobile-navigation"/);
   assert.match(html, /aria-label="Open navigation"[^>]*aria-expanded="false"/);
   assert.match(html, /Ctrl \/ ⌘ K/);
@@ -61,7 +76,7 @@ test("renders the core reference and tool routes", async () => {
     ["/school-list-builder", /School List Builder/],
     ["/interviews", /Dental School Interviews/],
     ["/resources", /Resource Library/],
-    ["/about", /Straight answers, responsible context/],
+    ["/about", /Guidance built to make the process more understandable/],
   ];
 
   for (const [pathname, expected] of routes) {
@@ -71,7 +86,17 @@ test("renders the core reference and tool routes", async () => {
     assert.match(html, expected);
     if (pathname === "/school-directory") {
       assert.doesNotMatch(html, /Missing values preserved/);
+      assert.match(html, /View school details/);
+      assert.doesNotMatch(html, /View application details/);
     }
+  }
+});
+
+test("renders every guide and tool route", async () => {
+  for (const route of routeCards) {
+    const response = await render("/" + route.slug);
+    assert.equal(response.status, 200, route.slug);
+    assert.match(await response.text(), /<main id="main-content">/);
   }
 });
 
@@ -79,11 +104,19 @@ test("renders the complete DAT old-to-new score comparison", async () => {
   const response = await render("/dat-strategy");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Compare the old and current DAT scales/);
+  assert.match(html, /Understand how the old and current DAT scales relate/);
   assert.match(html, /Legacy DAT score/);
   assert.match(html, /Academic Average/);
   assert.match(html, /Reading Comprehension/);
   assert.match(html, /dat_scorereportingscale\.pdf/);
+  assert.match(html, /Build a study plan and choose your resources/);
+  assert.match(html, /DAT Bootcamp/);
+  assert.match(html, /DATBooster/);
+  assert.match(html, /I personally used both/);
+  assert.match(html, /<strong>DAT Bootcamp<\/strong>/);
+  assert.match(html, /<strong>DATBooster<\/strong>/);
+  assert.match(html, /<strong>ADA<\/strong>/);
+  assert.match(html, /I am not affiliated with, sponsored by, or compensated by/);
 });
 
 test("preserves school and verified fee data", () => {
@@ -167,7 +200,7 @@ test("renders the college-to-acceptance roadmap and readiness guidance", async (
     "Acceptance and transition",
     "Red flags to address first",
     "Green flags to build toward",
-    "Use a gap year intentionally",
+    "Make a gap year work for you",
   ]) assert.match(html, new RegExp(phrase));
   assert.ok((html.match(/class="timeline-card/g) ?? []).length >= 7);
 });
@@ -188,13 +221,13 @@ test("renders the six restored common interview questions", async () => {
 test("renders the school-list fit checklist", async () => {
   const response = await render("/school-list-builder");
   const html = await response.text();
-  assert.match(html, /Build a list you can defend/);
+  assert.match(html, /Build a list you can explain/);
   for (const phrase of [
     "Mission fit",
     "Residency preference",
     "Prerequisites",
     "Affordability",
     "Location and support",
-    "Common list red flags",
+    "Signs that a school may not belong on the list",
   ]) assert.match(html, new RegExp(phrase));
 });
