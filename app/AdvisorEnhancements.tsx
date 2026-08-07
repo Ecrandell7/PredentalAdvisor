@@ -52,13 +52,13 @@ export function DatCostReference({ compact = false }: { compact?: boolean }) {
     {
       label: "DAT examination",
       value: dat.examFee.display,
-      note: "Includes score reporting to programs selected when you apply.",
+      note: "Your initial fee includes score reporting to the programs selected when you apply.",
       icon: BadgeDollarSign,
     },
     {
       label: "Additional score report",
       value: dat.additionalScoreReportFee.display,
-      note: "Applies to reports requested after the initial application.",
+      note: "This fee applies when you request a report after the initial application.",
       icon: ReceiptText,
     },
     {
@@ -79,8 +79,8 @@ export function DatCostReference({ compact = false }: { compact?: boolean }) {
     <div className={`dat-cost-reference ${compact ? "compact" : ""}`} id="dat-cost-reference">
       <div className="enhancement-heading">
         <span className="eyebrow">2026 official DAT costs</span>
-        <h3>Know the full testing cost before you schedule.</h3>
-        <p>Fees are non-refundable and non-transferable. Sales tax may apply to rescheduling.</p>
+        <h3>Plan the full testing cost before choosing your date.</h3>
+        <p>The exam fee is non-refundable and non-transferable, so understand the rescheduling rules and possible sales tax before you commit.</p>
       </div>
 
       <div className="cost-reference-grid">
@@ -99,7 +99,7 @@ export function DatCostReference({ compact = false }: { compact?: boolean }) {
           <span className="enhancement-icon"><RotateCcw size={19} /></span>
           <span>
             <small>Rescheduling</small>
-            <strong>More notice costs less</strong>
+            <strong>Earlier changes cost less</strong>
           </span>
         </div>
         <dl>
@@ -128,7 +128,7 @@ export function DatCostReference({ compact = false }: { compact?: boolean }) {
           <ShieldAlert size={20} />
           <div>
             <strong>Late arrival or no-show</strong>
-            <p>The full examination fee can be forfeited when a candidate misses the appointment or is refused admission for arriving too late.</p>
+            <p>Missing the appointment or arriving too late for admission can cost the full examination fee.</p>
           </div>
         </article>
       </div>
@@ -149,42 +149,42 @@ const timeline = [
   {
     year: "First year",
     focus: "Protect your academic foundation",
-    actions: ["Sequence introductory sciences carefully.", "Explore dentistry through shadowing and conversation.", "Build study habits before coursework intensifies."],
+    actions: ["Plan the introductory sciences in a sequence you can manage well.", "Use shadowing and conversation to understand the work beyond the procedures.", "Build study habits before the coursework becomes more demanding."],
     watch: "Do not wait until classes get difficult to improve how you study. Strong habits now will help with tougher college courses and the faster pace of dental school.",
   },
   {
     year: "Second year",
     focus: "Build depth and relationships",
-    actions: ["Continue prerequisites and monitor science GPA trends.", "Develop sustained service and dental exposure.", "Build genuine faculty relationships for future letters."],
+    actions: ["Continue the prerequisites and pay attention to the direction of your science GPA.", "Stay involved in service and dental exposure long enough to grow from them.", "Build genuine faculty relationships before you need recommendation letters."],
     watch: "Do not join activities just to make your list longer. Choose commitments you care about and stay involved long enough to learn from them.",
   },
   {
     year: "Junior year",
     focus: "Connect coursework, DAT timing, and application readiness",
-    actions: ["Complete the subjects covered by the DAT.", "Begin structured DAT preparation when the timing is realistic.", "Audit prerequisites and school-specific requirements."],
+    actions: ["Complete the subjects covered by the DAT.", "Begin structured DAT preparation when your course load and test date make the plan realistic.", "Compare your coursework with the requirements of programs you may pursue."],
     watch: "A rushed DAT can create both a score problem and a timing problem.",
   },
   {
     year: "Pre-application year",
-    focus: "Prepare the application before the portal opens",
-    actions: ["Draft activity descriptions and personal-statement material.", "Confirm recommenders and transcript plans.", "Build a researched, affordable school list."],
+    focus: "Prepare the application before the portal begins setting the pace",
+    actions: ["Draft activity descriptions and personal-statement material.", "Confirm recommenders and transcript plans.", "Build a school list you have researched and can afford."],
     watch: "Submitting early only helps when the application is complete and accurate.",
   },
   {
     year: "Application cycle",
-    focus: "Submit, track, and respond with control",
-    actions: ["Use one calendar for AADSAS and school deadlines.", "Return supplementals thoughtfully.", "Preserve copies of every submission and confirmation."],
+    focus: "Submit carefully, then keep the cycle under control",
+    actions: ["Use one calendar for AADSAS and school deadlines.", "Give each supplemental the same care as the primary application.", "Preserve copies of every submission and confirmation."],
     watch: "Do not let one missing document or unanswered message stall the entire cycle.",
   },
   {
     year: "Interview and decisions",
-    focus: "Show judgment, fit, and professional presence",
+    focus: "Bring judgment, fit, and professional presence into the conversation",
     actions: ["Know every part of your submitted application.", "Research each program beyond its homepage.", "Practice flexible stories, ethical reasoning, and follow-up questions."],
     watch: "Preparation should make you familiar, not scripted.",
   },
   {
     year: "Acceptance and transition",
-    focus: "Compare offers and finish responsibly",
+    focus: "Compare your options and finish the journey responsibly",
     actions: ["Review cost, curriculum, clinical training, location, and support.", "Track deposits, health requirements, and housing.", "Maintain academic and professional commitments through matriculation."],
     watch: "Celebrate the acceptance, then compare each offer and choose the school that is the best fit for you.",
   },
@@ -213,19 +213,19 @@ export function RoadmapTimeline() {
 }
 
 const redFlags = [
-  ["Limited dental exposure", "You cannot yet explain what daily dental work involves or what you learned from observing it."],
-  ["Unresolved academic pattern", "Recent science performance still raises concerns and you do not yet have a credible improvement plan."],
-  ["Unclear motivation", "Your explanation centers on prestige, income, or generic helping language rather than dentistry-specific insight."],
-  ["Unfamiliar with the process", "School requirements, DAT timing, AADSAS steps, or likely costs are still largely unknown."],
-  ["Rushed application materials", "Your writing, letters, school list, or budget is being assembled primarily to meet a date."],
+  ["You still need a clearer view of dental work", "You cannot yet explain what dentists do across a full day or what your exposure taught you about the profession."],
+  ["Your recent academic pattern still needs attention", "Recent science performance still raises concerns and you do not yet have a credible improvement plan."],
+  ["Your reason for dentistry still sounds broad", "Your explanation relies on prestige, income, or a general desire to help without showing what you understand about dentistry itself."],
+  ["Important parts of the process are still unclear", "School requirements, DAT timing, AADSAS steps, or likely costs are still largely unknown."],
+  ["The application is being built around a deadline", "Your writing, letters, school list, or budget is being assembled primarily to meet a date."],
 ];
 
 const greenFlags = [
-  ["Meaningful dental experience", "You can discuss what you observed, what challenged your assumptions, and why the work still fits."],
-  ["Academic readiness", "Your recent record shows steady performance or a credible upward trajectory in demanding coursework."],
-  ["Clear dentistry motivation", "You can connect specific experiences to the clinical, interpersonal, and service dimensions of dentistry."],
-  ["Strong recommenders", "Your evaluators know your work directly and can speak to qualities beyond a course grade."],
-  ["A realistic plan", "Your timeline, school list, application costs, and alternatives are researched and financially possible."],
+  ["You can reflect on meaningful dental experience", "You can explain what you observed, how it changed your assumptions, and why the work still fits you."],
+  ["Your recent work shows academic readiness", "Your recent record shows steady performance or a credible upward trajectory in demanding coursework."],
+  ["Your motivation is specific to dentistry", "You can connect specific experiences to the clinical, interpersonal, and service dimensions of dentistry."],
+  ["Your recommenders know your work", "Your evaluators know your work directly and can speak to qualities beyond a course grade."],
+  ["Your plan is researched and realistic", "Your timeline, school list, application costs, and alternatives are researched and financially possible."],
 ];
 
 export function ReadinessFlags() {
@@ -247,19 +247,19 @@ const interviewQuestions = [
   {
     title: "Tell Me About Yourself",
     icon: UserRoundCheck,
-    approach: "Build a concise narrative: who you are, what shaped your path to dentistry, and what brings you to this conversation.",
-    watch: "Do not recite your résumé. Add context and reflection the written application cannot show.",
+    approach: "Give the interviewer a concise path through who you are, what shaped your interest in dentistry, and why you are here now.",
+    watch: "Do not recite your resume. Use the answer to add context and reflection that the written application could not show.",
   },
   {
     title: "Why Dentistry?",
     icon: Sparkles,
-    approach: "Connect specific exposure, service, work, or personal experiences to what is distinctive about dentistry.",
-    watch: "Generic statements such as “I like helping people” need dentistry-specific evidence.",
+    approach: "Use specific exposure, service, work, or personal experience to explain what you understand about dentistry and why it fits you.",
+    watch: "A general desire to help people becomes credible only when you connect it to dentistry-specific experience.",
   },
   {
     title: "Why This School?",
     icon: School,
-    approach: "Reference particular programs, clinical opportunities, values, research, or community work that genuinely fits your goals.",
+    approach: "Name the programs, clinical opportunities, values, research, or community work that connects this school to your goals.",
     watch: "Avoid praise that could be copied into an answer for any school.",
   },
   {
@@ -298,7 +298,7 @@ export function InterviewQuestionGrid() {
 }
 
 const schoolListChecks = [
-  ["Mission fit", "Can you name specific reasons this program matches your experiences and goals?", Target],
+  ["Mission fit", "Write down the specific experiences, goals, or values that connect you to this program.", Target],
   ["Residency preference", "Verify in-state preference, citizenship rules, and whether the program meaningfully considers your applicant type.", MapPinned],
   ["Prerequisites and deadlines", "Confirm every required course, letter, test, and school-specific date before paying to apply.", FileCheck2],
   ["Affordability", "Compare application fees, tuition, living costs, travel, deposits, aid, and realistic borrowing.", WalletCards],
@@ -309,15 +309,15 @@ export function SchoolListChecklist() {
   return (
     <section className="section school-list-guidance" aria-labelledby="school-list-check-heading">
       <div className="section-heading split-heading">
-        <div><span className="eyebrow">Before you add a program</span><h2 id="school-list-check-heading">Build a list you can defend and afford.</h2></div>
-        <p>A school belongs on your list because it fits your preparation and priorities—not because its name is familiar.</p>
+        <div><span className="eyebrow">Before you add a program</span><h2 id="school-list-check-heading">Build a list you can explain and afford.</h2></div>
+        <p>A program belongs on your list when it fits your preparation, priorities, and circumstances, not simply because you recognize the name.</p>
       </div>
       <div className="school-check-grid">
         {schoolListChecks.map(([title, text, Icon]) => <article key={title}><span className="enhancement-icon"><Icon size={20} /></span><h3>{title}</h3><p>{text}</p></article>)}
       </div>
       <div className="school-list-warning">
         <ShieldAlert size={21} />
-        <div><strong>Common list red flags</strong><p>Applying mainly by ranking, ignoring residency preference, missing prerequisites, relying on incomplete cost data, or treating any dental school as a guaranteed safety.</p></div>
+        <div><strong>Signs that a school may not belong on the list</strong><p>Reconsider a list built mainly on rankings, one that ignores residency preference or prerequisites, or any program you are treating as a guaranteed safety.</p></div>
         <Link href="/application-costs">Review application costs <ArrowRight size={15} /></Link>
       </div>
     </section>
@@ -336,8 +336,8 @@ export function ApplicationCostsReference() {
     <>
       <section className="section application-cost-overview" id="official-costs">
         <div className="section-heading split-heading">
-          <div><span className="eyebrow">Official costs at a glance</span><h2>Know the required fees before building your budget.</h2></div>
-          <p>Published fees are shown directly. Variable costs are clearly labeled so estimates are not mistaken for guarantees.</p>
+          <div><span className="eyebrow">Official costs at a glance</span><h2>Begin with the fees you know you will need to pay.</h2></div>
+          <p>Published fees appear as official values. Variable expenses stay clearly labeled so you can replace planning estimates with numbers that fit your situation.</p>
         </div>
         <div className="official-cost-grid">
           {officialHighlights.map(([label, value, note, Icon]) => <article key={label}><Icon size={21} /><small>{label}</small><strong>{value}</strong><p>{note}</p></article>)}
@@ -350,7 +350,7 @@ export function ApplicationCostsReference() {
 
       <section className="section aadsas-cost-section" id="aadsas-costs">
         <div className="section-heading split-heading">
-          <div><span className="eyebrow">ADEA AADSAS</span><h2>Application fees scale with your school list.</h2></div>
+          <div><span className="eyebrow">ADEA AADSAS</span><h2>Every additional program changes both the cost and the workload.</h2></div>
           <p>The first program costs {aadsas.fees.firstSchool.display}; every additional program adds {aadsas.fees.additionalSchool.display}. Supplemental fees may be separate.</p>
         </div>
         <div className="aadsas-formula">
@@ -378,8 +378,8 @@ export function ApplicationCostsReference() {
 
       <section className="section hidden-costs-section" id="variable-costs">
         <div className="section-heading split-heading">
-          <div><span className="eyebrow">Often-missed expenses</span><h2>Required fees are only part of the total.</h2></div>
-          <p>Use these as planning categories. Confirm school-specific costs and replace estimates with your own numbers whenever possible.</p>
+          <div><span className="eyebrow">Often-missed expenses</span><h2>Leave room for the expenses that sit beyond the required fees.</h2></div>
+          <p>Use these categories to find the costs that are easy to miss. Confirm program-specific amounts and replace estimates with your own numbers whenever possible.</p>
         </div>
         <div className="hidden-cost-grid">
           <article><ReceiptText size={20} /><h3>Supplemental fees</h3><strong>{planning.supplementalFeeRange.display}</strong><p>Planning range per school; programs set their own fees.</p></article>
@@ -392,7 +392,7 @@ export function ApplicationCostsReference() {
       </section>
 
       <section className="section cost-planner-cta">
-        <div><span className="eyebrow">Turn the reference into your budget</span><h2>Estimate your full pre-matriculation cost.</h2><p>Adjust school count, travel, preparation, attire, deposits, and a personal buffer.</p></div>
+        <div><span className="eyebrow">Turn the published costs into your own plan</span><h2>Build a budget through the point of matriculation.</h2><p>Adjust the school count, travel, preparation, attire, deposit, and buffer until the total reflects your likely path.</p></div>
         <Link className="button button-primary" href="/cost-planner">Open the cost planner <ArrowRight size={17} /></Link>
       </section>
     </>

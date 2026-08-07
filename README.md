@@ -1,6 +1,6 @@
-# Predental Advisor — Netlify
+# Predental Advisor
 
-This is the independent Netlify edition of Predental Advisor. It uses the standard Next.js runtime so Netlify can apply its maintained OpenNext adapter automatically.
+Predental Advisor is a Next.js reference site for predental students. This folder is the primary source for the GitHub repository and its automatic Netlify deployment.
 
 ## Local development
 
@@ -20,4 +20,4 @@ npm test
 
 ## Deployment
 
-Connect this repository to Netlify. The committed `netlify.toml` sets the production build command to `npm run build`, publishes `.next`, and pins the build environment to Node.js 22 and npm 11.
+Pushes and pull requests to the connected GitHub repository are built by Netlify. The committed `netlify.toml` uses `npm run build`, publishes the Next.js `.next` output, and pins Node.js 22 with npm 11.

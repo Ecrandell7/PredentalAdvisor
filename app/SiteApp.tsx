@@ -31,6 +31,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ApplicantStage,
   guideBySlug,
+  guides,
   journeyMilestones,
   navGroups,
   routeCards,
@@ -59,12 +60,29 @@ type SchoolTier = "reach" | "target" | "baseline";
 type ViewMode = "grid" | "list";
 type DentalSchool = (typeof dentalSchools)[number];
 
+const U_S_TERRITORY_AND_DISTRICT_CODES = new Set(["DC", "PR"]);
+
+function compareSchoolsByLocation(a: DentalSchool, b: DentalSchool) {
+  const locationGroup = (school: DentalSchool) => {
+    if (school.country !== "USA") return 2;
+    if (U_S_TERRITORY_AND_DISTRICT_CODES.has(school.state)) return 1;
+    return 0;
+  };
+
+  return (
+    locationGroup(a) - locationGroup(b) ||
+    a.state.localeCompare(b.state) ||
+    a.schoolName.localeCompare(b.schoolName)
+  );
+}
+
 type AdvisorState = {
   version: 1;
   selectedStage: ApplicantStage | null;
   completedMilestoneIds: string[];
   bookmarkedGuideSlugs: string[];
   recentlyVisitedSlugs: string[];
+  visitedGuideSlugs: string[];
   shortlistedSchoolIds: string[];
   schoolTierById: Record<string, SchoolTier>;
   schoolNotesById: Record<string, string>;
@@ -78,6 +96,7 @@ const EMPTY_STATE: AdvisorState = {
   completedMilestoneIds: [],
   bookmarkedGuideSlugs: [],
   recentlyVisitedSlugs: [],
+  visitedGuideSlugs: [],
   shortlistedSchoolIds: [],
   schoolTierById: {},
   schoolNotesById: {},
@@ -85,6 +104,7 @@ const EMPTY_STATE: AdvisorState = {
 };
 
 const routeSet = new Set(routeCards.map((route) => route.slug));
+const guideSlugSet = new Set(guides.map((guide) => guide.slug));
 const schoolIdSet = new Set(dentalSchools.map((school) => school.id));
 
 function safeState(value: unknown): AdvisorState {
@@ -104,6 +124,15 @@ function safeState(value: unknown): AdvisorState {
   const milestoneIdsFromRecentVisits = journeyMilestones
     .filter((milestone) => recent.includes(milestone.slug))
     .map((milestone) => milestone.id);
+  const visitedGuideSlugs = Array.from(
+    new Set([
+      ...strings(input.visitedGuideSlugs),
+      ...recent,
+      ...journeyMilestones
+        .filter((milestone) => persistedMilestoneIds.includes(milestone.id))
+        .map((milestone) => milestone.slug),
+    ]),
+  ).filter((slug) => guideSlugSet.has(slug));
   const tiers = Object.fromEntries(
     Object.entries(input.schoolTierById ?? {}).filter(
       ([id, tier]) =>
@@ -125,6 +154,7 @@ function safeState(value: unknown): AdvisorState {
     ),
     bookmarkedGuideSlugs: bookmarks,
     recentlyVisitedSlugs: recent,
+    visitedGuideSlugs,
     shortlistedSchoolIds: shortlist,
     schoolTierById: tiers,
     schoolNotesById: notes,
@@ -227,6 +257,12 @@ function Header({
           >
             Schools
           </Link>
+          <Link
+            className={route === "application-costs" ? "active" : ""}
+            href="/application-costs"
+          >
+            Costs
+          </Link>
           <button
             type="button"
             className={guideOpen ? "nav-guide-button active" : "nav-guide-button"}
@@ -264,9 +300,9 @@ function Header({
         <div className="mega-menu" id="all-guides-menu">
           <div className="mega-intro">
             <span className="eyebrow">16 guides and tools</span>
-            <h2>Find the exact guide or planning tool you need.</h2>
+            <h2>Choose the guidance that fits the stage in front of you.</h2>
             <p>
-              Browse by stage: explore dentistry, prepare, apply, interview, or open a reference tool.
+              Move through the process by stage, or open the reference tool you need for a specific decision.
             </p>
           </div>
           <div className="mega-groups">
@@ -465,7 +501,7 @@ function SearchPalette({
           ) : (
             <div className="search-empty">
               <Search size={25} />
-              <strong>No direct match</strong>
+              <strong>No match yet</strong>
               <p>Try a topic, stage, location, or school name.</p>
             </div>
           )}
@@ -492,7 +528,7 @@ function Footer() {
             </span>
           </Link>
           <p>
-            A direct, source-labeled reference for planning your path to dental school.
+            A source-conscious guide built to make each step toward dental school more understandable.
           </p>
         </div>
         <div className="footer-links">
@@ -539,8 +575,9 @@ function HomePage({
 }) {
   const selected =
     stageOptions.find((option) => option.id === state.selectedStage) ?? stageOptions[0];
-  const completed = state.completedMilestoneIds.length;
-  const percent = Math.round((completed / journeyMilestones.length) * 100);
+  const completedMilestones = state.completedMilestoneIds.length;
+  const percent = Math.round((completedMilestones / journeyMilestones.length) * 100);
+  const visitedGuideCount = state.visitedGuideSlugs.length;
   const recentlyVisited = state.recentlyVisitedSlugs
     .map((slug) => routeCards.find((route) => route.slug === slug))
     .filter(Boolean);
@@ -573,7 +610,7 @@ function HomePage({
         <div className="hero-grid">
           <div className="hero-copy">
             <h1>
-              Your Next Step to Dental School,{" "}
+              Your Next Steps to Dental School,{" "}
               <em>
                 Made Clear.
                 <span className="hero-title-tooth" aria-hidden="true">
@@ -582,9 +619,9 @@ function HomePage({
               </em>
             </h1>
             <p className="hero-lead">
-              Curated with the perspective of a current D2 dental student, this source-backed
-              guide helps you explore dentistry, prepare for the DAT, build your application,
-              and compare schools—with a clear next step at every stage.
+              Built from the perspective of a current D2 dental student, this
+              guide brings the path into one place - from exploring dentistry and preparing for the DAT to building your application
+              and comparing schools - so you can make informed decisions at every stage.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#stage-finder">
@@ -632,20 +669,30 @@ function HomePage({
                 {stage.shortLabel}
               </button>
             ))}
-            <div className="visual-card visual-card-a">
+            <Link
+              className="visual-card visual-card-a visual-card-link"
+              href={pathFor(selected.nextSlug)}
+              aria-label="Open current guide"
+            >
               <BookOpen size={18} />
               <span>
                 <small>Current guide</small>
                 {selected.nextLabel}
               </span>
-            </div>
-            <div className="visual-card visual-card-b">
+              <ArrowRight size={15} className="visual-card-arrow" />
+            </Link>
+            <Link
+              className="visual-card visual-card-b visual-card-link"
+              href="/resources#guide-library"
+              aria-label="View guide progress"
+            >
               <CheckCircle2 size={18} />
               <span>
                 <small>Your progress</small>
-                {completed} of 8 guides visited
+                {visitedGuideCount} of {guides.length} guides visited
               </span>
-            </div>
+              <ArrowRight size={15} className="visual-card-arrow" />
+            </Link>
           </div>
         </div>
         <div className="hero-bottom-line">
@@ -665,11 +712,11 @@ function HomePage({
         <Reveal className="section-heading split-heading">
           <div>
             <span className="eyebrow">Start where you are</span>
-            <h2>Choose your stage. Get one focused next move.</h2>
+            <h2>Start where you are. Focus on what comes next.</h2>
           </div>
           <p>
-            Select the stage that best matches your situation. You will get the guide,
-            facts, and next actions that matter now.
+            Choose the stage that best reflects where you are now. The site will bring forward the guide,
+            facts, and next actions that matter most at this point.
           </p>
         </Reveal>
 
@@ -710,10 +757,10 @@ function HomePage({
       <section className="section readiness-section">
         <Reveal className="readiness-copy">
           <span className="eyebrow">Your working map</span>
-          <h2>Track the milestone guides you have visited.</h2>
+          <h2>Turn the process into a working plan.</h2>
           <p>
-            Opening a milestone guide marks it as visited on this device. You can also
-            check or uncheck items manually as you work through the process.
+            Each milestone opens the guidance for that part of the journey and is marked as visited on this device. You can also
+            check or uncheck the items yourself as your work moves forward.
           </p>
           <div className="progress-ring" style={{ "--progress": percent } as React.CSSProperties}>
             <span>
@@ -750,11 +797,11 @@ function HomePage({
         <Reveal className="section-heading split-heading">
           <div>
             <span className="eyebrow">The reference, redesigned</span>
-            <h2>Detailed when it matters. Easy to navigate.</h2>
+            <h2>The details you need, organized around the decision in front of you.</h2>
           </div>
           <p>
-            Start with orientation, then open the tools when you need exact dates,
-            costs, or school-level details.
+            Begin by understanding the process, then use the tools when you need exact dates,
+            costs, or program-level details.
           </p>
         </Reveal>
         <div className="feature-grid">
@@ -763,10 +810,10 @@ function HomePage({
               <Map />
             </div>
             <span className="eyebrow">Application sequence</span>
-            <h3>See what comes next—and what can wait.</h3>
+            <h3>See what comes next and what can wait.</h3>
             <p>
-              A stage-based roadmap shows the full process and points you to the guide
-              that fits your current work.
+              The roadmap gives every stage a purpose and points you toward the guide
+              that fits the work in front of you.
             </p>
             <Link href="/roadmap">
               Open the roadmap <ArrowRight size={16} />
@@ -777,8 +824,8 @@ function HomePage({
               <GraduationCap />
             </div>
             <span className="eyebrow">87 dental programs</span>
-            <h3>Research schools in one structured view.</h3>
-            <p>Search location, metrics, tuition, requirements, and residency context.</p>
+            <h3>Compare schools with your priorities in view.</h3>
+            <p>Review location, reported metrics, tuition, requirements, and residency context before deciding where a program fits.</p>
             <Link href="/school-directory">
               Explore schools <ArrowRight size={16} />
             </Link>
@@ -788,8 +835,8 @@ function HomePage({
               <Calculator />
             </div>
             <span className="eyebrow">Cost planning</span>
-            <h3>Separate official fees from planning estimates.</h3>
-            <p>Adjust assumptions without mistaking them for promises or national averages.</p>
+            <h3>Know which costs are published and which ones are yours to estimate.</h3>
+            <p>Build a realistic budget while keeping published fees separate from personal estimates.</p>
             <Link href="/application-costs">
               Plan costs <ArrowRight size={16} />
             </Link>
@@ -801,7 +848,7 @@ function HomePage({
         <section className="section return-section">
           <Reveal className="section-heading">
             <span className="eyebrow">Continue your work</span>
-            <h2>Pick up where you left off.</h2>
+            <h2>Continue the work you already started.</h2>
           </Reveal>
           <div className="return-grid">
             {[...recentlyVisited, ...state.bookmarkedGuideSlugs
@@ -829,10 +876,10 @@ function HomePage({
       <section className="section final-cta">
         <div className="final-cta-glow" />
         <span className="eyebrow">Choose a concrete next step</span>
-        <h2>Know what to do next—and why it matters.</h2>
+        <h2>Choose the next step with a reason behind it.</h2>
         <p>
-          Review the essentials, confirm current requirements, and act on the next
-          item in your plan.
+          Review the essentials, confirm current requirements, and move forward with the next
+          part of your plan.
         </p>
         <Link className="button button-primary" href="/start-here">
           Start with the essentials <ArrowRight size={17} />
@@ -874,6 +921,18 @@ function PageHero({
         {children}
       </div>
     </section>
+  );
+}
+
+function DatResourceText({ text }: { text: string }) {
+  const resourceNames = /^(DAT Bootcamp|DATBooster|ADA)$/;
+
+  return (
+    <>
+      {text.split(/(DAT Bootcamp|DATBooster|ADA)/g).map((part, index) =>
+        resourceNames.test(part) ? <strong key={`${part}-${index}`}>{part}</strong> : part,
+      )}
+    </>
   );
 }
 
@@ -953,7 +1012,7 @@ function GuidePage({
               <Sparkles size={20} />
             </span>
             <div>
-              <span className="eyebrow">The 30-second answer</span>
+              <span className="eyebrow">The practical point</span>
               <p>{guide.quickAnswer}</p>
             </div>
           </Reveal>
@@ -961,7 +1020,7 @@ function GuidePage({
           <Reveal className="action-card">
             <div>
               <span className="eyebrow">What to do now</span>
-              <h2>Three useful next actions</h2>
+              <h2>Three ways to move forward</h2>
             </div>
             <ol>
               {guide.actions.map((action, index) => (
@@ -984,11 +1043,17 @@ function GuidePage({
                     {section.bullets.map((bullet) => (
                       <li key={bullet}>
                         <CheckCircle2 size={17} />
-                        <span>{bullet}</span>
+                        <span>
+                          {section.id === "study-plan" ? <DatResourceText text={bullet} /> : bullet}
+                        </span>
                       </li>
                     ))}
                   </ul>
-                  {section.note && <p className="section-note">{section.note}</p>}
+                  {section.note && (
+                    <p className="section-note">
+                      {section.id === "study-plan" ? <DatResourceText text={section.note} /> : section.note}
+                    </p>
+                  )}
                   {slug === "dat-strategy" && section.id === "scale" && (
                     <DatScoreConcordance />
                   )}
@@ -1010,10 +1075,10 @@ function GuidePage({
               <div>
                 <ShieldCheck size={22} />
                 <span>
-                  <strong>Verify before you act</strong>
+                  <strong>Confirm the details before you act</strong>
                   <small>
-                    Requirements, fees, and policies can change. Use this guide for
-                    orientation, then confirm the current official source.
+                    Requirements, fees, and policies can change. Use this guide to understand the process,
+                    then confirm the details with the current official source.
                   </small>
                 </span>
               </div>
@@ -1074,7 +1139,7 @@ function ToggleShortlist({
       aria-pressed={saved}
     >
       {saved ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
-      {!compact && (saved ? "Shortlisted" : "Shortlist")}
+      {!compact && (saved ? "Saved" : "Save school")}
     </button>
   );
 }
@@ -1136,7 +1201,7 @@ function SchoolCard({
       </div>
       <details>
         <summary>
-          View application details <ChevronDown size={16} />
+          View school details <ChevronDown size={16} />
         </summary>
         <dl>
           <div>
@@ -1313,26 +1378,28 @@ function DirectoryPage({
   );
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    return dentalSchools.filter((school) => {
-      const haystack = [
-        school.schoolName,
-        school.location,
-        school.city,
-        school.state,
-        school.country,
-        school.region,
-        school.degree,
-      ]
-        .join(" ")
-        .toLowerCase();
-      return (
-        (!normalized || haystack.includes(normalized)) &&
-        (stateFilter === "All" || school.state === stateFilter) &&
-        (regionFilter === "All" || school.region === regionFilter) &&
-        (countryFilter === "All" || school.country === countryFilter) &&
-        (degreeFilter === "All" || school.degree === degreeFilter)
-      );
-    });
+    return dentalSchools
+      .filter((school) => {
+        const haystack = [
+          school.schoolName,
+          school.location,
+          school.city,
+          school.state,
+          school.country,
+          school.region,
+          school.degree,
+        ]
+          .join(" ")
+          .toLowerCase();
+        return (
+          (!normalized || haystack.includes(normalized)) &&
+          (stateFilter === "All" || school.state === stateFilter) &&
+          (regionFilter === "All" || school.region === regionFilter) &&
+          (countryFilter === "All" || school.country === countryFilter) &&
+          (degreeFilter === "All" || school.degree === degreeFilter)
+        );
+      })
+      .sort(compareSchoolsByLocation);
   }, [countryFilter, degreeFilter, query, regionFilter, stateFilter]);
 
   const reset = () => {
@@ -1348,7 +1415,7 @@ function DirectoryPage({
       <PageHero
         eyebrow="Explore 87 dental programs"
         title="Dental School Directory"
-        description="Search and compare location, tuition, admissions context, requirements, and program details—then verify your shortlist directly with each school."
+        description="Compare location, tuition, admissions context, requirements, and program details. Because requirements and program information can change frequently, verify each school on your list directly with the program before applying."
         meta={
           <>
             <span>
@@ -1479,10 +1546,10 @@ function DirectoryPage({
         <div className="data-disclaimer">
           <ShieldCheck size={20} />
           <div>
-            <strong>Use this as a research starting point.</strong>
+            <strong>Use the directory to begin your research.</strong>
             <p>
-              Values reflect source data compiled for the 2024–25 academic
-              context where reported. Policies and costs change; verify every requirement
+              Values reflect source data compiled for the 2024-25 academic
+              context where reported. Policies and costs change, so verify every requirement
               with the school before applying.
             </p>
           </div>
@@ -1519,6 +1586,12 @@ function NumberInput({
           value={value}
           min={min}
           max={max}
+          onFocus={(event) => {
+            if (value === 0) event.currentTarget.select();
+          }}
+          onClick={(event) => {
+            if (value === 0) event.currentTarget.select();
+          }}
           onChange={(event) => {
             const parsed = Number(event.target.value);
             onChange(Number.isFinite(parsed) ? Math.max(min, Math.min(max, parsed)) : min);
@@ -1544,7 +1617,7 @@ function ApplicationCostsPage() {
       <PageHero
         eyebrow="Reference first, budget second"
         title="Application Costs"
-        description="Review the official DAT and ADEA AADSAS fees, fee-assistance details, and often-missed expenses before estimating your personal total."
+        description="See the official DAT and ADEA AADSAS fees, understand fee assistance, and account for the expenses that are easy to overlook before building your budget."
         meta={
           <>
             <span><ShieldCheck size={15} /> Official values labeled</span>
@@ -1605,7 +1678,7 @@ function CostPlannerPage() {
       <PageHero
         eyebrow="Official fees + editable assumptions"
         title="Application Cost Planner"
-        description="Build a realistic pre-matriculation budget without blurring the line between published fees, benchmarks, and your own estimates."
+        description="Bring published fees, planning benchmarks, and your own estimates into one budget while keeping each type of value clearly labeled."
         meta={
           <>
             <span>
@@ -1620,7 +1693,7 @@ function CostPlannerPage() {
       <section className="section planner-reference-link">
         <div>
           <span className="eyebrow">Need the fee details?</span>
-          <p>Review the official DAT, AADSAS, fee-assistance, and variable-cost reference before adjusting your estimate.</p>
+          <p>Review the DAT, AADSAS, fee-assistance, and variable-cost details before deciding which assumptions fit your situation.</p>
         </div>
         <Link className="button button-secondary" href="/application-costs">
           Review application costs <ArrowRight size={16} />
@@ -1633,7 +1706,7 @@ function CostPlannerPage() {
               <span>01</span>
               <div>
                 <h2>Applications and testing</h2>
-                <p>Published fees are locked; estimates remain editable.</p>
+                <p>Published fees stay fixed while the planning estimates remain yours to adjust.</p>
               </div>
             </div>
             <div className="input-grid">
@@ -1685,7 +1758,7 @@ function CostPlannerPage() {
               <span>02</span>
               <div>
                 <h2>Interview planning</h2>
-                <p>Travel varies widely, so these fields stay under your control.</p>
+                <p>Travel costs depend on the invitation and location, so use amounts that reflect your likely trips.</p>
               </div>
             </div>
             <div className="input-grid">
@@ -1707,7 +1780,7 @@ function CostPlannerPage() {
               <span>03</span>
               <div>
                 <h2>Acceptance and buffer</h2>
-                <p>Include costs that can arrive after the application itself.</p>
+                <p>Plan for the deposit and other costs that can follow an acceptance.</p>
               </div>
             </div>
             <div className="input-grid">
@@ -1726,7 +1799,7 @@ function CostPlannerPage() {
         <aside className="cost-summary">
           <span className="eyebrow">Your planning total</span>
           <strong className="cost-total">{money(total)}</strong>
-          <p>Estimated pre-matriculation spend based on the inputs shown.</p>
+          <p>Your estimated pre-matriculation cost based on the choices shown.</p>
           <div className="cost-breakdown">
             <span>
               <small>Official fixed fees</small>
@@ -1755,7 +1828,7 @@ function CostPlannerPage() {
           <div className="estimate-note">
             <Compass size={18} />
             <span>
-              <strong>Planning aid, not a quote</strong>
+              <strong>A planning total, not a quote</strong>
               School fees, travel, attire, and preparation choices vary.
             </span>
           </div>
@@ -1765,11 +1838,11 @@ function CostPlannerPage() {
         <div className="section-heading split-heading">
           <div>
             <span className="eyebrow">How the labels work</span>
-            <h2>Precision without false certainty.</h2>
+            <h2>Know what each number can and cannot tell you.</h2>
           </div>
           <p>
-            The cost planner distinguishes published values from calculations,
-            benchmarks, estimates, and fields that need your input.
+            The planner separates published values from calculations,
+            benchmarks, estimates, and the costs only you can supply.
           </p>
         </div>
         <div className="label-grid">
@@ -1834,7 +1907,7 @@ function SchoolListBuilderPage({
       <PageHero
         eyebrow="Build a list you can explain"
         title="School List Builder"
-        description="Shortlist programs, add your own reach/target/baseline labels, compare fit, and see the application-fee impact—without pretending any school is a safety."
+        description="Build a school list around fit, affordability, and programs you would genuinely attend. Use reach, target, and baseline only as working labels, never as guarantees."
         meta={
           <>
             <span>
@@ -1890,7 +1963,7 @@ function SchoolListBuilderPage({
         <main className="builder-main">
           <div className="builder-summary">
             <div>
-              <span className="eyebrow">Your shortlist</span>
+              <span className="eyebrow">Your school list</span>
               <h2>{selected.length || "No"} schools selected</h2>
             </div>
             <div className="builder-cost">
@@ -1988,9 +2061,9 @@ function SchoolListBuilderPage({
           ) : (
             <div className="builder-empty">
               <Target size={32} />
-              <h2>Build from fit, not prestige alone.</h2>
+              <h2>Begin with programs that fit your goals and circumstances.</h2>
               <p>
-                Add a few programs from the search panel. Your list and notes stay on
+                Add programs from the search panel, then write down why each one belongs. Your list and notes stay on
                 this device.
               </p>
             </div>
@@ -2001,10 +2074,10 @@ function SchoolListBuilderPage({
         <div className="section-heading split-heading">
           <div>
             <span className="eyebrow">A working framework</span>
-            <h2>Reach, target, and baseline are planning labels—not predictions.</h2>
+            <h2>Reach, target, and baseline help you inspect the list; they do not predict an outcome.</h2>
           </div>
           <p>
-            Use them to inspect balance, then consider mission, residency, cost,
+            Use these labels to check balance, then return to mission, residency, cost,
             geography, and whether you would genuinely attend.
           </p>
         </div>
@@ -2013,7 +2086,7 @@ function SchoolListBuilderPage({
             <span className="tier reach">Reach</span>
             <h3>Credentials may sit below reported averages.</h3>
             <p>
-              A compelling fit or distinctive record can still matter, but avoid a list
+              Fit and the full record still matter, but avoid building a list
               made entirely of long shots.
             </p>
           </article>
@@ -2021,7 +2094,7 @@ function SchoolListBuilderPage({
             <span className="tier target">Target</span>
             <h3>Your profile is closer to reported context.</h3>
             <p>
-              This should be the core of the list, with specific evidence that the
+              These programs may form the core of the list when you can also explain how the
               program and your goals align.
             </p>
           </article>
@@ -2029,7 +2102,7 @@ function SchoolListBuilderPage({
             <span className="tier baseline">Baseline</span>
             <h3>Your metrics may exceed reported averages.</h3>
             <p>
-              No dental school is a true safety. Include only programs you would be
+              No dental school is a true safety. Keep only the programs you would be
               willing and able to attend.
             </p>
           </article>
@@ -2048,7 +2121,7 @@ function ResourcesPage({ state }: { state: AdvisorState }) {
       <PageHero
         eyebrow="The complete self-guided library"
         title="Resource Library"
-        description="Browse orientation, strategy, application, school-research, cost, and interview resources in one organized place."
+        description="Find the guidance and tools for exploring dentistry, preparing for the DAT, building an application, researching schools, planning costs, and interviewing."
         meta={
           <>
             <span>
@@ -2057,10 +2130,13 @@ function ResourcesPage({ state }: { state: AdvisorState }) {
             <span>
               <Bookmark size={15} /> {state.bookmarkedGuideSlugs.length} saved
             </span>
+            <span>
+              <CheckCircle2 size={15} /> {state.visitedGuideSlugs.length} of {guides.length} guides visited
+            </span>
           </>
         }
       />
-      <section className="section resources-section">
+      <section className="section resources-section" id="guide-library">
         <div className="resource-filters" role="tablist" aria-label="Resource category">
           {groups.map((label) => (
             <button
@@ -2076,6 +2152,7 @@ function ResourcesPage({ state }: { state: AdvisorState }) {
         <div className="resource-grid">
           {visible.map((route, index) => {
             const saved = state.bookmarkedGuideSlugs.includes(route.slug);
+            const visited = state.visitedGuideSlugs.includes(route.slug);
             return (
               <Link href={pathFor(route.slug)} key={route.slug}>
                 <span className="resource-index">{String(index + 1).padStart(2, "0")}</span>
@@ -2085,9 +2162,10 @@ function ResourcesPage({ state }: { state: AdvisorState }) {
                 <span className="resource-link">
                   Open resource <ArrowRight size={16} />
                 </span>
-                {saved && (
+                {(saved || visited) && (
                   <span className="saved-indicator">
-                    <BookmarkCheck size={14} /> Saved
+                    {visited ? <CheckCircle2 size={14} /> : <BookmarkCheck size={14} />}
+                    {[visited && "Visited", saved && "Saved"].filter(Boolean).join(" / ")}
                   </span>
                 )}
               </Link>
@@ -2104,8 +2182,8 @@ function AboutPage() {
     <>
       <PageHero
         eyebrow="Why this guide exists"
-        title="Straight answers, responsible context"
-        description="Predental Advisor is an independent educational reference designed to help future applicants understand the process, ask better questions, and make informed choices."
+        title="Guidance built to make the process more understandable"
+        description="I built Predental Advisor to bring the scattered parts of the dental school process into one independent, source-conscious guide. It is here to help you understand the path, ask better questions, and make decisions with purpose."
         meta={
           <>
             <span>
@@ -2120,36 +2198,36 @@ function AboutPage() {
       <section className="section about-intro">
         <div>
           <span className="eyebrow">The premise</span>
-          <h2>The application is complicated. Your reference should be precise.</h2>
+          <h2>The process is complicated. The guidance should still feel clear.</h2>
         </div>
         <p>
-          Applicants encounter deadlines, metrics, policies, and conflicting advice before
-          they know which questions to ask. This site organizes those details into a
-          usable sequence, labels the source and status of key information, and keeps
-          important caveats attached to the advice.
+          Applicants often meet deadlines, metrics, policies, and conflicting advice before
+          they have enough context to know which questions matter. I organized those details into a
+          usable sequence, labeled the source and status of key information, and kept
+          important limitations beside the advice they affect.
         </p>
       </section>
       <section className="section values-grid">
         {[
           {
             icon: <Compass />,
-            title: "Orientation before optimization",
-            text: "Understand the profession and the sequence before chasing a perfect strategy.",
+            title: "Understand the path before trying to perfect it",
+            text: "Learn what the profession asks of you and how the stages connect before chasing a perfect strategy.",
           },
           {
             icon: <ShieldCheck />,
-            title: "Sources before certainty",
-            text: "Official values, estimates, and missing information are labeled differently.",
+            title: "Use sources before assuming certainty",
+            text: "Official values, planning estimates, and information that still needs verification should never be treated as the same thing.",
           },
           {
             icon: <Target />,
-            title: "Useful action, not generic advice",
-            text: "Each guide leads with the answer, explains the context, and identifies practical next actions.",
+            title: "Turn information into a useful next action",
+            text: "Each guide begins with the practical point, explains why it matters, and gives you a clear way to move forward.",
           },
           {
             icon: <Layers3 />,
-            title: "Whole-person preparation",
-            text: "Metrics matter, but so do reflection, service, communication, and fit.",
+            title: "Prepare the whole applicant",
+            text: "Academic preparation matters, and so do reflection, service, communication, judgment, and fit.",
           },
         ].map((value, index) => (
           <article key={value.title}>
@@ -2164,9 +2242,9 @@ function AboutPage() {
         <div>
           <ShieldCheck size={26} />
           <span>
-            <strong>A helpful guide for your journey.</strong>
+            <strong>A guide to support your decisions.</strong>
             <p>
-              Predental Advisor is not an admissions office and cannot guarantee an
+              Predental Advisor is an independent educational resource, not an admissions office, and it cannot guarantee an
               outcome. Program requirements, policies, costs, and timelines should be
               confirmed directly with official sources.
             </p>
@@ -2184,8 +2262,8 @@ function NotFoundPage() {
   return (
     <section className="not-found">
       <span className="eyebrow">Page not found</span>
-      <h1>That path is not part of this guide.</h1>
-      <p>Return to the roadmap or search the full resource library.</p>
+      <h1>That page is not part of this guide.</h1>
+      <p>Return to the roadmap or use the resource library to find the guidance you need.</p>
       <div>
         <Link className="button button-primary" href="/">
           Return home
@@ -2246,6 +2324,10 @@ export default function SiteApp({ route = "" }: { route?: string }) {
         route,
         ...current.recentlyVisitedSlugs.filter((slug) => slug !== route),
       ].slice(0, 5),
+      visitedGuideSlugs:
+        guideSlugSet.has(route) && !current.visitedGuideSlugs.includes(route)
+          ? [route, ...current.visitedGuideSlugs]
+          : current.visitedGuideSlugs,
     }));
   }, [route, setState]);
 

@@ -14,56 +14,56 @@ const categories = [
   {
     href: "/start-here",
     label: "Start here",
-    detail: "Prerequisites, shadowing, and your first practical steps.",
+    detail: "Understand the profession, prerequisites, shadowing, and the first decisions in front of you.",
     icon: BookOpenCheck,
     code: "01",
   },
   {
     href: "/roadmap",
     label: "Application roadmap",
-    detail: "See the full sequence from exploration to enrollment.",
+    detail: "Give each stage from first-year college through acceptance a clear purpose.",
     icon: MapPinned,
     code: "02",
   },
   {
     href: "/dat-strategy",
     label: "DAT preparation",
-    detail: "Plan study blocks, timing, and realistic checkpoints.",
+    detail: "Build a study and testing plan that respects your coursework and application timing.",
     icon: Microscope,
     code: "03",
   },
   {
     href: "/aadsas-guide",
     label: "AADSAS application",
-    detail: "Organize coursework, evaluations, and submission details.",
+    detail: "Prepare coursework, evaluations, writing, fees, and deadlines before submission pressure begins.",
     icon: ClipboardList,
     code: "04",
   },
   {
     href: "/school-directory",
     label: "Dental schools",
-    detail: "Research 87 dental programs in the U.S. and Canada.",
+    detail: "Compare 87 dental programs by location, cost, requirements, and reported context.",
     icon: GraduationCap,
     code: "05",
   },
   {
     href: "/personal-statement-guide",
     label: "Written application",
-    detail: "Shape a clear, specific, and authentic personal statement.",
+    detail: "Use experience and reflection to explain why dentistry fits you.",
     icon: FilePenLine,
     code: "06",
   },
   {
     href: "/interviews",
     label: "Interview preparation",
-    detail: "Practice structured responses and professional presence.",
+    detail: "Prepare specific examples, thoughtful reasoning, and professional presence.",
     icon: MessageSquareText,
     code: "07",
   },
   {
     href: "/application-costs",
     label: "Application costs",
-    detail: "Estimate fees, travel, and the total financial plan.",
+    detail: "See required fees, often-missed expenses, and the cost through matriculation.",
     icon: BadgeDollarSign,
     code: "08",
   },
@@ -78,8 +78,8 @@ export default function DentalCategoryGrid() {
           <h2 id="category-heading">Every major step.</h2>
         </div>
         <p>
-          Open the category you need now. Each guide keeps the important answer,
-          next actions, and official-source context close together.
+          Choose the part of the process in front of you. Each guide begins with the practical point,
+          explains why it matters, and connects you with the next actions and source context.
         </p>
       </div>
 

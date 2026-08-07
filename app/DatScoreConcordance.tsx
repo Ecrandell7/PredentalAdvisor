@@ -62,10 +62,10 @@ export default function DatScoreConcordance() {
         </span>
         <div>
           <span className="eyebrow">ADA score concordance</span>
-          <h3 id="dat-concordance-title">Compare the old and current DAT scales</h3>
+          <h3 id="dat-concordance-title">Understand how the old and current DAT scales relate</h3>
           <p>
-            Select a legacy 1–30 score for a quick comparison, then use the complete
-            table for the score category you are interpreting.
+            Choose a legacy 1-30 score for a quick reference, then use the complete
+            table when you need to interpret a specific score category.
           </p>
         </div>
       </div>
@@ -140,8 +140,8 @@ export default function DatScoreConcordance() {
       <div className="dat-concordance-note">
         <Info size={17} aria-hidden="true" />
         <p>
-          Approximate equivalence only. This compares reported score scales; it does
-          not convert raw questions correct into a DAT score.
+          Treat this as an approximate comparison between reported score scales. It does
+          not convert the number of correct answers into a DAT score.
         </p>
         <a
           href="https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/education/dat_scorereportingscale.pdf"
