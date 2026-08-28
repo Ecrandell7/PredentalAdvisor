@@ -528,7 +528,7 @@ function Footer() {
             </span>
           </Link>
           <p>
-            A source-conscious guide built to make each step toward dental school more understandable.
+            An independent guide that explains each step toward dental school in clear language.
           </p>
         </div>
         <div className="footer-links">
@@ -549,7 +549,7 @@ function Footer() {
         <span>Verify requirements with official programs before acting.</span>
         <span className="signal-pill">
           <span />
-          Verified guidance · 2026–27 cycle
+          Information reviewed for the 2026–27 cycle
         </span>
       </div>
     </footer>
@@ -619,9 +619,9 @@ function HomePage({
               </em>
             </h1>
             <p className="hero-lead">
-              Built from the perspective of a current D2 dental student, this
-              guide brings the path into one place - from exploring dentistry and preparing for the DAT to building your application
-              and comparing schools - so you can make informed decisions at every stage.
+              Built from the perspective of a current D2 dental student, this guide explains the path
+              from exploring dentistry and preparing for the DAT to applying and comparing schools.
+              Use it to understand each stage and decide what to do next.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#stage-finder">
@@ -630,17 +630,6 @@ function HomePage({
               <Link className="button button-ghost" href="/resources">
                 Browse all guides
               </Link>
-            </div>
-            <div className="hero-trust">
-              <span>
-                <ShieldCheck size={17} /> Official sources labeled
-              </span>
-              <span>
-                <GraduationCap size={17} /> 87 schools
-              </span>
-              <span>
-                <Bookmark size={17} /> Saves on your device
-              </span>
             </div>
           </div>
 
@@ -712,11 +701,11 @@ function HomePage({
         <Reveal className="section-heading split-heading">
           <div>
             <span className="eyebrow">Start where you are</span>
-            <h2>Start where you are. Focus on what comes next.</h2>
+            <h2>Find the guidance that fits your current stage.</h2>
           </div>
           <p>
-            Choose the stage that best reflects where you are now. The site will bring forward the guide,
-            facts, and next actions that matter most at this point.
+            Choose the stage that best describes where you are now. You will see the guide,
+            facts, and next actions that are most useful at that stage.
           </p>
         </Reveal>
 
@@ -756,11 +745,11 @@ function HomePage({
 
       <section className="section readiness-section">
         <Reveal className="readiness-copy">
-          <span className="eyebrow">Your working map</span>
-          <h2>Turn the process into a working plan.</h2>
+          <span className="eyebrow">Track your progress</span>
+          <h2>Work through the major steps at your own pace.</h2>
           <p>
-            Each milestone opens the guidance for that part of the journey and is marked as visited on this device. You can also
-            check or uncheck the items yourself as your work moves forward.
+            Open a milestone to read its guide. The site records visited guides on this device,
+            and you can check or uncheck each step yourself.
           </p>
           <div className="progress-ring" style={{ "--progress": percent } as React.CSSProperties}>
             <span>
@@ -796,12 +785,12 @@ function HomePage({
       <section className="section">
         <Reveal className="section-heading split-heading">
           <div>
-            <span className="eyebrow">The reference, redesigned</span>
-            <h2>The details you need, organized around the decision in front of you.</h2>
+            <span className="eyebrow">Guides and planning tools</span>
+            <h2>Find the right level of detail when you need it.</h2>
           </div>
           <p>
-            Begin by understanding the process, then use the tools when you need exact dates,
-            costs, or program-level details.
+            Start with the guides to understand the process. Use the planning tools when you need
+            dates, costs, or information about specific programs.
           </p>
         </Reveal>
         <div className="feature-grid">
@@ -810,10 +799,9 @@ function HomePage({
               <Map />
             </div>
             <span className="eyebrow">Application sequence</span>
-            <h3>See what comes next and what can wait.</h3>
+            <h3>See what to focus on at each stage.</h3>
             <p>
-              The roadmap gives every stage a purpose and points you toward the guide
-              that fits the work in front of you.
+              The roadmap explains each stage and links to the guide that can help you complete it.
             </p>
             <Link href="/roadmap">
               Open the roadmap <ArrowRight size={16} />
@@ -824,8 +812,8 @@ function HomePage({
               <GraduationCap />
             </div>
             <span className="eyebrow">87 dental programs</span>
-            <h3>Compare schools with your priorities in view.</h3>
-            <p>Review location, reported metrics, tuition, requirements, and residency context before deciding where a program fits.</p>
+            <h3>Compare schools using factors that matter to you.</h3>
+            <p>Review location, reported averages, tuition, requirements, and residency preference before adding a program to your list.</p>
             <Link href="/school-directory">
               Explore schools <ArrowRight size={16} />
             </Link>
@@ -835,8 +823,8 @@ function HomePage({
               <Calculator />
             </div>
             <span className="eyebrow">Cost planning</span>
-            <h3>Know which costs are published and which ones are yours to estimate.</h3>
-            <p>Build a realistic budget while keeping published fees separate from personal estimates.</p>
+            <h3>Separate official fees from your personal estimates.</h3>
+            <p>Build a realistic budget using published fees and adjustable estimates for travel, preparation, and other expenses.</p>
             <Link href="/application-costs">
               Plan costs <ArrowRight size={16} />
             </Link>
@@ -875,11 +863,10 @@ function HomePage({
 
       <section className="section final-cta">
         <div className="final-cta-glow" />
-        <span className="eyebrow">Choose a concrete next step</span>
-        <h2>Choose the next step with a reason behind it.</h2>
+        <span className="eyebrow">Choose your next step</span>
+        <h2>Not sure where to begin?</h2>
         <p>
-          Review the essentials, confirm current requirements, and move forward with the next
-          part of your plan.
+          Start with the essentials, then choose the next step that fits where you are right now.
         </p>
         <Link className="button button-primary" href="/start-here">
           Start with the essentials <ArrowRight size={17} />
@@ -1415,7 +1402,7 @@ function DirectoryPage({
       <PageHero
         eyebrow="Explore 87 dental programs"
         title="Dental School Directory"
-        description="Compare location, tuition, admissions context, requirements, and program details. Because requirements and program information can change frequently, verify each school on your list directly with the program before applying."
+        description="Compare location, tuition, reported admissions data, requirements, and program details. Verify current information directly with each school before applying."
         meta={
           <>
             <span>
@@ -1615,13 +1602,13 @@ function ApplicationCostsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Reference first, budget second"
+        eyebrow="Review the fees before building your budget"
         title="Application Costs"
-        description="See the official DAT and ADEA AADSAS fees, understand fee assistance, and account for the expenses that are easy to overlook before building your budget."
+        description="Review official DAT and ADEA AADSAS fees, fee assistance, and commonly missed expenses before building your budget."
         meta={
           <>
-            <span><ShieldCheck size={15} /> Official values labeled</span>
-            <span><Calculator size={15} /> Separate planning tool</span>
+            <span><ShieldCheck size={15} /> Current official fees</span>
+            <span><Calculator size={15} /> Budget calculator available</span>
           </>
         }
       />
@@ -1676,13 +1663,13 @@ function CostPlannerPage() {
   return (
     <>
       <PageHero
-        eyebrow="Official fees + editable assumptions"
+        eyebrow="Plan the full cost of applying"
         title="Application Cost Planner"
-        description="Bring published fees, planning benchmarks, and your own estimates into one budget while keeping each type of value clearly labeled."
+        description="Combine current application fees with your expected costs for travel, preparation, attire, and other expenses."
         meta={
           <>
             <span>
-              <ShieldCheck size={15} /> Verified June 13, 2026
+              <ShieldCheck size={15} /> Fee information reviewed June 13, 2026
             </span>
             <span>
               <Calculator size={15} /> Updates instantly
@@ -1693,7 +1680,7 @@ function CostPlannerPage() {
       <section className="section planner-reference-link">
         <div>
           <span className="eyebrow">Need the fee details?</span>
-          <p>Review the DAT, AADSAS, fee-assistance, and variable-cost details before deciding which assumptions fit your situation.</p>
+          <p>Review DAT, AADSAS, fee-assistance, and other possible costs before building your budget.</p>
         </div>
         <Link className="button button-secondary" href="/application-costs">
           Review application costs <ArrowRight size={16} />
@@ -1706,13 +1693,13 @@ function CostPlannerPage() {
               <span>01</span>
               <div>
                 <h2>Applications and testing</h2>
-                <p>Published fees stay fixed while the planning estimates remain yours to adjust.</p>
+                <p>Current DAT and AADSAS fees are included automatically. Add the other costs that apply to you.</p>
               </div>
             </div>
             <div className="input-grid">
               <NumberInput label="Schools" value={schools} onChange={setSchools} max={30} />
               <NumberInput
-                label="Supplemental estimate"
+                label="Supplemental fee per school"
                 value={supplemental}
                 onChange={setSupplemental}
                 prefix="$"
@@ -1797,7 +1784,7 @@ function CostPlannerPage() {
         </main>
 
         <aside className="cost-summary">
-          <span className="eyebrow">Your planning total</span>
+          <span className="eyebrow">Your estimated total</span>
           <strong className="cost-total">{money(total)}</strong>
           <p>Your estimated pre-matriculation cost based on the choices shown.</p>
           <div className="cost-breakdown">
@@ -1823,12 +1810,12 @@ function CostPlannerPage() {
             </span>
           </div>
           <button className="reset-total" type="button" onClick={reset}>
-            Reset assumptions
+            Reset calculator
           </button>
           <div className="estimate-note">
             <Compass size={18} />
             <span>
-              <strong>A planning total, not a quote</strong>
+              <strong>An estimate, not a final bill</strong>
               School fees, travel, attire, and preparation choices vary.
             </span>
           </div>
@@ -1837,20 +1824,20 @@ function CostPlannerPage() {
       <section className="section fee-reference">
         <div className="section-heading split-heading">
           <div>
-            <span className="eyebrow">How the labels work</span>
-            <h2>Know what each number can and cannot tell you.</h2>
+            <span className="eyebrow">Understanding the total</span>
+            <h2>See which costs are fixed and which may vary.</h2>
           </div>
           <p>
-            The planner separates published values from calculations,
-            benchmarks, estimates, and the costs only you can supply.
+            Some fees are published by the ADA or ADEA. Other expenses depend on your school list,
+            interview invitations, travel, and personal needs.
           </p>
         </div>
         <div className="label-grid">
           {[
-            ["Official", "Published by the responsible organization.", "verified"],
-            ["Derived", "Calculated from official values with a visible formula.", "derived"],
-            ["Benchmark", "An official reference point used for planning.", "benchmark"],
-            ["Estimate", "A labeled assumption you can change.", "estimate"],
+            ["Published fees", "Current amounts published by the ADA or ADEA.", "verified"],
+            ["Application total", "Based on the number of schools on your list.", "derived"],
+            ["Typical expenses", "Starting amounts for costs that vary by applicant.", "benchmark"],
+            ["Your expenses", "Travel, attire, preparation, and other costs that depend on your plans.", "estimate"],
           ].map(([label, text, className]) => (
             <article key={label}>
               <span className={`status-dot ${className}`} />
@@ -1907,7 +1894,7 @@ function SchoolListBuilderPage({
       <PageHero
         eyebrow="Build a list you can explain"
         title="School List Builder"
-        description="Build a school list around fit, affordability, and programs you would genuinely attend. Use reach, target, and baseline only as working labels, never as guarantees."
+        description="Build a school list using fit, affordability, and whether you would genuinely attend. Reach, target, and baseline are planning labels, not predictions."
         meta={
           <>
             <span>
@@ -1972,11 +1959,11 @@ function SchoolListBuilderPage({
                 <strong>{money(aadsas)}</strong>
               </span>
               <span>
-                <small>Supplemental planning estimate</small>
+                <small>Supplemental fees</small>
                 <strong>{money(supplements)}</strong>
               </span>
               <span>
-                <small>Estimated application subtotal</small>
+                <small>Application subtotal</small>
                 <strong>{money(aadsas + supplements)}</strong>
               </span>
             </div>
@@ -2061,7 +2048,7 @@ function SchoolListBuilderPage({
           ) : (
             <div className="builder-empty">
               <Target size={32} />
-              <h2>Begin with programs that fit your goals and circumstances.</h2>
+              <h2>Add programs that fit your goals, budget, and circumstances.</h2>
               <p>
                 Add programs from the search panel, then write down why each one belongs. Your list and notes stay on
                 this device.
@@ -2073,34 +2060,32 @@ function SchoolListBuilderPage({
       <section className="section framework-section">
         <div className="section-heading split-heading">
           <div>
-            <span className="eyebrow">A working framework</span>
-            <h2>Reach, target, and baseline help you inspect the list; they do not predict an outcome.</h2>
+            <span className="eyebrow">Planning labels</span>
+            <h2>Use reach, target, and baseline to review your list—not predict admission.</h2>
           </div>
           <p>
-            Use these labels to check balance, then return to mission, residency, cost,
-            geography, and whether you would genuinely attend.
+            Use these labels to check the balance of your list. Then review mission, residency preference,
+            cost, location, and whether you would actually attend.
           </p>
         </div>
         <div className="framework-grid">
           <article>
             <span className="tier reach">Reach</span>
-            <h3>Credentials may sit below reported averages.</h3>
+            <h3>Your numbers may be below the school&apos;s reported averages.</h3>
             <p>
-              Fit and the full record still matter, but avoid building a list
-              made entirely of long shots.
+              The rest of your application still matters, but avoid building a list made entirely of reach schools.
             </p>
           </article>
           <article>
             <span className="tier target">Target</span>
-            <h3>Your profile is closer to reported context.</h3>
+            <h3>Your numbers may be close to the school&apos;s reported averages.</h3>
             <p>
-              These programs may form the core of the list when you can also explain how the
-              program and your goals align.
+              These programs may form the core of your list when their mission, training, and location also fit your goals.
             </p>
           </article>
           <article>
             <span className="tier baseline">Baseline</span>
-            <h3>Your metrics may exceed reported averages.</h3>
+            <h3>Your numbers may be above the school&apos;s reported averages.</h3>
             <p>
               No dental school is a true safety. Keep only the programs you would be
               willing and able to attend.
@@ -2119,9 +2104,9 @@ function ResourcesPage({ state }: { state: AdvisorState }) {
   return (
     <>
       <PageHero
-        eyebrow="The complete self-guided library"
+        eyebrow="All guides and tools"
         title="Resource Library"
-        description="Find the guidance and tools for exploring dentistry, preparing for the DAT, building an application, researching schools, planning costs, and interviewing."
+        description="Find guides and tools for exploring dentistry, preparing for the DAT, applying, researching schools, planning costs, and interviewing."
         meta={
           <>
             <span>
@@ -2183,7 +2168,7 @@ function AboutPage() {
       <PageHero
         eyebrow="Why this guide exists"
         title="Guidance built to make the process more understandable"
-        description="I built Predental Advisor to bring the scattered parts of the dental school process into one independent, source-conscious guide. It is here to help you understand the path, ask better questions, and make decisions with purpose."
+        description="I built Predental Advisor to bring the dental school application process into one independent guide. It can help you understand each stage, ask better questions, and make informed decisions."
         meta={
           <>
             <span>
@@ -2201,28 +2186,27 @@ function AboutPage() {
           <h2>The process is complicated. The guidance should still feel clear.</h2>
         </div>
         <p>
-          Applicants often meet deadlines, metrics, policies, and conflicting advice before
-          they have enough context to know which questions matter. I organized those details into a
-          usable sequence, labeled the source and status of key information, and kept
-          important limitations beside the advice they affect.
+          Applicants often face deadlines, admissions data, policies, and conflicting advice before they
+          understand how the process fits together. This site organizes that information by stage, labels
+          important sources, and places limitations next to the advice they affect.
         </p>
       </section>
       <section className="section values-grid">
         {[
           {
             icon: <Compass />,
-            title: "Understand the path before trying to perfect it",
-            text: "Learn what the profession asks of you and how the stages connect before chasing a perfect strategy.",
+            title: "Understand the process before trying to optimize it",
+            text: "Learn what the profession requires and how the application stages connect before worrying about a perfect strategy.",
           },
           {
             icon: <ShieldCheck />,
-            title: "Use sources before assuming certainty",
-            text: "Official values, planning estimates, and information that still needs verification should never be treated as the same thing.",
+            title: "Know which information is official",
+            text: "Official sources are linked, and details that can change quickly are clearly marked for you to confirm.",
           },
           {
             icon: <Target />,
-            title: "Turn information into a useful next action",
-            text: "Each guide begins with the practical point, explains why it matters, and gives you a clear way to move forward.",
+            title: "Turn information into a next step",
+            text: "Each guide explains the main point, why it matters, and what you can do next.",
           },
           {
             icon: <Layers3 />,

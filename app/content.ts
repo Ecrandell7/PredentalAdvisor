@@ -45,9 +45,9 @@ export const stageOptions: Array<{
     id: "exploring",
     label: "Exploring dentistry",
     shortLabel: "Exploring",
-    title: "Learn the profession before you plan the application.",
+    title: "Learn what dentists do before you plan to apply.",
     description:
-      "See the work firsthand, ask thoughtful questions, and decide whether its responsibilities fit the future you want to build.",
+      "See the work firsthand, ask questions, and decide whether the responsibilities of dentistry fit you.",
     nextSlug: "start-here",
     nextLabel: "Start with the essentials",
   },
@@ -55,9 +55,9 @@ export const stageOptions: Array<{
     id: "early-college",
     label: "Building my foundation",
     shortLabel: "Early college",
-    title: "Build habits that can carry you into dental school.",
+    title: "Build strong academic and study habits.",
     description:
-      "Protect your academic foundation, begin meaningful experiences, and develop study habits before the coursework becomes more demanding.",
+      "Protect your GPA, begin meaningful experiences, and improve your study habits before courses become more demanding.",
     nextSlug: "roadmap",
     nextLabel: "Map the full journey",
   },
@@ -65,9 +65,9 @@ export const stageOptions: Array<{
     id: "dat-prep",
     label: "Preparing for the DAT",
     shortLabel: "DAT prep",
-    title: "Turn preparation into a realistic testing plan.",
+    title: "Build a realistic DAT study plan.",
     description:
-      "Choose a date that respects your course load, learn the current score scale, and leave enough time for focused review and full-length practice.",
+      "Choose a date that fits your course load. Learn the current score scale and leave enough time for review and full-length practice tests.",
     nextSlug: "dat-strategy",
     nextLabel: "Build a DAT strategy",
   },
@@ -75,9 +75,9 @@ export const stageOptions: Array<{
     id: "applying",
     label: "Preparing to apply",
     shortLabel: "Applying",
-    title: "Organize the work before the cycle becomes urgent.",
+    title: "Organize your application before the cycle opens.",
     description:
-      "Bring AADSAS, writing, letters, school research, and costs into one plan before submission season begins competing for your attention.",
+      "Put AADSAS tasks, writing, letters, school research, and costs into one plan before submission season begins.",
     nextSlug: "aadsas-guide",
     nextLabel: "Open the AADSAS guide",
   },
@@ -85,9 +85,9 @@ export const stageOptions: Array<{
     id: "interviewing",
     label: "Preparing for interviews",
     shortLabel: "Interviewing",
-    title: "Bring clear examples, sound judgment, and your own voice.",
+    title: "Prepare clear examples and practice answering naturally.",
     description:
-      "Know your application, prepare flexible examples, and practice responding thoughtfully across traditional, MMI, and virtual formats.",
+      "Know your application, prepare examples you can adapt, and practice traditional, MMI, and virtual interview formats.",
     nextSlug: "interviews",
     nextLabel: "Prepare for interviews",
   },
@@ -108,11 +108,11 @@ export const guides: GuideData[] = [
   {
     "slug": "start-here",
     "title": "Start Here",
-    "eyebrow": "Begin with the profession, not the application",
-    "description": "Learn what dentistry asks of you, experience the work firsthand, and decide whether this path fits the future you want to build.",
+    "eyebrow": "Learn about the profession before you apply",
+    "description": "See what dentists do, learn what the profession requires, and decide whether this career fits you.",
     "readingTime": "3 min",
     "stage": "exploring",
-    "quickAnswer": "If I could reduce the beginning of this process to one step, it would be this: learn what dentists actually do before planning how to become one. Shadow with purpose, ask honest questions, and consider the academic, financial, physical, and interpersonal demands alongside everything that draws you to the profession.",
+    "quickAnswer": "Learn what dentists actually do before you plan how to become one. Shadow in a dental office, ask honest questions, and pay attention to the academic, financial, physical, and interpersonal demands of the work. Then compare those realities with what attracts you to the profession.",
     "actions": [
       "Talk with or shadow a practicing dentist and pay attention to the full day, not only the procedures.",
       "Compare prerequisites at several schools you could realistically attend.",
@@ -122,9 +122,9 @@ export const guides: GuideData[] = [
       {
         "id": "fit",
         "title": "Decide whether dentistry fits you",
-        "summary": "Dentistry brings science, detailed hand skills, communication, business decisions, and long-term patient care into the same profession.",
+        "summary": "Dentistry combines science, precise hand skills, communication, business responsibilities, and long-term patient care.",
         "bullets": [
-          "Look beyond income, prestige, or family expectations and identify what genuinely draws you to the work.",
+          "Look beyond income, prestige, or family expectations. Identify what genuinely draws you to the daily work.",
           "Consider whether you can enjoy precise, repetitive work while supporting patients who may be anxious, uncomfortable, or uncertain.",
           "Use shadowing to investigate the profession: notice the workflow, team dynamics, physical demands, and difficult moments."
         ]
@@ -152,7 +152,7 @@ export const guides: GuideData[] = [
       {
         "id": "exposure",
         "title": "Choose experiences that teach you something",
-        "summary": "The strongest experiences help you understand dentistry while showing a consistent pattern of service, responsibility, and reflection.",
+        "summary": "Useful experiences teach you about dentistry and show that you can serve others, accept responsibility, and reflect on what you learn.",
         "bullets": [
           "Seek exposure to more than one practice setting when the opportunity is available.",
           "Choose service you can sustain and discuss honestly instead of collecting disconnected hours.",
@@ -171,7 +171,7 @@ export const guides: GuideData[] = [
       {
         "id": "myths",
         "title": "Leave the common myths behind",
-        "summary": "Strong numbers matter, but no single score, activity, or connection can guarantee an acceptance.",
+        "summary": "Grades and DAT scores matter, but no single number, activity, or connection guarantees acceptance.",
         "bullets": [
           "A high GPA does not replace reflection, dental exposure, communication, or fit.",
           "The DAT offers one standardized point of comparison; it is not the entire application.",
@@ -195,47 +195,47 @@ export const guides: GuideData[] = [
   {
     "slug": "roadmap",
     "title": "Dental School Roadmap",
-    "eyebrow": "Give every stage enough time to become a strength",
-    "description": "Follow the path from your first college courses through acceptance, with practical priorities, warning signs, and room for an intentional gap year.",
+    "eyebrow": "Plan each stage with enough time to do it well",
+    "description": "See what to focus on from your first college courses through acceptance, including key considerations and ways to use a gap year with purpose.",
     "readingTime": "6 min",
     "stage": "early-college",
-    "quickAnswer": "Start with the year you hope to apply, then work backward. Prerequisites, meaningful experiences, DAT preparation, letters, writing, school research, and finances all require time. A strong application is usually built through steady work long before the portal opens.",
+    "quickAnswer": "Start by planning your tentative application year. Prerequisites, meaningful experiences, DAT preparation, recommendation letters, writing, school research, and finances all take time. Giving yourself ample time makes it easier to submit a competitive application when the cycle opens.",
     "actions": [
-      "Choose a tentative application year and map the major requirements backward from that cycle.",
-      "Compare your current preparation with the readiness signals below.",
-      "Consider a gap year when the extra time would create a meaningful change, not simply delay the same application."
+      "Choose a tentative application year and place the major requirements on a realistic timeline.",
+      "Compare your current preparation with the considerations below.",
+      "(Optional) Consider taking a gap year to address a specific need—for example, retaking courses to improve your GPA or completing rigorous post-baccalaureate or master’s coursework to demonstrate stronger academic readiness."
     ],
     "sections": [
       {
         "id": "timeline",
         "title": "Build your college-to-acceptance timeline",
-        "summary": "Each phase has a different purpose. Use this sequence as a guide, then adjust it to your responsibilities, course load, and intended cycle.",
+        "summary": "Each phase has a different focus. Use this sequence as a starting point, then adjust it for your responsibilities, course load, and planned application year.",
         "bullets": [
           "Begin by protecting your academic foundation before adding more commitments than you can sustain.",
-          "Coordinate DAT timing, letters, writing, school research, and application logistics before the portal opens.",
-          "Continue planning beyond the interview through decisions, deposits, and the transition into dental school."
+          "Plan your DAT, recommendation letters, writing, school research, and application tasks before the portal opens.",
+          "Plan beyond the interview, including decisions, deposits, and your transition into dental school."
         ]
       },
       {
         "id": "readiness",
         "title": "Know when your application is ready",
-        "summary": "Readiness cannot guarantee an acceptance. It does show that the major parts of your application are informed, credible, and prepared with enough care.",
+        "summary": "No checklist can guarantee an acceptance. These considerations can help you decide whether the major parts of your application are well researched, credible, and carefully prepared.",
         "bullets": [
-          "Treat red flags as areas that deserve attention, not as automatic disqualifiers.",
-          "Build green flags through consistent work and honest reflection instead of last-minute box-checking.",
-          "No school is a true safety, so use readiness to make a better decision rather than predict an outcome."
+          "Treat concerns as areas to address, not as automatic disqualifiers.",
+          "Strengthen your application through consistent work and honest reflection, not last-minute box-checking.",
+          "No dental school is a true safety, so use these considerations to guide your decision rather than predict an outcome."
         ]
       },
       {
         "id": "gap-year",
         "title": "Make a gap year work for you",
-        "summary": "A deliberate gap year can strengthen academics, dental exposure, service, finances, testing, or the quality of your application while giving your motivation room to mature.",
+        "summary": "A well-planned gap year can strengthen your academics, dental exposure, service, finances, DAT preparation, or application while giving you more time to confirm your goals.",
         "bullets": [
           "Identify the specific weakness or constraint the added time is meant to address.",
-          "Choose measurable work such as targeted coursework, sustained employment or service, a structured DAT plan, or deeper clinical exposure.",
+          "Choose measurable work such as retaking key courses, completing a post-baccalaureate or master’s program, sustaining employment or service, following a structured DAT plan, or gaining deeper clinical exposure.",
           "Set deadlines for letters, writing, school research, and finances so the year continues moving toward a clear application date."
         ],
-        "note": "A gap year has value when it changes the application, not only the calendar."
+        "note": "A gap year is most useful when you know what you want the added time to improve."
       }
     ],
     "sources": [
@@ -253,11 +253,11 @@ export const guides: GuideData[] = [
   {
     "slug": "experiences-guide",
     "title": "Experiences Guide",
-    "eyebrow": "Build depth, then understand what it taught you",
-    "description": "Develop meaningful experience through shadowing, service, work, research, leadership, and manual skills without turning the process into a checklist.",
+    "eyebrow": "Choose experiences that help you learn and contribute",
+    "description": "Use shadowing, service, work, research, leadership, and hands-on activities to build useful skills and learn more about dentistry.",
     "readingTime": "3 min",
     "stage": "early-college",
-    "quickAnswer": "Choose experiences that bring you closer to patients, dentistry, responsibility, and service. What matters is not simply that you participated, but that you stayed involved long enough to learn, contribute, and explain how the experience shaped you.",
+    "quickAnswer": "Choose experiences that teach you about patients, dentistry, responsibility, and service. Stay involved long enough to contribute and learn. When you apply, explain what you did, what changed in your thinking, and how the experience shaped you.",
     "actions": [
       "Choose one form of dental exposure and one community commitment you can sustain.",
       "Record a few sentences after moments that challenge your assumptions or strengthen your skills.",
@@ -295,7 +295,7 @@ export const guides: GuideData[] = [
       {
         "id": "research",
         "title": "Learn how research moves care forward",
-        "summary": "Research develops curiosity, patience, analytical thinking, and the ability to work through uncertainty when an answer is not immediate.",
+        "summary": "Research builds curiosity, patience, analytical thinking, and the ability to keep working when the answer is unclear.",
         "bullets": [
           "Understand the question, your role, the methods, and what the team learned from the work.",
           "A publication is not the only meaningful result; intellectual ownership, persistence, and an honest understanding of the process matter."
@@ -304,7 +304,7 @@ export const guides: GuideData[] = [
       {
         "id": "leadership",
         "title": "Lead through responsibility",
-        "summary": "Leadership is demonstrated through influence, service, and accountability, not simply by holding a title.",
+        "summary": "Leadership means helping a group move forward and taking responsibility for the result. A title alone is not enough.",
         "bullets": [
           "Strong examples may involve improving a process, resolving conflict, supporting others, or taking responsibility for an outcome.",
           "Explain what changed because of your contribution and what the experience taught you to do differently."
@@ -335,11 +335,11 @@ export const guides: GuideData[] = [
   {
     "slug": "dat-strategy",
     "title": "DAT Strategy",
-    "eyebrow": "Prepare for the exam and the cycle around it",
+    "eyebrow": "Plan the exam around your coursework and application",
     "description": "Understand DAT timing, sections, scoring, costs, and retake rules before choosing a test date or building your study plan.",
     "readingTime": "7 min",
     "stage": "dat-prep",
-    "quickAnswer": "Take the DAT after completing the core sciences it covers and early enough that a retake would not derail your application cycle. Establish your baseline, identify whether content or pacing is holding you back, and build a schedule that leaves time to review full-length exams rather than simply complete them.",
+    "quickAnswer": "Take the DAT after completing the science courses it covers. Schedule it early enough to leave room for a retake if needed. Start with a baseline test, identify whether knowledge or timing is holding you back, and leave time to review each full-length practice exam.",
     "actions": [
       "Read the current ADA Candidate Guide before paying or scheduling.",
       "Use a baseline assessment to separate content gaps from timing and endurance problems.",
@@ -351,17 +351,21 @@ export const guides: GuideData[] = [
         "title": "Understand the DAT's role in your application",
         "summary": "The DAT gives schools a standardized point of comparison, but it is considered alongside your academics, experiences, writing, and fit.",
         "bullets": [
-          "Interpret a score within the full application instead of treating it as a promise of acceptance.",
-          "Programs may place different weight on the overall result and individual subsections."
+          "Treat your DAT score as one part of your application, not as a guarantee of acceptance.",
+          "Schools may place different weight on the overall result and individual subsections.",
+          "Your DAT score isn't everything. Of course, you want to score high, but an average score may not impact your chances as much as you think. An impressive application and strong letters of recommendation may help compensate for it."
         ]
       },
       {
         "id": "sections",
-        "title": "Know what the exam measures",
-        "summary": "The DAT includes Survey of the Natural Sciences, Perceptual Ability, Reading Comprehension, and Quantitative Reasoning.",
+        "title": "Know what each DAT section asks you to do",
+        "summary": "The DAT has four timed sections. Natural Sciences combines biology, general chemistry, and organic chemistry, while the other sections test spatial reasoning, reading, and math. Knowing the question load and time limit for each section helps you balance content review with timed practice.",
         "bullets": [
-          "Build your plan from the current ADA specifications rather than an older preparation outline.",
-          "Add timed practice after you have enough content familiarity to understand and learn from the result."
+          "Survey of the Natural Sciences — 100 questions in 90 minutes: 40 biology, 30 general chemistry, and 30 organic chemistry questions. Build broad recall, then practice choosing and applying the right concept quickly.",
+          "Perceptual Ability — 90 questions in 60 minutes: six types of spatial problems, including apertures, view recognition, angle discrimination, paper folding, cube counting, and 3D form development. Improvement depends on repeated, timed visual practice rather than science memorization.",
+          "Reading Comprehension — 50 questions in 60 minutes: three science-based passages test your ability to find details, connect ideas, and interpret an author's meaning. The needed information is in the passage, so focus on accuracy and pacing rather than outside science knowledge.",
+          "Quantitative Reasoning — 40 questions in 45 minutes: algebra, data analysis, quantitative comparison, probability and statistics, and applied math. Practice setting up problems efficiently and recognizing when an estimate or comparison is faster than a full calculation.",
+          "Use the ADA's current content specifications as your study checklist, and include full timed sections in your plan so that pacing and mental stamina are not surprises on test day."
         ]
       },
       {
@@ -369,16 +373,15 @@ export const guides: GuideData[] = [
         "title": "Use the current score scale",
         "summary": "DAT reporting changed on March 1, 2025, from the legacy 1-30 scale to a 200-600 scale in 10-point increments.",
         "bullets": [
-          "Use the official concordance material when comparing current scores with older conversations or school statistics.",
-          "Do not estimate a conversion when the official table is available."
+          "Use the official concordance material when comparing current scores with older conversations or school statistics."
         ]
       },
       {
         "id": "study-plan",
         "title": "Build a study plan and choose your resources",
-        "summary": "A useful study guide gives your preparation structure, but the resource cannot do the learning for you. Begin with a baseline assessment, build a schedule around the areas that need the most work, and leave enough time to practice under exam conditions.",
+        "summary": "A study resource can organize your preparation, but it cannot replace active study. Start with a baseline test, spend more time on weaker areas, and practice under realistic exam conditions.",
         "bullets": [
-          "Use a baseline assessment to separate content gaps from recall, pacing, and test-stamina problems.",
+          "Use a baseline test to identify gaps in knowledge, recall, pacing, and endurance.",
           "Begin with focused content review, active recall, and targeted questions. Move toward timed sets and full-length exams as the test date approaches.",
           "Keep an error log that records what you missed, why you missed it, and what you will do differently. Return to weak topics instead of repeatedly reviewing material you already know.",
           "I personally used both DAT Bootcamp and DATBooster while preparing for the DAT. They are popular comprehensive options, but compare current sample lessons, access length, practice exams, answer explanations, scheduling support, and price before purchasing.",
@@ -388,11 +391,11 @@ export const guides: GuideData[] = [
       },
       {
         "id": "timing",
-        "title": "Choose a date that supports the larger plan",
+        "title": "Choose a DAT date you can prepare for",
         "summary": "Current ADA guidance favors testing after the covered subjects, especially organic chemistry, and well before the admission cycle.",
         "bullets": [
           "Apply and schedule roughly 60-90 days before your intended date when possible.",
-          "Plan around coursework, work, travel, and the time needed to review every full-length exam."
+          "Plan around coursework, work, travel, and enough time to review each practice exam and learn from your mistakes."
         ]
       },
       {
@@ -400,7 +403,7 @@ export const guides: GuideData[] = [
         "title": "Treat a retake as a new plan",
         "summary": "The 2026 Candidate Guide lists a 60-day waiting period and a maximum of four administrations in a rolling 12-month period.",
         "bullets": [
-          "After three or more attempts, additional permission and proof of a recent application may be required.",
+          "After three or more attempts, you must request permission to retest and provide proof of a recent dental school application with each subsequent application.",
           "Retake only after identifying what went wrong and making a materially different preparation plan.",
           "Verify the current rules in the Candidate Guide before acting."
         ]
@@ -430,11 +433,11 @@ export const guides: GuideData[] = [
   {
     "slug": "whole-person-review",
     "title": "Whole-Person Review",
-    "eyebrow": "Understand how the pieces support one another",
-    "description": "See how academics, experiences, character, communication, and school fit work together to present the complete applicant.",
+    "eyebrow": "Understand how schools review the full application",
+    "description": "See how grades, DAT scores, experiences, character, communication, and school fit work together.",
     "readingTime": "3 min",
     "stage": "applying",
-    "quickAnswer": "Admissions decisions are not built around one number. Your application becomes credible when academic preparation, informed motivation, service, judgment, and school fit support the same story. Each section should add evidence rather than ask the reader to accept a claim without it.",
+    "quickAnswer": "Admissions decisions are not based on one number. Grades and DAT scores show academic preparation. Experiences, service, writing, letters, and interviews show your motivation, judgment, and fit. Use each section of the application to provide specific evidence about who you are.",
     "actions": [
       "Review your application across academic, experiential, and personal areas.",
       "Match every quality you claim with a specific example or outside evidence.",
@@ -443,8 +446,8 @@ export const guides: GuideData[] = [
     "sections": [
       {
         "id": "overview",
-        "title": "See the applicant behind the metrics",
-        "summary": "Numbers help demonstrate preparation, while experiences and reflection show how you developed and what you may contribute.",
+        "title": "Understand what numbers do not show",
+        "summary": "Grades and scores show part of your preparation. Experiences and reflection show how you developed and what you may contribute.",
         "bullets": [
           "Academic readiness, DAT performance, and course rigor remain important.",
           "Service, dental exposure, leadership, employment, research, and life context give those numbers depth.",
@@ -473,7 +476,7 @@ export const guides: GuideData[] = [
       },
       {
         "id": "mission",
-        "title": "Find mission fit in both directions",
+        "title": "Make sure the program fits you too",
         "summary": "Programs may emphasize community health, rural care, research, public service, academic leadership, or other priorities.",
         "bullets": [
           "Compare those priorities with your actual record instead of inventing alignment for an essay.",
@@ -484,7 +487,7 @@ export const guides: GuideData[] = [
       {
         "id": "coherence",
         "title": "Let every section describe the same person",
-        "summary": "Your experiences, statement, school list, letters, and interview answers should reinforce one another while adding different evidence.",
+        "summary": "Your experiences, statement, school list, letters, and interview answers should be consistent while showing different parts of who you are.",
         "bullets": [
           "Resolve contradictions before submitting.",
           "Use each section to add something new instead of repeating the same story.",
@@ -507,76 +510,104 @@ export const guides: GuideData[] = [
   {
     "slug": "personal-statement-guide",
     "title": "Personal Statement Guide",
-    "eyebrow": "Turn experience into an honest reason for dentistry",
-    "description": "Choose the moments that shaped your understanding of dentistry, explain why they mattered, and revise until the statement sounds like you.",
-    "readingTime": "3 min",
+    "eyebrow": "Tell the story behind your decision",
+    "description": "Explain what motivated you to pursue dentistry, how your experiences shaped that decision, and what you would bring to the profession.",
+    "readingTime": "6 min",
     "stage": "applying",
-    "quickAnswer": "A strong personal statement shows how experience changed your understanding of dentistry and why the profession fits your values, skills, and goals. The reader should learn what brought you to this point and what continues to move you forward.",
+    "quickAnswer": "Use this guide as a starting point, not as a required template. There is no single formula for a strong personal statement. Your final essay should give a clear, personal answer to why dentistry fits you while still sounding like your own voice.",
     "actions": [
-      "List three moments that changed how you understood dentistry or patient care.",
-      "Write what each experience taught you before adding narrative detail.",
-      "Make sure every paragraph strengthens your answer to why dentistry."
+      "Review the official prompt and application limit before drafting.",
+      "Choose two or three experiences that most influenced your understanding of dentistry.",
+      "Explain what changed in your thinking instead of simply describing what happened."
     ],
     "sections": [
       {
-        "id": "story",
-        "title": "Choose the story that shows development",
-        "summary": "The strongest topic is not always the most dramatic. Choose an experience that reveals how you observed, reflected, and developed a more informed commitment to dentistry.",
+        "id": "requirements",
+        "title": "Begin with the AADSAS requirements",
+        "summary": "The ADEA AADSAS personal statement asks what motivated you to pursue a career in oral health. You may also discuss the strengths, experiences, background, and perspective that could contribute to your success in the profession.",
         "bullets": [
-          "Focus on moments that involved a choice, realization, or change rather than summarizing your resume.",
-          "Use enough detail to make the experience real, then spend more time explaining what it meant.",
-          "Protect patient privacy and remove identifying information."
+          "The maximum is 4,500 characters, including spaces, punctuation, and paragraph breaks.",
+          "The same statement is sent to every program you select, so keep it general rather than naming a particular dental school.",
+          "Formatting is limited. Use a blank line between paragraphs instead of relying on tabs, special fonts, or indentation.",
+          "Proofread the version inside AADSAS carefully. Once you submit the application, you cannot edit the statement."
         ]
       },
       {
         "id": "why",
-        "title": "Answer why dentistry with specificity",
-        "summary": "Interest in science, service, or working with your hands can be part of the answer, but those ideas become meaningful only when you connect them to informed experience.",
+        "title": "Give a specific answer to why dentistry",
+        "summary": "Interests such as science, service, health care, artistry, or working with your hands are common among applicants. They become persuasive when you explain how real experiences connected those interests specifically to dentistry.",
         "bullets": [
-          "Explain what draws you to dental care and the responsibility the profession requires.",
-          "Show how shadowing, service, work, or conversation helped you understand the field more clearly.",
-          "Do not present dentistry as a backup or dismiss another profession to strengthen your choice."
+          "Describe what you learned about the dentist's role in diagnosis, prevention, treatment, patient education, and long-term care.",
+          "Explain what distinguishes dentistry from the other careers you considered.",
+          "Show that your decision grew from meaningful exposure to the profession rather than assumptions about it.",
+          "Avoid making income, prestige, schedule, or job security the center of your motivation."
         ]
       },
       {
-        "id": "structure",
-        "title": "Move from experience to meaning",
-        "summary": "A clear statement moves beyond what happened. It shows how the experience shaped your thinking and strengthened your direction.",
+        "id": "reflection",
+        "title": "Build the statement around reflection",
+        "summary": "Admissions committees can already read your list of shadowing, service, employment, and leadership experiences. The statement should reveal how selected experiences affected your thinking. A useful pattern is: experience, observation, reflection, and connection to dentistry.",
         "bullets": [
-          "Open with substance instead of forcing a quotation or dramatic scene.",
-          "Use transitions to show how one experience prepared you to understand the next.",
-          "End with forward direction rather than repeating the introduction."
+          "Ask what you noticed or understood for the first time.",
+          "Explain how the experience complicated or strengthened your view of dentistry.",
+          "Describe what you learned about patients, responsibility, communication, or yourself.",
+          "Connect that lesson directly to your decision to become a dentist."
         ]
       },
       {
-        "id": "avoid",
-        "title": "Protect your voice from common weaknesses",
-        "summary": "Resume repetition, unsupported claims, exaggerated hardship, and broad praise of dentistry can make an otherwise sincere statement feel distant or generic.",
+        "id": "depth",
+        "title": "Choose depth over the number of experiences",
+        "summary": "Two or three well-developed experiences usually reveal more than a paragraph that mentions every activity. Your opening does not need to describe the earliest event in your life; it should be the strongest entry into the story you want to tell.",
         "bullets": [
-          "Do not claim certainty before you had enough exposure to understand the profession.",
-          "Do not make income, prestige, or lifestyle the center of your motivation.",
-          "Do not let editing remove the language and perspective that make the statement yours."
+          "Select experiences that contribute different parts of your answer.",
+          "Include enough detail to make the moment clear, but spend more space explaining what it meant.",
+          "Connect the experiences so the essay shows development rather than reading like separate anecdotes.",
+          "Protect patient privacy, and never exaggerate an experience or claim responsibilities you did not have."
         ]
       },
       {
-        "id": "edit",
-        "title": "Revise with a purpose each time",
-        "summary": "Separate the work of strengthening your message from the work of polishing individual sentences.",
+        "id": "contribution",
+        "title": "Show what you would bring to the profession",
+        "summary": "The statement should reveal more than enthusiasm. Help the reader understand the perspective, qualities, or habits you have developed, such as communication, patience, responsibility, curiosity, adaptability, self-awareness, or perseverance.",
         "bullets": [
-          "First test the argument and order, then the purpose of each paragraph, and finally the language.",
-          "Read the statement aloud to find vague phrases and sentences you would never naturally say.",
-          "Ask reviewers what they learned about you before asking whether they liked the essay."
+          "Use an example to demonstrate a quality instead of simply calling yourself compassionate, resilient, or hardworking.",
+          "Focus on behaviors and decisions that a reader can understand from the story.",
+          "Keep the emphasis on what you learned and how you grew, not on presenting yourself as perfect."
+        ]
+      },
+      {
+        "id": "ending",
+        "title": "End with direction, not repetition",
+        "summary": "The conclusion should show where your experiences have led you and what you are prepared to pursue next.",
+        "bullets": [
+          "Return to the central motivation developed throughout the statement.",
+          "Explain why dentistry remains the right direction after gaining a more realistic understanding of it.",
+          "Look forward to the responsibilities of dental education and patient care.",
+          "Leave the reader with a concise answer to two questions: Why dentistry, and why does this choice make sense for you?"
+        ]
+      },
+      {
+        "id": "revision",
+        "title": "Revise in separate passes",
+        "summary": "Trying to fix the argument, organization, and grammar at the same time makes revision harder. Strengthen the message first, reflection second, and language last.",
+        "bullets": [
+          "Purpose: Make sure a reader can state why you chose dentistry and how each experience contributes to that answer.",
+          "Reflection: Check that you explain what you learned rather than only reporting what happened.",
+          "Clarity: Remove clichés, repetition, and unnecessary background, then read the statement aloud.",
+          "Ask a dentist, professor, prehealth advisor, or another experienced reviewer to read your statement. Ask what they learned about you, why they believe you chose dentistry, and where the message was unclear—not simply whether they liked it.",
+          "Consider reviewers' opinions, but keep the final wording and perspective your own.",
+          "Submission: Confirm the character count inside AADSAS and verify every sentence is accurate and written in your own words."
         ]
       }
     ],
     "sources": [
       {
-        "label": "ADEA AADSAS",
-        "url": "https://www.adea.org/godental/Apply/apply-to-adea-aadsas"
+        "label": "ADEA Personal Statement",
+        "url": "https://www.adea.org/godental/personal-statement"
       },
       {
-        "label": "ADA Dental Admission Test",
-        "url": "https://www.ada.org/education/testing/exams/dental-admission-test-dat"
+        "label": "ADEA AADSAS Personal Statement Instructions",
+        "url": "https://help.liaisonedu.com/ADEA_AADSAS_Applicant_Help_Center/Filling_Out_Your_ADEA_AADSAS_Application/Supporting_Information/06_Personal_Statement"
       }
     ],
     "nextSlug": "aadsas-guide"
@@ -584,8 +615,8 @@ export const guides: GuideData[] = [
   {
     "slug": "aadsas-guide",
     "title": "AADSAS Guide",
-    "eyebrow": "Prepare the application before the portal creates pressure",
-    "description": "Use the verified 2026?27 dates, fees, academic-update windows, and submission guidance to organize the cycle before deadlines begin competing for your attention.",
+    "eyebrow": "Prepare your application before the cycle opens",
+    "description": "Use the verified 2026–27 dates, fees, academic update windows, and submission guidance to organize your application.",
     "readingTime": "3 min",
     "stage": "applying",
     "quickAnswer": "Prepare your writing, letters, transcripts, activities, school research, and budget before the submission window opens. Submit during the summer when possible, but only when the application is complete and accurate. A rushed early application is still a rushed application.",
@@ -597,11 +628,11 @@ export const guides: GuideData[] = [
     "sections": [
       {
         "id": "dates",
-        "title": "Build around the verified 2026?27 dates",
-        "summary": "The 2026?27 cycle opens May 12, 2026, and applicants can begin submitting on June 2, 2026. Use these dates to work backward instead of waiting for the portal to set your pace.",
+        "title": "Plan around the verified 2026–27 dates",
+        "summary": "The 2026–27 cycle opens May 12, 2026, and submission begins June 2, 2026. Put the major tasks on your calendar before the portal opens.",
         "bullets": [
-          "First academic update window: August 13?September 29, 2026.",
-          "Second academic update window: December 1, 2026?February 5, 2027.",
+          "First academic update window: August 13–September 29, 2026.",
+          "Second academic update window: December 1, 2026–February 5, 2027.",
           "Cycle close: February 5, 2027; final official-document summary deadline: February 11, 2027.",
           "Verify dates directly before acting because cycle details can change."
         ]
@@ -609,7 +640,7 @@ export const guides: GuideData[] = [
       {
         "id": "fees",
         "title": "Know the application fees before choosing the list",
-        "summary": "The 2026?27 application fee is $264 for the first school and $115 for each additional school. A longer list may create opportunity, but it also adds cost, supplemental work, and more deadlines to manage.",
+        "summary": "The 2026–27 application costs $264 for the first school and $115 for each additional school. Every school you add also brings another supplemental application, fee, and set of deadlines.",
         "bullets": [
           "Two schools: $379; five schools: $724; ten schools: $1,299.",
           "Supplemental fees are separate and vary by school.",
@@ -619,7 +650,7 @@ export const guides: GuideData[] = [
       {
         "id": "fap",
         "title": "Understand the Fee Assistance Program",
-        "summary": "For the 2026?27 cycle, the FAP window was April 15?May 15, 2026, and coverage applied to three dental-school applications. Because the window comes early, it deserves a place in your initial planning.",
+        "summary": "For the 2026–27 cycle, the FAP window was April 15–May 15, 2026, and the award covered three dental school applications. This deadline arrives before AADSAS submission begins, so plan for it early.",
         "bullets": [
           "The fee waiver is valued at $494.",
           "Covered applications may need to be submitted together to use the full benefit.",
@@ -661,11 +692,11 @@ export const guides: GuideData[] = [
   {
     "slug": "mistakes-to-avoid",
     "title": "Mistakes to Avoid",
-    "eyebrow": "Protect the work you have already invested",
-    "description": "Recognize the planning, writing, school-list, DAT, AADSAS, interview, and professionalism mistakes that can create avoidable risk.",
+    "eyebrow": "Avoid preventable application problems",
+    "description": "Learn how to avoid common problems with planning, writing, school lists, the DAT, AADSAS, interviews, and professionalism.",
     "readingTime": "3 min",
     "stage": "applying",
-    "quickAnswer": "Most preventable problems begin with rushing, shallow school research, generic reflection, weak tracking, or expecting one strong metric to carry the entire application. Slow down where accuracy matters, and make each decision support the applicant you are presenting.",
+    "quickAnswer": "Most preventable problems come from rushing, weak school research, generic writing, poor deadline tracking, or relying on one strong number. Slow down when accuracy matters. Review every entry and make sure each school genuinely fits your goals and circumstances.",
     "actions": [
       "Keep deadlines, requirements, and submissions in one reliable tracker.",
       "Remove any school you would not genuinely attend.",
@@ -714,7 +745,7 @@ export const guides: GuideData[] = [
       {
         "id": "dat-aadsas",
         "title": "Prevent DAT and AADSAS errors",
-        "summary": "Testing before you are ready, using an outdated score scale, entering coursework inaccurately, or overlooking processing time can create problems that careful planning would have prevented.",
+        "summary": "Testing too early, using an outdated score scale, entering coursework incorrectly, or forgetting processing time can delay or weaken your application.",
         "bullets": [
           "Use current official guides rather than old forum summaries.",
           "Preserve copies of submissions and confirmations.",
@@ -747,11 +778,11 @@ export const guides: GuideData[] = [
   {
     "slug": "interviews",
     "title": "Dental School Interviews",
-    "eyebrow": "Bring your experiences into the conversation",
+    "eyebrow": "Prepare to discuss your experiences clearly",
     "description": "Prepare for traditional, panel, MMI, open-file, closed-file, and virtual interviews while keeping your answers natural and specific.",
     "readingTime": "4 min",
     "stage": "interviewing",
-    "quickAnswer": "Know your application, study the school, prepare flexible examples, and practice explaining your reasoning aloud. Listen carefully and adapt to the question in front of you. The goal is not a perfect script; it is a clear, thoughtful conversation.",
+    "quickAnswer": "Know your application and research the school. Prepare examples you can adapt and practice explaining your reasoning aloud. During the interview, listen carefully and answer the question being asked. Aim for a clear conversation, not a perfect script.",
     "actions": [
       "Review every part of the application you submitted.",
       "Prepare six flexible examples covering teamwork, conflict, service, resilience, ethics, and growth.",
@@ -771,7 +802,7 @@ export const guides: GuideData[] = [
       {
         "id": "formats",
         "title": "Prepare for the format without changing who you are",
-        "summary": "Schools may use one-on-one or panel conversations, multiple mini interviews, group exercises, or asynchronous video responses. The format changes, but your responsibility to listen and respond thoughtfully does not.",
+        "summary": "Schools may use individual or panel interviews, MMIs, group exercises, or recorded video responses. In every format, listen carefully, organize your thoughts, and answer clearly.",
         "bullets": [
           "Traditional interviews often explore your experiences and goals in depth.",
           "MMIs emphasize structured reasoning, communication, and adaptability across short stations.",
@@ -790,7 +821,7 @@ export const guides: GuideData[] = [
       {
         "id": "prepare",
         "title": "Prepare content, delivery, and logistics",
-        "summary": "Treat these as separate areas of preparation. Strong content is easier to communicate when the practical details are already under control.",
+        "summary": "Prepare what you will discuss, how you will communicate it, and the practical details of interview day. Handling logistics early lets you focus on the conversation.",
         "bullets": [
           "Content: application review, school research, examples, and questions for the program.",
           "Delivery: concise structure, natural pacing, listening, and follow-up handling.",
@@ -833,76 +864,81 @@ export const guides: GuideData[] = [
   {
     "slug": "dress-and-professionalism",
     "title": "Dress & Professionalism",
-    "eyebrow": "Prepare the details so they do not compete with you",
-    "description": "Plan attire, grooming, etiquette, arrival, follow-up, and virtual-interview logistics so your preparation remains the focus.",
+    "eyebrow": "Prepare the practical details before interview day",
+    "description": "Prepare your attire, arrival, interview-day etiquette, follow-up, and virtual setup before the interview.",
     "readingTime": "3 min",
     "stage": "interviewing",
-    "quickAnswer": "Choose a conservative business-professional presentation, test the logistical details, and treat each person you meet with consistent respect. Professionalism is not one impressive moment; it is a pattern of small decisions that shows you are prepared and dependable.",
+    "quickAnswer": "Choose comfortable business-professional attire and work through the practical details before interview day. Confirm where you need to go and when to leave, or complete a practice video call using the device and platform you will use. Throughout the interview, professionalism is reflected in how you listen, communicate, and treat every person you meet.",
     "actions": [
       "Try on the complete outfit early enough to correct fit or comfort problems.",
-      "Prepare travel or virtual technology with a backup plan.",
-      "Practice introductions, names, and a concise thank-you message."
+      "For an in-person interview, confirm the route, parking or transit, check-in location, and expected arrival time.",
+      "For a virtual interview, run a practice call and keep the school's contact information nearby in case you cannot connect."
     ],
     "sections": [
       {
         "id": "attire",
-        "title": "Choose attire that lets you focus",
-        "summary": "A well-fitted suit or equivalent business-professional outfit in a restrained palette is the safest choice unless a school gives different guidance.",
+        "title": "Choose professional attire you can wear comfortably",
+        "summary": "Follow any instructions from the school. When no dress code is provided, a well-fitted suit or an equivalent business-professional outfit is a dependable choice.",
         "bullets": [
-          "Prioritize fit, comfort, and neat condition over brand or price.",
-          "Choose professional shoes that remain comfortable during tours or extended standing.",
-          "Carry only what you need in a simple, organized bag or portfolio."
+          "Prioritize fit, comfort, and clean, wrinkle-free clothing over brand or price.",
+          "Wear the complete outfit before interview day so you can sit, walk, and climb stairs comfortably.",
+          "Choose professional shoes that will remain comfortable during a campus tour or extended standing.",
+          "Bring only requested materials and personal necessities in a simple, organized bag or portfolio."
         ]
       },
       {
         "id": "details",
-        "title": "Keep grooming and accessories intentional",
-        "summary": "Details should support a polished presentation without drawing attention away from the conversation.",
+        "title": "Keep grooming and accessories simple",
+        "summary": "Choose grooming and accessories that help you feel prepared and keep the attention on the conversation.",
         "bullets": [
-          "Choose understated accessories and avoid strong fragrance.",
-          "Keep hair, facial hair, nails, and clothing clean and well maintained.",
-          "Prepare for the weather so outerwear does not become a last-minute problem."
+          "Choose simple accessories and avoid strong fragrance.",
+          "Keep hair, facial hair, nails, and clothing clean and neat.",
+          "Check the weather and bring appropriate outerwear or an umbrella if needed."
         ]
       },
       {
         "id": "etiquette",
         "title": "Show professionalism in every interaction",
-        "summary": "How you listen, wait, handle uncertainty, and treat staff, students, and other applicants says as much as a prepared interview response.",
+        "summary": "Your interactions with staff, students, interviewers, and other applicants all contribute to the impression you make.",
         "bullets": [
-          "Arrive with enough buffer to handle predictable delays.",
-          "Use names when you know them and make space for others in group conversations.",
-          "Keep phone use out of sight unless directed otherwise."
+          "Plan to reach the check-in location 15 to 20 minutes early, unless the school gives different instructions.",
+          "Listen to the full question, pause when you need to think, and answer honestly rather than reciting a memorized response.",
+          "Use people's names when you know them, and give others room to speak during group activities.",
+          "Silence your phone and keep it out of sight unless the school asks you to use it."
         ]
       },
       {
         "id": "follow-up",
         "title": "Keep the thank-you message brief and specific",
-        "summary": "A thoughtful thank-you can reinforce your appreciation, but it should not become repeated contact or an attempt to repair the interview afterward.",
+        "summary": "A thank-you message is optional unless the school provides instructions. If you send one, use it to express appreciation rather than to add new arguments for your admission.",
         "bullets": [
           "Follow the school's stated policy for post-interview communication.",
-          "Reference one meaningful part of the conversation and proofread carefully."
+          "Address the recipient correctly, mention one meaningful part of the conversation, and proofread before sending.",
+          "Send one concise message and avoid repeated follow-up unless the school requests additional information."
         ]
       },
       {
         "id": "virtual",
-        "title": "Treat the virtual setting as part of the interview",
-        "summary": "The same professional expectations apply online, with added responsibility for audio, lighting, framing, and connection quality.",
+        "title": "Prepare the room and technology for a virtual interview",
+        "summary": "A practice call helps you find audio, lighting, camera, or connection problems while there is still time to correct them.",
         "bullets": [
-          "Use a quiet, uncluttered space with front-facing light.",
-          "Test the exact device, browser, microphone, camera, and platform.",
-          "Place the camera near eye level and practice looking toward it while speaking.",
-          "For recorded responses, practice concise structure under the platform's real time limits."
+          "Install or update the required platform, then join a practice call on the same device, browser, internet connection, microphone, and camera you plan to use.",
+          "Use a quiet space with a simple background and light in front of you rather than behind you.",
+          "Place the camera near eye level, frame your head and shoulders, and confirm that your voice is clear.",
+          "Plug in the device, close distracting apps and notifications, and keep the interview link and school contact information accessible.",
+          "If possible, identify a second device, internet connection, or location you could use if your primary setup fails.",
+          "For recorded responses, practice answering within the stated preparation and response times."
         ]
       }
     ],
     "sources": [
       {
-        "label": "ADEA AADSAS",
-        "url": "https://www.adea.org/godental/Apply/apply-to-adea-aadsas"
+        "label": "ADEA Dental School Interviews",
+        "url": "https://www.adea.org/godental/Apply/apply-to-adea-aadsas/dental-school-interview"
       },
       {
-        "label": "ADA Dental Admission Test",
-        "url": "https://www.ada.org/education/testing/exams/dental-admission-test-dat"
+        "label": "ADEA Interview Dos and Don'ts",
+        "url": "https://www.adea.org/docs/default-source/godental-documents/aadsas/adea_aadsas_interviewdos-donts_flyer_fin.pdf?sfvrsn=db05f520_1"
       }
     ]
   }
@@ -970,7 +1006,7 @@ export const routeCards = [
   {
     slug: "cost-planner",
     label: "Cost Planner",
-    description: "Turn published fees and your own assumptions into a working budget.",
+    description: "Combine application fees with your expected expenses to build a working budget.",
     group: "Apply",
   },
   {

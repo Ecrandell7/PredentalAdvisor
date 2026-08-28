@@ -56,19 +56,19 @@ export function DatCostReference({ compact = false }: { compact?: boolean }) {
       icon: BadgeDollarSign,
     },
     {
-      label: "Additional score report",
+      label: "Additional score report (optional)",
       value: dat.additionalScoreReportFee.display,
       note: "This fee applies when you request a report after the initial application.",
       icon: ReceiptText,
     },
     {
-      label: "Score audit",
+      label: "Score audit (optional)",
       value: dat.scoreAuditFee.display,
       note: "Must be requested within 30 days of the report date.",
       icon: FileCheck2,
     },
     {
-      label: "Eligibility extension",
+      label: "Eligibility extension (optional)",
       value: dat.eligibilityExtensionFee.display,
       note: "Adds 45 days and is available once per submitted application.",
       icon: CalendarDays,
@@ -79,8 +79,8 @@ export function DatCostReference({ compact = false }: { compact?: boolean }) {
     <div className={`dat-cost-reference ${compact ? "compact" : ""}`} id="dat-cost-reference">
       <div className="enhancement-heading">
         <span className="eyebrow">2026 official DAT costs</span>
-        <h3>Plan the full testing cost before choosing your date.</h3>
-        <p>The exam fee is non-refundable and non-transferable, so understand the rescheduling rules and possible sales tax before you commit.</p>
+        <h3>Review the full cost before scheduling the DAT.</h3>
+        <p>The exam fee is non-refundable and non-transferable. Review rescheduling fees and possible sales tax before you pay.</p>
       </div>
 
       <div className="cost-reference-grid">
@@ -149,48 +149,55 @@ const timeline = [
   {
     year: "First year",
     focus: "Protect your academic foundation",
-    actions: ["Plan the introductory sciences in a sequence you can manage well.", "Use shadowing and conversation to understand the work beyond the procedures.", "Build study habits before the coursework becomes more demanding."],
-    watch: "Do not wait until classes get difficult to improve how you study. Strong habits now will help with tougher college courses and the faster pace of dental school.",
+    actions: ["Plan your introductory science courses in a sequence you can manage well.", "Use shadowing and conversations with dentists to understand the profession beyond its procedures.", "Build reliable study habits before your coursework becomes more demanding."],
+    watch: "Develop your study routine early. The habits you build now can support you through advanced college courses and the faster pace of dental school.",
   },
   {
     year: "Second year",
     focus: "Build depth and relationships",
-    actions: ["Continue the prerequisites and pay attention to the direction of your science GPA.", "Stay involved in service and dental exposure long enough to grow from them.", "Build genuine faculty relationships before you need recommendation letters."],
-    watch: "Do not join activities just to make your list longer. Choose commitments you care about and stay involved long enough to learn from them.",
+    actions: ["Continue your prerequisites and pay attention to the direction of both your overall and science GPAs.", "Stay involved in service and dental exposure long enough to learn and grow from them.", "Build genuine relationships with faculty before you need recommendation letters."],
+    watch: "Choose commitments you care about instead of adding activities only to make your list longer. Staying involved gives you more time to contribute and learn.",
   },
   {
     year: "Junior year",
-    focus: "Connect coursework, DAT timing, and application readiness",
-    actions: ["Complete the subjects covered by the DAT.", "Begin structured DAT preparation when your course load and test date make the plan realistic.", "Compare your coursework with the requirements of programs you may pursue."],
-    watch: "A rushed DAT can create both a score problem and a timing problem.",
+    focus: "Connect your coursework, DAT plan, and application timeline",
+    actions: ["Complete the courses that cover the subjects tested on the DAT.", "Begin structured DAT preparation when your course load allows enough time to study well.", "Compare your completed and planned coursework with the requirements of programs you may pursue."],
+    watch: "Leave enough time to prepare for the DAT and, if needed, retake it without disrupting your planned application cycle.",
   },
   {
     year: "Pre-application year",
-    focus: "Prepare the application before the portal begins setting the pace",
-    actions: ["Draft activity descriptions and personal-statement material.", "Confirm recommenders and transcript plans.", "Build a school list you have researched and can afford."],
-    watch: "Submitting early only helps when the application is complete and accurate.",
+    focus: "Prepare your application before the cycle opens",
+    actions: ["Draft your activity descriptions and personal statement.", "Find a few trusted mentors early. Depending on the professor or dentist, they may ask for your CV or a draft of your statement so they can refine it. Ask each recommender about their preferences, and remember that many dental school applications require two letters from academic professors and one from a dentist.", "Build a school list that you have researched and can afford."],
+    watch: "An early submission helps only when the application is complete, accurate, and ready for review.",
   },
   {
     year: "Application cycle",
-    focus: "Submit carefully, then keep the cycle under control",
-    actions: ["Use one calendar for AADSAS and school deadlines.", "Give each supplemental the same care as the primary application.", "Preserve copies of every submission and confirmation."],
-    watch: "Do not let one missing document or unanswered message stall the entire cycle.",
+    focus: "Submit carefully and stay organized throughout the cycle",
+    actions: ["Track the deadlines.", "Give each supplemental the same care as the primary application.", "Preserve copies of every submission and confirmation."],
+    watch: "Check each program's status regularly so a missing document or unanswered message does not delay your application.",
   },
   {
     year: "Interview and decisions",
-    focus: "Bring judgment, fit, and professional presence into the conversation",
+    focus: "Prepare to discuss your experiences, judgment, and fit",
     actions: ["Know every part of your submitted application.", "Research each program beyond its homepage.", "Practice flexible stories, ethical reasoning, and follow-up questions."],
-    watch: "Preparation should make you familiar, not scripted.",
+    watch: "Practice enough to feel prepared while keeping your answers natural and responsive.",
   },
   {
     year: "Acceptance and transition",
     focus: "Compare your options and finish the journey responsibly",
-    actions: ["Review cost, curriculum, clinical training, location, and support.", "Track deposits, health requirements, and housing.", "Maintain academic and professional commitments through matriculation."],
-    watch: "Celebrate the acceptance, then compare each offer and choose the school that is the best fit for you.",
+    actions: ["Review cost, curriculum, clinical training, location, and support.", "Track deposits, health requirements, housing, and cost of living.", "Maintain academic and professional commitments through matriculation."],
+    watch: "Celebrate your acceptance, then compare your offers carefully and choose the school that best fits your goals and circumstances.",
   },
 ];
 
 export function RoadmapTimeline() {
+  const renderAction = (action: string) => {
+    const emphasizedText = "two letters from academic professors and one from a dentist";
+    if (!action.includes(emphasizedText)) return action;
+    const [before, after] = action.split(emphasizedText);
+    return <span>{before}<strong>{emphasizedText}</strong>{after}</span>;
+  };
+
   return (
     <div className="roadmap-enhancement" aria-label="College-to-acceptance timeline">
       <div className="timeline-track">
@@ -201,9 +208,9 @@ export function RoadmapTimeline() {
               <span className="eyebrow">{phase.year}</span>
               <h3>{phase.focus}</h3>
               <ul>
-                {phase.actions.map((action) => <li key={action}><CheckCircle2 size={15} />{action}</li>)}
+                {phase.actions.map((action) => <li key={action}><CheckCircle2 size={15} />{renderAction(action)}</li>)}
               </ul>
-              <p className="timeline-watch"><AlertTriangle size={15} /><span><strong>Watch for:</strong> {phase.watch}</span></p>
+              <p className="timeline-watch"><AlertTriangle size={15} /><span><strong>Considerations:</strong> {phase.watch}</span></p>
             </div>
           </article>
         ))}
@@ -213,9 +220,9 @@ export function RoadmapTimeline() {
 }
 
 const redFlags = [
-  ["You still need a clearer view of dental work", "You cannot yet explain what dentists do across a full day or what your exposure taught you about the profession."],
-  ["Your recent academic pattern still needs attention", "Recent science performance still raises concerns and you do not yet have a credible improvement plan."],
-  ["Your reason for dentistry still sounds broad", "Your explanation relies on prestige, income, or a general desire to help without showing what you understand about dentistry itself."],
+  ["You need a clearer view of the daily work", "You cannot yet explain what dentists do throughout a full day or what you learned from your dental exposure."],
+  ["Your recent grades still need attention", "Your recent overall or science grades raise concerns, and you do not yet have a clear improvement plan."],
+  ["Your reason for dentistry is still too general", "Your explanation relies on prestige, income, or a general desire to help without showing what you understand about dental work."],
   ["Important parts of the process are still unclear", "School requirements, DAT timing, AADSAS steps, or likely costs are still largely unknown."],
   ["The application is being built around a deadline", "Your writing, letters, school list, or budget is being assembled primarily to meet a date."],
 ];
@@ -232,11 +239,11 @@ export function ReadinessFlags() {
   return (
     <div className="readiness-flags">
       <div className="flag-column red-flags">
-        <div className="flag-heading"><ShieldAlert size={21} /><span><small>Reasons to pause</small><strong>Red flags to address first</strong></span></div>
+        <div className="flag-heading"><ShieldAlert size={21} /><span><small>Areas to review</small><strong>Concerns to address before applying</strong></span></div>
         {redFlags.map(([title, text]) => <article key={title}><AlertTriangle size={17} /><div><h3>{title}</h3><p>{text}</p></div></article>)}
       </div>
       <div className="flag-column green-flags">
-        <div className="flag-heading"><Trophy size={21} /><span><small>Readiness signals</small><strong>Green flags to build toward</strong></span></div>
+        <div className="flag-heading"><Trophy size={21} /><span><small>Areas of strength</small><strong>What to build toward</strong></span></div>
         {greenFlags.map(([title, text]) => <article key={title}><CheckCircle2 size={17} /><div><h3>{title}</h3><p>{text}</p></div></article>)}
       </div>
     </div>
@@ -247,8 +254,8 @@ const interviewQuestions = [
   {
     title: "Tell Me About Yourself",
     icon: UserRoundCheck,
-    approach: "Give the interviewer a concise path through who you are, what shaped your interest in dentistry, and why you are here now.",
-    watch: "Do not recite your resume. Use the answer to add context and reflection that the written application could not show.",
+    approach: "Briefly explain who you are, what shaped your interest in dentistry, and what brought you to this interview.",
+    watch: "Do not recite your resume. Add context or reflection that the written application does not show.",
   },
   {
     title: "Why Dentistry?",
@@ -290,7 +297,7 @@ export function InterviewQuestionGrid() {
           <span className="enhancement-icon"><Icon size={21} /></span>
           <h3>{title}</h3>
           <p>{approach}</p>
-          <div><AlertTriangle size={14} /><span><strong>Watch for:</strong> {watch}</span></div>
+          <div><AlertTriangle size={14} /><span><strong>Considerations:</strong> {watch}</span></div>
         </article>
       ))}
     </div>
@@ -310,7 +317,7 @@ export function SchoolListChecklist() {
     <section className="section school-list-guidance" aria-labelledby="school-list-check-heading">
       <div className="section-heading split-heading">
         <div><span className="eyebrow">Before you add a program</span><h2 id="school-list-check-heading">Build a list you can explain and afford.</h2></div>
-        <p>A program belongs on your list when it fits your preparation, priorities, and circumstances, not simply because you recognize the name.</p>
+        <p>Add a program when it fits your preparation, priorities, budget, and circumstances—not simply because you recognize its name.</p>
       </div>
       <div className="school-check-grid">
         {schoolListChecks.map(([title, text, Icon]) => <article key={title}><span className="enhancement-icon"><Icon size={20} /></span><h3>{title}</h3><p>{text}</p></article>)}
@@ -327,8 +334,8 @@ export function SchoolListChecklist() {
 export function ApplicationCostsReference() {
   const officialHighlights = [
     ["DAT examination", dat.examFee.display, "2026 official fee", CircleDollarSign],
-    ["AADSAS first program", aadsas.fees.firstSchool.display, "2026–27 official fee", Landmark],
-    ["Each additional program", aadsas.fees.additionalSchool.display, "Added after the first", GraduationCap],
+    ["AADSAS first school", aadsas.fees.firstSchool.display, "2026–27 official fee", Landmark],
+    ["Each additional school", aadsas.fees.additionalSchool.display, "Added after the first", GraduationCap],
     ["Typical seat deposit", planning.seatDepositRange.display, "Official ADEA range", PiggyBank],
   ] as const;
 
@@ -337,7 +344,7 @@ export function ApplicationCostsReference() {
       <section className="section application-cost-overview" id="official-costs">
         <div className="section-heading split-heading">
           <div><span className="eyebrow">Official costs at a glance</span><h2>Begin with the fees you know you will need to pay.</h2></div>
-          <p>Published fees appear as official values. Variable expenses stay clearly labeled so you can replace planning estimates with numbers that fit your situation.</p>
+          <p>Start with the required DAT and AADSAS fees, then account for the additional expenses that vary by applicant and school.</p>
         </div>
         <div className="official-cost-grid">
           {officialHighlights.map(([label, value, note, Icon]) => <article key={label}><Icon size={21} /><small>{label}</small><strong>{value}</strong><p>{note}</p></article>)}
@@ -350,49 +357,49 @@ export function ApplicationCostsReference() {
 
       <section className="section aadsas-cost-section" id="aadsas-costs">
         <div className="section-heading split-heading">
-          <div><span className="eyebrow">ADEA AADSAS</span><h2>Every additional program changes both the cost and the workload.</h2></div>
-          <p>The first program costs {aadsas.fees.firstSchool.display}; every additional program adds {aadsas.fees.additionalSchool.display}. Supplemental fees may be separate.</p>
+          <div><span className="eyebrow">ADEA AADSAS</span><h2>Every additional school changes both the cost and the workload.</h2></div>
+          <p>The first school costs {aadsas.fees.firstSchool.display}; every additional school adds {aadsas.fees.additionalSchool.display}. Supplemental fees may be separate.</p>
         </div>
         <div className="aadsas-formula">
-          <article><small>1 program</small><strong>{aadsas.fees.firstSchool.display}</strong><span>Official first designation</span></article>
-          <article><small>2 programs</small><strong>{aadsas.fees.examples.twoSchools.display}</strong><span>{aadsas.fees.examples.twoSchools.formula}</span></article>
-          <article><small>5 programs</small><strong>{aadsas.fees.examples.fiveSchools.display}</strong><span>{aadsas.fees.examples.fiveSchools.formula}</span></article>
-          <article><small>10 programs</small><strong>{aadsas.fees.examples.tenSchools.display}</strong><span>{aadsas.fees.examples.tenSchools.formula}</span></article>
+          <article><small>1 school</small><strong>{aadsas.fees.firstSchool.display}</strong><span>Official first designation</span></article>
+          <article><small>2 schools</small><strong>{aadsas.fees.examples.twoSchools.display}</strong><span>{aadsas.fees.examples.twoSchools.formula}</span></article>
+          <article><small>5 schools</small><strong>{aadsas.fees.examples.fiveSchools.display}</strong><span>{aadsas.fees.examples.fiveSchools.formula}</span></article>
+          <article><small>10 schools</small><strong>{aadsas.fees.examples.tenSchools.display}</strong><span>{aadsas.fees.examples.tenSchools.formula}</span></article>
         </div>
-        <div className="canadian-cost-note"><Landmark size={20} /><div><strong>Participating Canadian programs</strong><p>{aadsas.canadianProgramDiscount.display}. {aadsas.canadianProgramDiscount.note}</p></div></div>
+        <div className="canadian-cost-note"><Landmark size={20} /><div><strong>Participating Canadian schools</strong><p>{aadsas.canadianProgramDiscount.display}. {aadsas.canadianProgramDiscount.note}</p></div></div>
         <SourceLinks links={[{ label: "ADEA AADSAS fee guidance", url: aadsas.fees.firstSchool.sourceUrl }]} />
       </section>
 
       <section className="section fap-section" id="fee-assistance">
         <div className="fap-panel">
-          <div><span className="eyebrow">Fee Assistance Program</span><h2>The 2026–27 application is closed.</h2><p>{fap.nextCycleLanguage.display}</p></div>
+          <div><span className="eyebrow">Fee Assistance Program</span><h2>Help with the cost of applying to dental school.</h2><p>This ADEA program helps eligible applicants cover the cost of three dental school applications through ADEA AADSAS. The {fap.nextCycleLanguage.display.toLowerCase()}</p></div>
           <div className="fap-facts">
             <span><small>Waiver value</small><strong>{fap.waiverValue.display}</strong></span>
             <span><small>Coverage</small><strong>{fap.coverage.display}</strong></span>
             <span><small>Use after approval</small><strong>{fap.postApprovalSubmissionWindow.display}</strong></span>
           </div>
-          <p className="fap-note">Awards are limited and first-come, first-served. Approved applicants must submit the covered programs together within the stated window.</p>
+          <p className="fap-note">Awards are limited and first-come, first-served, so apply as soon as the next cycle opens. Approved applicants must submit the covered schools together within the stated window.</p>
           <SourceLinks links={[{ label: "ADEA Fee Assistance Program", url: fap.applicationWindow.sourceUrl }]} />
         </div>
       </section>
 
       <section className="section hidden-costs-section" id="variable-costs">
         <div className="section-heading split-heading">
-          <div><span className="eyebrow">Often-missed expenses</span><h2>Leave room for the expenses that sit beyond the required fees.</h2></div>
-          <p>Use these categories to find the costs that are easy to miss. Confirm program-specific amounts and replace estimates with your own numbers whenever possible.</p>
+          <div><span className="eyebrow">Often-missed expenses</span><h2>Plan for costs beyond the required fees.</h2></div>
+          <p>These expenses can vary widely. Confirm current fees with each school and include the categories that apply to your application.</p>
         </div>
         <div className="hidden-cost-grid">
-          <article><ReceiptText size={20} /><h3>Supplemental fees</h3><strong>{planning.supplementalFeeRange.display}</strong><p>Planning range per school; programs set their own fees.</p></article>
-          <article><BookOpenCheck size={20} /><h3>DAT preparation</h3><strong>{dat.practiceModuleFee.display}–{dat.fullPracticeTestFee.display}</strong><p>Official ADA options; commercial preparation remains optional and user-entered.</p></article>
-          <article><MapPinned size={20} /><h3>Interview travel</h3><strong>Plan each trip</strong><p>{planning.hotelDefault.display} lodging and {planning.mealsIncidentalsDefault.display} meals benchmarks; enter transport yourself.</p></article>
-          <article><FileCheck2 size={20} /><h3>Transcripts</h3><strong>{planning.transcriptCredentialsDefault.display}</strong><p>A planning estimate based on common electronic transcript fees.</p></article>
-          <article><UserRoundCheck size={20} /><h3>Professional attire</h3><strong>User-entered</strong><p>No responsible national purchase-cost benchmark is available.</p></article>
+          <article><ReceiptText size={20} /><h3>Supplemental fees</h3><strong>{planning.supplementalFeeRange.display}</strong><p>Fees vary by school and are charged separately from the AADSAS application fee.</p></article>
+          <article><BookOpenCheck size={20} /><h3>DAT preparation</h3><strong>{dat.practiceModuleFee.display}–{dat.fullPracticeTestFee.display}</strong><p>These are official ADA practice-material prices. Commercial preparation courses and subscriptions cost extra.</p></article>
+          <article><MapPinned size={20} /><h3>Interview travel</h3><strong>Varies by trip</strong><p>Include airfare or mileage, lodging, food, local transportation, and parking for each in-person interview.</p></article>
+          <article><FileCheck2 size={20} /><h3>Transcripts</h3><strong>Varies by school</strong><p>Fees depend on each registrar and how many colleges you attended.</p></article>
+          <article><UserRoundCheck size={20} /><h3>Professional attire</h3><strong>Varies by need</strong><p>Budget based on what you already own, the interview format, and whether you need new pieces or alterations.</p></article>
           <article><PiggyBank size={20} /><h3>Seat deposit</h3><strong>{planning.seatDepositRange.display}</strong><p>Typical official ADEA range after acceptance.</p></article>
         </div>
       </section>
 
       <section className="section cost-planner-cta">
-        <div><span className="eyebrow">Turn the published costs into your own plan</span><h2>Build a budget through the point of matriculation.</h2><p>Adjust the school count, travel, preparation, attire, deposit, and buffer until the total reflects your likely path.</p></div>
+        <div><span className="eyebrow">Build your budget</span><h2>See how application costs can add up.</h2><p>Use the calculator to include your school list, DAT preparation, interview travel, attire, deposit, and a financial buffer.</p></div>
         <Link className="button button-primary" href="/cost-planner">Open the cost planner <ArrowRight size={17} /></Link>
       </section>
     </>

@@ -52,8 +52,8 @@ test("renders the finished Predental Advisor homepage", async () => {
   assert.match(html, /Find my starting point/);
   assert.match(html, /Built from the perspective of a current D2 dental student/);
   assert.doesNotMatch(html, /A calm, practical guide/i);
-  assert.match(html, /Predental reference library/);
-  assert.match(html, /Turn the process into a working plan/);
+  assert.match(html, /Guides for each stage/);
+  assert.match(html, /Work through the major steps at your own pace/);
   assert.match(html, /All guides/);
   assert.match(html, /href="\/application-costs"[^>]*>Costs</);
   assert.match(html, /aria-controls="mobile-navigation"/);
@@ -167,7 +167,7 @@ test("renders AADSAS, FAP, variable costs, and planner cross-links", async () =>
   const costs = await render("/application-costs");
   const costsHtml = await costs.text();
   assert.match(costsHtml, /Official costs at a glance/);
-  assert.match(costsHtml, /1 program/);
+  assert.match(costsHtml, /1 school/);
   assert.match(costsHtml, /\$264/);
   assert.match(costsHtml, /\$115/);
   assert.match(costsHtml, /\$379/);
@@ -176,7 +176,7 @@ test("renders AADSAS, FAP, variable costs, and planner cross-links", async () =>
   assert.match(costsHtml, /\$494/);
   assert.match(costsHtml, /3 dental school applications/);
   assert.match(costsHtml, /30 calendar days after notification/);
-  assert.match(costsHtml, /Participating Canadian programs/);
+  assert.match(costsHtml, /Participating Canadian schools/);
   assert.match(costsHtml, /Supplemental fees/);
   assert.match(costsHtml, /Interview travel/);
   assert.match(costsHtml, /Professional attire/);
@@ -198,8 +198,8 @@ test("renders the college-to-acceptance roadmap and readiness guidance", async (
     "Application cycle",
     "Interview and decisions",
     "Acceptance and transition",
-    "Red flags to address first",
-    "Green flags to build toward",
+    "Concerns to address before applying",
+    "What to build toward",
     "Make a gap year work for you",
   ]) assert.match(html, new RegExp(phrase));
   assert.ok((html.match(/class="timeline-card/g) ?? []).length >= 7);

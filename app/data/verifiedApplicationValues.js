@@ -125,7 +125,7 @@ export const verifiedApplicationValues = {
       status: 'official',
       sourceTitle: 'ADEA AADSAS Application Fees and Fee Assistance Program',
       sourceUrl: 'https://help.liaisonedu.com/ADEA_AADSAS_Applicant_Help_Center/Starting_Your_ADEA_AADSAS_Application/Getting_Started_with_Your_ADEA_AADSAS_Application/03_Application_Fees_and_Fee_Assistance_Program',
-      dateAccessed: '2026-07-28',
+      dateAccessed: '2026-06-13',
       note: 'Eligible applicants receive a separate discount code in late April 2027; confirm current participation and timing before applying.',
     },
     earlySubmissionGuidance: {
@@ -260,7 +260,7 @@ export const verifiedApplicationValues = {
       status: 'official',
       sourceTitle: '2026 DAT Candidate Guide',
       sourceUrl: 'https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/education/dat_candidate_guide.pdf',
-      dateAccessed: '2026-07-28',
+      dateAccessed: '2026-08-23',
       note: 'Extends eligibility by 45 days and is available once per submitted application.',
     },
     practiceModuleFee: {

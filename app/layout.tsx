@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | Predental Advisor",
   },
   description:
-    "A source-conscious predental guide built from a current D2 student's perspective to help you understand the process, prepare with purpose, and choose your next step.",
+    "A clear, independent predental guide built from a current D2 student's perspective to help you understand the process and choose your next step.",
   applicationName: "Predental Advisor",
   keywords: [
     "predental",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Predental Advisor - Make Each Step Toward Dental School Clear",
     description:
-      "Personable, source-conscious guidance from first exploration through application, interviews, and acceptance.",
+      "Clear guidance from exploring dentistry through applications, interviews, and acceptance.",
     type: "website",
     siteName: "Predental Advisor",
     images: [
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Predental Advisor - Make Each Step Toward Dental School Clear",
     description:
-      "Personable, source-conscious guidance from first exploration through application, interviews, and acceptance.",
+      "Clear guidance from exploring dentistry through applications, interviews, and acceptance.",
     images: ["/og.png"],
   },
 };
