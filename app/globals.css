@@ -762,3 +762,28 @@ a { color: inherit; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Context close to the school data and budget controls. */
+.school-data-notes { margin: 24px 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.school-data-notes p, .school-data-notes dd, .tool-help { color: var(--muted); font-size: .85rem; line-height: 1.65; }
+.school-data-notes p { margin: 0 0 12px; }
+.school-data-notes summary { cursor: pointer; color: var(--text); font-weight: 700; }
+.school-data-notes dl { display: grid; gap: 16px; margin: 20px 0 0; }
+.school-data-notes dt { font-weight: 700; font-size: .85rem; }
+.school-data-notes dd { margin: 4px 0 0; }
+.school-data-notes a, .tool-help a { color: var(--cyan-deep); text-decoration: underline; text-underline-offset: 3px; }
+.tool-help { margin: 14px 0; }
+.cost-summary .tool-help { color: inherit; }
+.tier-selector .tool-help { font-size: .78rem; font-weight: 400; text-transform: none; letter-spacing: normal; }
+
+/* Guide outcomes, ordered practice, and annotated examples. */
+.guide-outcome { color: var(--muted); font-size: .9rem; line-height: 1.65; margin: 16px 0 0; }
+.guidance-label { display: inline-block; padding: 5px 10px; border-radius: 6px; background: rgba(115,222,210,.14); color: var(--cyan-deep); font-size: .72rem; font-weight: 750; margin-bottom: 10px; }
+.article-section .guide-steps { display: grid; gap: 16px; padding-left: 1.7em; margin: 20px 0 28px; }
+.article-section .guide-steps li { display: list-item; padding-left: 6px; line-height: 1.7; }
+.guide-steps li::marker { color: var(--cyan-deep); font-weight: 800; }
+.guide-bullet { color: var(--cyan-deep); width: 17px; text-align: center; }
+.guide-example { padding: 22px; border-left: 3px solid var(--cyan-deep); background: var(--surface); border-radius: 0 12px 12px 0; margin: 26px 0; }
+.guide-example h3 { margin: 0 0 14px; font-size: 1rem; }
+.guide-example p { color: var(--text); font-size: .9rem; line-height: 1.7; }
+.guide-example .example-explanation { color: var(--muted); margin-bottom: 0; }

@@ -9,7 +9,7 @@ import {
 import values, {
   calculateAadsasFee,
 } from "../app/data/verifiedApplicationValues.js";
-import { routeCards } from "../app/content.ts";
+import { guides, routeCards } from "../app/content.ts";
 
 const port = 3210;
 let server;
@@ -50,7 +50,7 @@ test("renders the finished Predental Advisor homepage", async () => {
   assert.match(html, /Your Next Steps to Dental School/);
   assert.match(html, /class="journey-goal"[^>]*>Acceptance/);
   assert.match(html, /Find my starting point/);
-  assert.match(html, /Built from the perspective of a current D2 dental student/);
+  assert.match(html, /Built from the perspective of a current second-year dental student/);
   assert.doesNotMatch(html, /A calm, practical guide/i);
   assert.match(html, /Guides for each stage/);
   assert.match(html, /Work through the major steps at your own pace/);
@@ -230,4 +230,14 @@ test("renders the school-list fit checklist", async () => {
     "Location and support",
     "Signs that a school may not belong on the list",
   ]) assert.match(html, new RegExp(phrase));
+});
+
+
+test("every configured next resource is reachable from its guide", async () => {
+  for (const guide of guides.filter((guide) => guide.nextSlug)) {
+    const html = await (await render("/" + guide.slug)).text();
+    const nextPanel = html.match(/class="reveal next-guide"[^]*?<\/main>/)?.[0];
+    assert.ok(nextPanel, guide.slug + " must show its next resource");
+    assert.ok(nextPanel.includes('href="/' + guide.nextSlug + '"'), guide.slug);
+  }
 });

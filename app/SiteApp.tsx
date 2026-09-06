@@ -77,7 +77,7 @@ function compareSchoolsByLocation(a: DentalSchool, b: DentalSchool) {
 }
 
 type AdvisorState = {
-  version: 1;
+  version: 2;
   selectedStage: ApplicantStage | null;
   completedMilestoneIds: string[];
   bookmarkedGuideSlugs: string[];
@@ -91,7 +91,7 @@ type AdvisorState = {
 
 const STATE_KEY = "predental-advisor:v2";
 const EMPTY_STATE: AdvisorState = {
-  version: 1,
+  version: 2,
   selectedStage: null,
   completedMilestoneIds: [],
   bookmarkedGuideSlugs: [],
@@ -121,16 +121,13 @@ function safeState(value: unknown): AdvisorState {
   const persistedMilestoneIds = strings(input.completedMilestoneIds).filter((id) =>
     journeyMilestones.some((milestone) => milestone.id === id),
   );
-  const milestoneIdsFromRecentVisits = journeyMilestones
-    .filter((milestone) => recent.includes(milestone.slug))
-    .map((milestone) => milestone.id);
   const visitedGuideSlugs = Array.from(
     new Set([
       ...strings(input.visitedGuideSlugs),
       ...recent,
-      ...journeyMilestones
+      ...(input.version === 2 ? [] : journeyMilestones
         .filter((milestone) => persistedMilestoneIds.includes(milestone.id))
-        .map((milestone) => milestone.slug),
+        .map((milestone) => milestone.slug)),
     ]),
   ).filter((slug) => guideSlugSet.has(slug));
   const tiers = Object.fromEntries(
@@ -147,11 +144,11 @@ function safeState(value: unknown): AdvisorState {
   ) as Record<string, string>;
 
   return {
-    version: 1,
+    version: 2,
     selectedStage: validStage as ApplicantStage | null,
-    completedMilestoneIds: Array.from(
-      new Set([...persistedMilestoneIds, ...milestoneIdsFromRecentVisits]),
-    ),
+    // Earlier versions mixed automatic visits with manual checks. Preserve reading
+    // history, but only carry task completion forward from the manual-only schema.
+    completedMilestoneIds: input.version === 2 ? Array.from(new Set(persistedMilestoneIds)) : [],
     bookmarkedGuideSlugs: bookmarks,
     recentlyVisitedSlugs: recent,
     visitedGuideSlugs,
@@ -619,7 +616,7 @@ function HomePage({
               </em>
             </h1>
             <p className="hero-lead">
-              Built from the perspective of a current D2 dental student, this guide explains the path
+              Built from the perspective of a current second-year dental student, this guide explains the path
               from exploring dentistry and preparing for the DAT to applying and comparing schools.
               Use it to understand each stage and decide what to do next.
             </p>
@@ -677,7 +674,7 @@ function HomePage({
             >
               <CheckCircle2 size={18} />
               <span>
-                <small>Your progress</small>
+                <small>Your reading history</small>
                 {visitedGuideCount} of {guides.length} guides visited
               </span>
               <ArrowRight size={15} className="visual-card-arrow" />
@@ -748,13 +745,14 @@ function HomePage({
           <span className="eyebrow">Track your progress</span>
           <h2>Work through the major steps at your own pace.</h2>
           <p>
-            Open a milestone to read its guide. The site records visited guides on this device,
-            and you can check or uncheck each step yourself.
+            Open a step to read its guide. Check the circle when you have completed the task.
+            Reading history is recorded separately; opening a guide does not complete a task.
+            Your checks and saved guides stay in this browser on this device.
           </p>
           <div className="progress-ring" style={{ "--progress": percent } as React.CSSProperties}>
             <span>
               <strong>{percent}%</strong>
-              mapped
+              tasks complete
             </span>
           </div>
         </Reveal>
@@ -767,6 +765,7 @@ function HomePage({
                   type="button"
                   onClick={() => toggleMilestone(milestone.id)}
                   aria-label={`${checked ? "Uncheck" : "Check"} ${milestone.label}`}
+                  aria-pressed={checked}
                 >
                   {checked ? <Check size={16} /> : <span>{index + 1}</span>}
                 </button>
@@ -933,6 +932,7 @@ function GuidePage({
   setState: React.Dispatch<React.SetStateAction<AdvisorState>>;
 }) {
   const guide = guideBySlug[slug];
+  const nextResource = routeCards.find((resource) => resource.slug === guide?.nextSlug);
   const [scrollProgress, setScrollProgress] = useState(0);
   const bookmarked = state.bookmarkedGuideSlugs.includes(slug);
 
@@ -1007,7 +1007,8 @@ function GuidePage({
           <Reveal className="action-card">
             <div>
               <span className="eyebrow">What to do now</span>
-              <h2>Three ways to move forward</h2>
+              <h2>Your next steps</h2>
+              <p className="guide-outcome">{guide.outcome}</p>
             </div>
             <ol>
               {guide.actions.map((action, index) => (
@@ -1024,18 +1025,32 @@ function GuidePage({
               <Reveal className="article-section" key={section.id}>
                 <span className="section-index">{String(index + 1).padStart(2, "0")}</span>
                 <article id={section.id}>
+                  {section.guidance && <span className="guidance-label">{section.guidance}</span>}
                   <h2>{section.title}</h2>
                   <p className="section-summary">{section.summary}</p>
-                  <ul>
+                  {section.steps && (
+                    <ol className="guide-steps">
+                      {section.steps.map((step) => <li key={step}>{step}</li>)}
+                    </ol>
+                  )}
+                  {section.bullets.length > 0 && <ul>
                     {section.bullets.map((bullet) => (
                       <li key={bullet}>
-                        <CheckCircle2 size={17} />
+                        <span className="guide-bullet" aria-hidden="true">•</span>
                         <span>
                           {section.id === "study-plan" ? <DatResourceText text={bullet} /> : bullet}
                         </span>
                       </li>
                     ))}
-                  </ul>
+                  </ul>}
+                  {section.example && (
+                    <div className="guide-example">
+                      <h3>A short example</h3>
+                      <p><strong>General description:</strong> {section.example.before}</p>
+                      <p><strong>With specific detail:</strong> {section.example.after}</p>
+                      <p className="example-explanation">{section.example.explanation}</p>
+                    </div>
+                  )}
                   {section.note && (
                     <p className="section-note">
                       {section.id === "study-plan" ? <DatResourceText text={section.note} /> : section.note}
@@ -1079,15 +1094,15 @@ function GuidePage({
             </Reveal>
           )}
 
-          {guide.nextSlug && guideBySlug[guide.nextSlug] && (
+          {nextResource && (
             <Reveal className="next-guide">
               <span className="eyebrow">Up next</span>
               <div>
                 <span>
-                  <small>Next guide</small>
-                  <strong>{guideBySlug[guide.nextSlug].title}</strong>
+                  <small>Next resource</small>
+                  <strong>{nextResource.label}</strong>
                 </span>
-                <Link href={pathFor(guide.nextSlug)}>
+                <Link href={pathFor(nextResource.slug)}>
                   Continue <ArrowRight size={17} />
                 </Link>
               </div>
@@ -1133,8 +1148,11 @@ function ToggleShortlist({
 
 function SchoolValue({ value }: { value: unknown }) {
   const text = typeof value === "string" ? value : String(value ?? COMING_SOON);
-  if (isComingSoon(text)) return <span className="missing-value">{COMING_SOON}</span>;
-  return <span>{text}</span>;
+  if (isComingSoon(text)) return <span className="missing-value">Not available in this directory</span>;
+  const readable = text.replace(/\bIS\b/g, "In-state / in-province")
+    .replace(/\bOOS\b/g, "Out-of-state / out-of-province")
+    .replace(/\bIntl\b/g, "International").replace(/\bDom\b/g, "Domestic");
+  return <span>{readable}</span>;
 }
 
 function SchoolCard({
@@ -1174,11 +1192,11 @@ function SchoolCard({
       </div>
       <div className="school-stat-row">
         <span>
-          <small>GPA average</small>
+          <small>Reported GPA</small>
           <SchoolValue value={school.gpaAverage} />
         </span>
         <span>
-          <small>DAT average</small>
+          <small>Reported DAT</small>
           <SchoolValue value={school.datAverage} />
         </span>
         <span>
@@ -1198,7 +1216,7 @@ function SchoolCard({
             </dd>
           </div>
           <div>
-            <dt>Acceptance / matriculation rate</dt>
+            <dt>Reported matriculation rate</dt>
             <dd>
               <SchoolValue value={school.acceptanceRate} />
             </dd>
@@ -1234,7 +1252,7 @@ function SchoolCard({
             </dd>
           </div>
           <div>
-            <dt>Residency context</dt>
+            <dt>Residency information</dt>
             <dd>
               <SchoolValue value={school.residencyPreference} />
             </dd>
@@ -1277,11 +1295,11 @@ function ComparisonPanel({
     ["Degree", "degree"],
     ["Tuition & fees", "tuitionFees"],
     ["Supplemental fee", "supplementalFee"],
-    ["GPA average", "gpaAverage"],
-    ["DAT average", "datAverage"],
-    ["Acceptance / matriculation", "acceptanceRate"],
+    ["Reported GPA", "gpaAverage"],
+    ["Reported DAT", "datAverage"],
+    ["Reported matriculation rate", "acceptanceRate"],
     ["Program length", "programLength"],
-    ["Residency context", "residencyPreference"],
+    ["Residency information", "residencyPreference"],
   ];
 
   return (
@@ -1333,6 +1351,25 @@ function ComparisonPanel({
         </table>
       </div>
     </section>
+  );
+}
+
+function SchoolDataNotes() {
+  return (
+    <div className="school-data-notes">
+      <p><strong>Historical reference: 2024–25 source context.</strong> Reported figures may use different years, score scales, and cost categories. Confirm current details with each school before comparing or applying.</p>
+      <details>
+        <summary>How to read school data</summary>
+        <dl>
+          <div><dt>Reported GPA</dt><dd>Paired values in the source generally mean overall / science GPA. Some entries instead show a minimum or another grading scale. Confirm the meaning with the school before treating a figure as an admitted-class average.</dd></div>
+          <div><dt>Reported DAT</dt><dd>AA means Academic Average; PAT means Perceptual Ability. Older U.S. scores use the 1–30 scale. Canadian DAT entries are identified separately. Check the exam and scale before comparing. <Link href="/dat-strategy#scale">Understand DAT score scales</Link>.</dd></div>
+          <div><dt>Tuition and fees</dt><dd>Amounts are shown as supplied by the source. The compilation generally uses first-year tuition, but some entries use another period or cost basis. A bare dollar amount does not confirm the year, currency, or residency category; it is not a full dental-school budget.</dd></div>
+          <div><dt>Prerequisite shorthand</dt><dd>Bio = biology; Gen Chem = general chemistry; Org Chem = organic chemistry; Phys = physics; Comp = composition. Paired credit counts such as 8/12 indicate semester / quarter credits where supplied. Confirm required labs and course eligibility with the program.</dd></div>
+          <div><dt>Matriculation and residency</dt><dd>The source identifies these rates as matriculation rates, not acceptance rates. Enrollment percentages describe a reported class; they do not measure your admission chances or establish a residency preference by themselves.</dd></div>
+          <div><dt>Missing information</dt><dd>“Not available in this directory” means the compilation lacks that value. It does not mean the school has no fee or requirement.</dd></div>
+        </dl>
+      </details>
+    </div>
   );
 }
 
@@ -1402,7 +1439,7 @@ function DirectoryPage({
       <PageHero
         eyebrow="Explore 87 dental programs"
         title="Dental School Directory"
-        description="Compare location, tuition, reported admissions data, requirements, and program details. Verify current information directly with each school before applying."
+        description="Compare location, tuition, reported admissions data, requirements, and program details. Reported U.S. DAT averages use the old 1–30 score scale, not the current 200–600 scale. Verify current information directly with each school before applying."
         meta={
           <>
             <span>
@@ -1503,6 +1540,8 @@ function DirectoryPage({
           </div>
         </div>
 
+        <SchoolDataNotes />
+        <p className="tool-help">Use Compare to view up to four schools side by side. Save school adds a program to your <Link href="/school-list-builder">School List Builder</Link>.</p>
         <ComparisonPanel compareIds={compareIds} setCompareIds={setCompareIds} />
 
         {filtered.length ? (
@@ -1665,7 +1704,7 @@ function CostPlannerPage() {
       <PageHero
         eyebrow="Plan the full cost of applying"
         title="Application Cost Planner"
-        description="Combine current application fees with your expected costs for travel, preparation, attire, and other expenses."
+        description="Combine published application fees with your expected costs for travel, preparation, attire, and other expenses. All calculator amounts are in U.S. dollars."
         meta={
           <>
             <span>
@@ -1693,13 +1732,13 @@ function CostPlannerPage() {
               <span>01</span>
               <div>
                 <h2>Applications and testing</h2>
-                <p>Current DAT and AADSAS fees are included automatically. Add the other costs that apply to you.</p>
+                <p>One DAT exam and standard AADSAS fees are included automatically. Enter only the number of schools you plan to apply to through AADSAS; it is independent of your saved school list. Fee assistance, discounts, other application services, and retakes are not included.</p>
               </div>
             </div>
             <div className="input-grid">
-              <NumberInput label="Schools" value={schools} onChange={setSchools} max={30} />
+              <NumberInput label="Number of AADSAS schools" value={schools} onChange={setSchools} max={30} />
               <NumberInput
-                label="Supplemental fee per school"
+                label="Estimated supplemental fee per school"
                 value={supplemental}
                 onChange={setSupplemental}
                 prefix="$"
@@ -1749,7 +1788,7 @@ function CostPlannerPage() {
               </div>
             </div>
             <div className="input-grid">
-              <NumberInput label="Interviews" value={interviews} onChange={setInterviews} max={20} />
+              <NumberInput label="In-person interview trips" value={interviews} onChange={setInterviews} max={20} />
               <NumberInput label="Hotel per trip" value={hotel} onChange={setHotel} prefix="$" />
               <NumberInput
                 label="Transport per trip"
@@ -1786,10 +1825,10 @@ function CostPlannerPage() {
         <aside className="cost-summary">
           <span className="eyebrow">Your estimated total</span>
           <strong className="cost-total">{money(total)}</strong>
-          <p>Your estimated pre-matriculation cost based on the choices shown.</p>
+          <p>Estimated cost before starting dental school, based on the entries shown. Tuition and living costs during dental school are separate.</p>
           <div className="cost-breakdown">
             <span>
-              <small>Official fixed fees</small>
+              <small>DAT and AADSAS fees</small>
               <strong>{money(official)}</strong>
             </span>
             <span>
@@ -1809,6 +1848,7 @@ function CostPlannerPage() {
               <strong>{money(bufferValue)}</strong>
             </span>
           </div>
+          <p className="tool-help">Starting amounts are examples to adjust. Calculator entries reset when you leave or reload this page.</p>
           <button className="reset-total" type="button" onClick={reset}>
             Reset calculator
           </button>
@@ -1955,20 +1995,22 @@ function SchoolListBuilderPage({
             </div>
             <div className="builder-cost">
               <span>
-                <small>Official AADSAS</small>
+                <small>Standard AADSAS estimate</small>
                 <strong>{money(aadsas)}</strong>
               </span>
               <span>
-                <small>Supplemental fees</small>
+                <small>Estimated supplemental fees</small>
                 <strong>{money(supplements)}</strong>
               </span>
               <span>
-                <small>Application subtotal</small>
+                <small>Estimated application subtotal</small>
                 <strong>{money(aadsas + supplements)}</strong>
               </span>
             </div>
           </div>
 
+          <p className="tool-help">This estimate applies standard AADSAS fees to every selected school and assumes {money(values.costPlanning.supplementalFeeAverage.value)} in supplemental fees per school. It does not use individual school fees or account for other application services, discounts, or fee assistance. DAT, preparation, and travel costs are separate. <Link href="/cost-planner">Build a fuller budget</Link>.</p>
+          <SchoolDataNotes />
           {selected.length ? (
             <div className="shortlist-grid">
               {selected.map((school) => {
@@ -1998,11 +2040,11 @@ function SchoolListBuilderPage({
                     </div>
                     <div className="shortlist-stats">
                       <span>
-                        <small>GPA</small>
+                        <small>Reported GPA</small>
                         <SchoolValue value={school.gpaAverage} />
                       </span>
                       <span>
-                        <small>DAT</small>
+                        <small>Reported DAT</small>
                         <SchoolValue value={school.datAverage} />
                       </span>
                       <span>
@@ -2012,6 +2054,7 @@ function SchoolListBuilderPage({
                     </div>
                     <div className="tier-selector">
                       <span>Your working category</span>
+                      <p className="tool-help">Relative to comparable reported averages: reach = below, target = close, baseline = above. Leave unclassified when data are missing. These labels do not predict admission.</p>
                       <div>
                         {(["reach", "target", "baseline"] as SchoolTier[]).map((value) => (
                           <button
@@ -2261,7 +2304,7 @@ function NotFoundPage() {
 }
 
 export default function SiteApp({ route = "" }: { route?: string }) {
-  const { state, setState } = useAdvisorState();
+  const { state, setState, hydrated } = useAdvisorState();
   const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
@@ -2296,14 +2339,9 @@ export default function SiteApp({ route = "" }: { route?: string }) {
   }, [route]);
 
   useEffect(() => {
-    if (!route || !routeSet.has(route)) return;
-    const milestoneForRoute = journeyMilestones.find((milestone) => milestone.slug === route);
+    if (!hydrated || !route || !routeSet.has(route)) return;
     setState((current) => ({
       ...current,
-      completedMilestoneIds:
-        milestoneForRoute && !current.completedMilestoneIds.includes(milestoneForRoute.id)
-          ? [...current.completedMilestoneIds, milestoneForRoute.id]
-          : current.completedMilestoneIds,
       recentlyVisitedSlugs: [
         route,
         ...current.recentlyVisitedSlugs.filter((slug) => slug !== route),
@@ -2313,7 +2351,7 @@ export default function SiteApp({ route = "" }: { route?: string }) {
           ? [route, ...current.visitedGuideSlugs]
           : current.visitedGuideSlugs,
     }));
-  }, [route, setState]);
+  }, [hydrated, route, setState]);
 
   let content: React.ReactNode;
   if (!route) {
